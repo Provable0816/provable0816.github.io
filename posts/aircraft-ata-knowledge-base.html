@@ -273,6 +273,42 @@ details[id^="mod-"][open] > summary{background:transparent;border-bottom:none}
 .sidebar .toc-mods{padding:2px 0 8px 18px}
 .sidebar .toc-mods a{font-size:12px;padding:3px 8px;color:var(--ink2)}
 .sidebar .toc-mods a:hover{color:var(--accent)}
+/* --- 显示系统专题（2026-11-23） --- */
+.ds-sec-head{margin:2.2rem 0 1.2rem;padding:1.1rem 1.3rem;border-left:4px solid var(--accent,#2563eb);background:var(--soft,#eef4ff);border-radius:10px}
+.ds-sec-head h2{margin:0 0 .5rem}
+.ds-sec-head p{margin:0;line-height:1.75}
+.ds-section article.ds{margin:2rem 0;padding:1.2rem 1.3rem 1.3rem;border:1px solid var(--line,#dbe3f0);border-radius:12px;background:var(--card,#fff)}
+.ds-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.7rem;justify-content:space-between;border-bottom:1px solid var(--line,#dbe3f0);padding-bottom:.6rem;margin-bottom:.9rem}
+.ds-head h3{margin:0;font-size:1.22rem}
+.ds-no{color:var(--accent,#2563eb);font-variant-numeric:tabular-nums;margin-right:.35rem}
+.ds-badge{font-size:.75rem;color:#5b6b84;background:#eef2f8;border-radius:999px;padding:.18rem .6rem}
+.ds-princ{margin:.9rem 0;padding:.85rem 1rem;border-left:4px solid var(--accent,#2563eb);background:var(--soft,#eef4ff);border-radius:8px}
+.ds-princ p{margin:.2rem 0;line-height:1.75}
+.ds-fig{margin:1.1rem auto;text-align:center}
+.ds-fig svg.ds-svg{display:block;max-width:100%;height:auto;margin:0 auto;font-family:inherit}
+.ds-fig figcaption{font-size:.85rem;color:#5b6b84;margin-top:.45rem}
+.ds-mod{margin:.7rem 0;border:1px solid var(--line,#dbe3f0);border-left:3px solid var(--accent,#2563eb);border-radius:8px;background:#fbfcfe}
+.ds-mod>summary{cursor:pointer;padding:.6rem .85rem;font-weight:600;list-style:none}
+.ds-mod>summary::-webkit-details-marker{display:none}
+.ds-mod>summary::before{content:"▸ ";color:var(--accent,#2563eb)}
+.ds-mod[open]>summary::before{content:"▾ "}
+.ds-mod-body{padding:0 .95rem .8rem;line-height:1.8}
+.ds-src,.ds-xref{margin-top:1rem;font-size:.88rem;color:#42506a}
+.ds-src h4,.ds-xref h4{margin:.5rem 0 .3rem;font-size:.9rem}
+.ds-src ul{margin:.2rem 0;padding-left:1.2rem}
+.ds-src li{margin:.28rem 0;line-height:1.6}
+.ds-xref a{display:inline-block;margin:.2rem .45rem .2rem 0;padding:.18rem .55rem;border:1px solid var(--line,#dbe3f0);border-radius:999px;text-decoration:none;color:var(--accent,#2563eb);background:#fff}
+.ds-section article.ds,.ds-mod,figure.ds-fig{scroll-margin-top:74px}
+.toc-ds>summary{font-weight:600}
+.toc-ds .toc-chs{padding-left:.2rem}
+.toc-ds .toc-chs .toc-ch{margin:.15rem 0}
+.toc-ds .toc-mods{padding-left:.4rem;font-size:.9rem}
+.ds-example{margin:1rem 0;padding:.85rem 1rem;border:1px dashed var(--line,#dbe3f0);border-left:4px solid #d35400;border-radius:8px;background:#fffdf8}
+.ds-example h4{margin:0 0 .5rem;font-size:.95rem;color:#8a4b08}
+.ds-example table{width:100%;border-collapse:collapse;font-size:.86rem;background:#fff}
+.ds-example th,.ds-example td{border:1px solid #e3d5c3;padding:.35rem .5rem;text-align:left}
+.ds-example th{background:#fdf3e7;color:#5b4632;font-weight:600}
+.ds-example-note{margin:.55rem 0 0;font-size:.82rem;color:#6b7280;line-height:1.6}
 </style>
 </head>
 <body>
@@ -306,7 +342,7 @@ details[id^="mod-"][open] > summary{background:transparent;border-bottom:none}
     <a href="#links"><span class="no">—</span>链接可访问性说明</a>
     <a href="#glossary"><span class="no">—</span>缩略语速查表</a>
     <a href="#path"><span class="no">—</span>系统学习路径</a>
-  </div></details></nav>
+  </div></details><details class="toc-part toc-ds" open><summary><h2>显示系统：V 字研制全流程</h2></summary><div class="nav toc-chs"><details class="toc-ch"><summary><span class="dot ok"></span><span class="no">01</span>总览：显示系统与标准地图</summary><div class="nav toc-mods"><a href="#ds-01">↑ 本章顶部</a><a href="#dsb-01-1">显示系统的存在理由</a><a href="#dsb-01-2">V 字模型与六阶段</a><a href="#dsb-01-3">标准地图与本专题读法</a></div></details><details class="toc-ch"><summary><span class="dot ok"></span><span class="no">02</span>设计理念与人机界面</summary><div class="nav toc-mods"><a href="#ds-02">↑ 本章顶部</a><a href="#dsb-02-1">人-机-环信息回路</a><a href="#dsb-02-2">信息架构与告警分级</a><a href="#dsb-02-3">照明·反馈·防误操作与新交互</a></div></details><details class="toc-ch"><summary><span class="dot ok"></span><span class="no">03</span>需求工程与验证</summary><div class="nav toc-mods"><a href="#ds-03">↑ 本章顶部</a><a href="#dsb-03-1">需求从哪里来</a><a href="#dsb-03-2">四层需求与分配追溯</a><a href="#dsb-03-3">四种验证方法与评审</a></div></details><details class="toc-ch"><summary><span class="dot ok"></span><span class="no">04</span>软件设计、开发与验证</summary><div class="nav toc-mods"><a href="#ds-04">↑ 本章顶部</a><a href="#dsb-04-1">生命周期与计划族</a><a href="#dsb-04-2">等级、数据与完整过程</a><a href="#dsb-04-3">显示软件特点与模型化、工具鉴定</a></div></details><details class="toc-ch"><summary><span class="dot ok"></span><span class="no">05</span>硬件设计、开发与验证</summary><div class="nav toc-mods"><a href="#ds-05">↑ 本章顶部</a><a href="#dsb-05-1">硬件生命周期与等级</a><a href="#dsb-05-2">配置项、复杂电子与显示硬件链路</a><a href="#dsb-05-3">环境鉴定与 COTS</a></div></details><details class="toc-ch"><summary><span class="dot ok"></span><span class="no">06</span>安全性设计</summary><div class="nav toc-mods"><a href="#ds-06">↑ 本章顶部</a><a href="#dsb-06-1">FHA、PSSA、SSA 主线</a><a href="#dsb-06-2">失效状态与 FMEA、FTA</a><a href="#dsb-06-3">独立性、共模与等级分配</a></div></details><details class="toc-ch"><summary><span class="dot ok"></span><span class="no">07</span>适航性设计与符合性验证</summary><div class="nav toc-mods"><a href="#ds-07">↑ 本章顶部</a><a href="#dsb-07-1">适航要求从哪里来</a><a href="#dsb-07-2">符合性方法与证据链</a><a href="#dsb-07-3">三当局对照与持续适航</a></div></details><details class="toc-ch"><summary><span class="dot ok"></span><span class="no">08</span>冗余架构与集成验证确认</summary><div class="nav toc-mods"><a href="#ds-08">↑ 本章顶部</a><a href="#dsb-08-1">冗余的第一性原理</a><a href="#dsb-08-2">双·三余度架构与切换</a><a href="#dsb-08-3">集成验证与符合性闭环</a></div></details><details class="toc-ch"><summary><span class="dot ok"></span><span class="no">09</span>显示系统详细设计</summary><div class="nav toc-mods"><a href="#ds-09">↑ 本章顶部</a><a href="#dsb-09-1">9a 整体架构（IDU·IPC·交联）</a><a href="#dsb-09-2">9b IDU 详细设计（PFD·ND·H</a><a href="#dsb-09-3">9c IPC 详细设计（总线·网络）</a><a href="#dsb-09-4">9d 其他未尽事宜</a></div></details></div></details></nav>
 
 <!-- ============ MAIN ============ -->
 <main class="content">
@@ -326,6 +362,7 @@ details[id^="mod-"][open] > summary{background:transparent;border-bottom:none}
 
 <div class="tiles">
   <div class="tile"><div class="n">275</div><div class="l">已内嵌正文配图</div></div>
+  <div class="tile"><div class="n">9</div><div class="l">显示系统 V 字专题</div></div>
   <div class="tile"><div class="n">49</div><div class="l">已收录章节篇目</div></div>
   <div class="tile"><div class="n">4</div><div class="l">ATA 板块分区</div></div>
   <div class="tile"><div class="n">12</div><div class="l">横向对比机型</div></div>
@@ -12317,7 +12354,1532 @@ Rotor）。于是，同在 B787 上，GEnx 与 Trent 1000
   </div>
   <div class="note"><strong>学习方法提示（呼应原文）：</strong>每读完一章，用原文的三个问题自测——<b>它靠什么工作？由谁控制？出了问题怎样被发现？</b>能答上来，才算把零散知识「串起来」了。</div>
 </section>
-</main>
+<section id="display-system" class="ds-section">
+  <div class="ds-sec-head">
+    <h2>显示系统：V 字研制全流程</h2>
+    <p>本专题以民用飞机驾驶舱显示系统为贯穿案例，沿 V 字模型（需求 → 设计 → 实现 → 集成 → 验证 → 确认）逐段展开：设计理念与人机界面、需求工程与验证、软件与硬件的设计开发验证、安全性设计、适航性设计与符合性验证、冗余架构与集成验证确认。每章从第一性原理出发，给出内嵌图示、标准依据（含版次与检索日期 2026-11-23）以及与本知识库 ATA 章节的交叉链接。来源分三档：A 本地全文可读；B 仅官方元数据/摘要可达，标 [受限来源]；C 核心内容不可核实则必须延期——详见各章「标准依据」与设计文档。</p>
+  </div>
+
+  <article class="ds" id="ds-01">
+    <div class="ds-head">
+      <h3><span class="ds-no">01</span> 总览：显示系统与标准地图</h3>
+      <span class="ds-badge">标准依据 + 联网核实 2026-11-23</span>
+    </div>
+    <div class="ds-princ">
+      <p>第一性原理：飞行安全的最终判据是「机组在正确的时间掌握正确的状态」。显示系统不产生飞行状态，它只把飞机状态、系统状态与环境状态转换为机组可感知的符号。由此直接推出四条不可妥协的约束：信息必须<b>准确</b>（符号与真实状态一致）、<b>及时</b>（刷新延迟不引入决策错误）、<b>可读</b>（日光直射、夜间暗适应、座舱姿态变化下都能辨识）、<b>可判真伪</b>（数据失效时显式提示，绝不静默显示错误值）。CCAR-25 §25.1309 把这些约束写成法规语言：设备、系统及安装的设计必须保证在各种可预期运行条件下完成预定功能；妨碍继续安全飞行与着陆的失效状态，其发生概率必须为极不可能；必须提供警告信息，向机组指出不安全工作情况并使其能采取纠正动作；系统、控制器件及监控与警告装置的设计必须尽量减少可能增加危险的机组失误。</p>
+    </div>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 470" font-size="13" fill="#1e293b" font-family="inherit">
+        <title>V 字模型全景与标准映射</title>
+        <desc>V 字左翼自上而下分解需求，底部实现，右翼自下而上逐层验证与确认；底部标注各标准覆盖的层级。</desc>
+        <rect x="30" y="20" width="190" height="46" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="125" y="48" text-anchor="middle">相关方与运行需求</text>
+        <rect x="70" y="90" width="190" height="46" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="165" y="118" text-anchor="middle">飞机级需求</text>
+        <rect x="110" y="160" width="200" height="46" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="210" y="188" text-anchor="middle">系统级需求（显示系统）</text>
+        <rect x="150" y="230" width="200" height="46" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="250" y="258" text-anchor="middle">软/硬件分配（CI 需求）</text>
+        <rect x="310" y="330" width="260" height="50" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+        <text x="440" y="360" text-anchor="middle">软件与硬件实现</text>
+        <rect x="560" y="230" width="200" height="46" rx="6" fill="#e9f7ef" stroke="#27ae60" stroke-width="1.2"></rect>
+        <text x="660" y="258" text-anchor="middle">CI 验证（DO-178 / DO-254）</text>
+        <rect x="600" y="160" width="200" height="46" rx="6" fill="#e9f7ef" stroke="#27ae60" stroke-width="1.2"></rect>
+        <text x="700" y="188" text-anchor="middle">子系统集成与验证</text>
+        <rect x="640" y="90" width="200" height="46" rx="6" fill="#e9f7ef" stroke="#27ae60" stroke-width="1.2"></rect>
+        <text x="740" y="118" text-anchor="middle">系统集成与验证（SSA）</text>
+        <rect x="680" y="20" width="190" height="46" rx="6" fill="#e9f7ef" stroke="#27ae60" stroke-width="1.2"></rect>
+        <text x="775" y="48" text-anchor="middle">飞机级验证与确认</text>
+        <line x1="125" y1="66" x2="148" y2="90" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="165" y1="136" x2="192" y2="160" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="210" y1="206" x2="238" y2="230" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="265" y1="276" x2="345" y2="330" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="535" y1="330" x2="640" y2="276" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="660" y1="230" x2="683" y2="207" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="700" y1="160" x2="723" y2="137" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="740" y1="90" x2="763" y2="67" stroke="#64748b" stroke-width="1.5"></line>
+        <rect x="30" y="414" width="120" height="34" rx="17" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="90" y="436" text-anchor="middle">CCAR-25</text>
+        <rect x="170" y="414" width="130" height="34" rx="17" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="235" y="436" text-anchor="middle">ARP4754A/B</text>
+        <rect x="320" y="414" width="130" height="34" rx="17" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="385" y="436" text-anchor="middle">ARP4761/A</text>
+        <rect x="470" y="414" width="120" height="34" rx="17" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="530" y="436" text-anchor="middle">DO-178B/C</text>
+        <rect x="610" y="414" width="120" height="34" rx="17" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="670" y="436" text-anchor="middle">DO-254</text>
+      </svg>
+      <figcaption>图 1　V 字模型全景与标准映射</figcaption>
+    </figure>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 300" font-size="13" fill="#1e293b" font-family="inherit">
+        <title>显示系统在飞机信息链中的位置</title>
+        <desc>数据源经处理与符号生成送至显示单元，机组感知、决策并操纵，飞机状态变化再回到数据源；告警逻辑为独立分支。</desc>
+        <defs><marker id="dsArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"></path></marker></defs>
+        <rect x="20" y="50" width="130" height="56" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="85" y="82" text-anchor="middle">传感器与数据源</text>
+        <rect x="175" y="50" width="130" height="56" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="240" y="82" text-anchor="middle">数据融合与处理</text>
+        <rect x="330" y="50" width="150" height="56" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="405" y="82" text-anchor="middle">符号生成与画面管理</text>
+        <rect x="505" y="50" width="170" height="56" rx="6" fill="#fef9e7" stroke="#b7950b" stroke-width="1.2"></rect>
+        <text x="590" y="82" text-anchor="middle">显示单元 PFD/ND/EICAS</text>
+        <rect x="700" y="50" width="110" height="56" rx="6" fill="#f5eef8" stroke="#8e44ad" stroke-width="1.2"></rect>
+        <text x="755" y="82" text-anchor="middle">机组感知</text>
+        <rect x="700" y="180" width="110" height="56" rx="6" fill="#f5eef8" stroke="#8e44ad" stroke-width="1.2"></rect>
+        <text x="755" y="212" text-anchor="middle">决策与操纵</text>
+        <rect x="505" y="180" width="170" height="56" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="590" y="212" text-anchor="middle">飞机响应与状态变化</text>
+        <rect x="330" y="180" width="150" height="56" rx="6" fill="#fdedec" stroke="#c0392b" stroke-width="1.2"></rect>
+        <text x="405" y="212" text-anchor="middle">告警逻辑</text>
+        <path d="M 150 78 L 175 78" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow)" fill="none"></path>
+        <path d="M 305 78 L 330 78" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow)" fill="none"></path>
+        <path d="M 480 78 L 505 78" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow)" fill="none"></path>
+        <path d="M 675 78 L 700 78" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow)" fill="none"></path>
+        <path d="M 755 106 L 755 180" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow)" fill="none"></path>
+        <path d="M 700 208 L 675 208" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow)" fill="none"></path>
+        <path d="M 505 208 L 505 248 L 85 248 L 85 106" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow)" fill="none"></path>
+        <path d="M 240 106 L 240 155 L 405 155 L 405 180" stroke="#c0392b" stroke-width="1.5" marker-end="url(#dsArrow)" fill="none"></path>
+        <line x1="480" y1="208" x2="505" y2="208" stroke="#c0392b" stroke-width="1.5" fill="none" marker-end="url(#dsArrow)"/>
+<line x1="590" y1="180" x2="590" y2="106" stroke="#c0392b" stroke-width="1.5" fill="none" marker-end="url(#dsArrow)"/>
+      </svg>
+      <figcaption>图 2　显示系统在飞机信息链中的位置</figcaption>
+    </figure>
+    <details open class="ds-mod" id="dsb-01-1">
+      <summary>显示系统的存在理由</summary>
+      <div class="ds-mod-body">
+        <p>现代运输机驾驶舱的显示布局围绕三类任务组织。<b>PFD（主飞行显示器）</b>居于每位飞行员正前方，集中呈现姿态、空速、高度、垂直速度、航向与飞行指引——这些是姿态制导的最小信息集，任何扫视延迟都直接转化为轨迹偏差。<b>ND（导航显示器）</b>在 PFD 外侧，呈现航路、台站、气象雷达、地形与交通信息，服务战术与战略导航决策。<b>EICAS/ICAS（发动机指示与机组警告系统 / 综合机组告警显示）</b>及同类系统在中央上部给出发动机参数、系统页面与机组警告，把「看发动机」与「看警告」合并到一个稳定视区；<b>MFD（多功能显示器）</b>在导航地图、系统页面等多功能间切换，构成「一页多用」的扩展视区。</p>
+        <p>把视角拉高一层，显示系统位于一条闭环信息链的末端：传感器与航电数据源产生状态量，处理与符号生成把数字量变成像素规则，显示单元把像素变成光，光进入人眼，人形成态势感知，做出操纵决策，操纵改变飞机状态，状态又被传感器重新捕获。显示系统既不测量也不控制，它只承担「翻译」——因此它的错误有两类：翻译错误（符号与状态不一致）和通道错误（该显示的没显示、失效了却看似正常）。前者靠需求与验证消除，后者靠告警、余度和失效指示约束，这正是本组后续各章的主线。与本知识库的衔接：<a href="#ata-31">ATA 31 指示与记录</a>讲显示与记录的系统构成，<a href="#ata-22">ATA 22 自动飞行</a>讲飞行指引如何进入 PFD，<a href="#ata-34">ATA 34 导航</a>讲 ND 上的数据从哪里来。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-01-2">
+      <summary>V 字模型与六阶段</summary>
+      <div class="ds-mod-body">
+        <p>V 字模型把研制过程组织成「左侧自顶向下分解、底部实现、右侧自底向上综合」的对称结构。左翼依次为：相关方与运行需求 → 飞机级需求 → 系统级需求 → 子系统与配置项（CI）需求，其中系统级向软硬件的分配是 V 字的分叉点；底部是软件编码与硬件实现；右翼依次为：CI 验证 → 子系统集成与验证 → 系统集成与验证 → 飞机级验证与确认（含审定试飞）。每一层的验证不是做完再想怎么验，而是在左翼定义该层需求时就同步选定验证方法——ARP4754B §5.5.5 给出四种基本方法：<b>检查/审查、分析、测试或演示、相似性/服务经验</b>，按需组合以覆盖该层全部需求。</p>
+        <p>标准按层分工：<b>ARP4754</b>（A 为本地翻译稿，B 为 2023-12 修订版）覆盖飞机与系统层，规定需求层级、分配、开发保证与系统级验证；<b>DO-178</b>（B 中文译稿本地持有，C 为现行版本）覆盖软件 CI；<b>DO-254</b> 覆盖硬件 CI；<b>ARP4761</b> 系列（本地持有旧版中文与 4761A 中英文）贯穿全程做安全性评估；<b>CCAR-25</b> 是型号合格审定的法规基线，回答「必须满足什么」，工业标准回答「怎样证明满足」。对显示系统而言，左翼把「飞行员需要看到什么」逐层变成符号规格、刷新率、亮度范围、余度与失效指示要求；右翼逐层拿出证据，证明做出来的东西确实满足这些要求。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-01-3">
+      <summary>标准地图与本专题读法</summary>
+      <div class="ds-mod-body">
+        <p>把标准按职责排成一张地图：法规层 <b>CCAR-25</b>（及对应的 FAR 25、CS-25）定义符合性基线；系统层 <b>ARP4754A/B</b> 定义研制流程与需求、验证的组织方式；安全性层 <b>ARP4761/A</b> 定义失效状态分类与评估方法，并由此导出开发保证等级；软件层 <b>DO-178B/C</b> 及其补充件（本地持有工具鉴定 DO-330、基于模型 DO-331）定义软件生命周期目标；硬件层 <b>DO-254</b> 定义硬件（含 FPGA 等复杂电子器件）的设计保证目标；环境层 <b>DO-160</b> 定义机载设备必须经受的环境条件与试验程序；接口层 ARINC 661 定义驾驶舱显示系统与用户系统的接口和基本符号（付费标准，仅据公开元数据，见本章标准依据）。</p>
+        <p>贯穿这些标准的核心概念是<b>开发保证等级</b>（development assurance level，DAL）：按失效后果严重性把配置项分为 A 至 E 五级，等级越高，要求达成的符合性目标越多、证据越严——DO-178 与 DO-254 的目标表都随等级递增。等级不是自封的，它由安全性评估（FHA 与 PSSA，见本组第 06 章）分配。本组的读法是：每章先用第一性原理推出「这一环为什么必须存在、做到什么才算做到」，再对照标准看它如何被形式化为要求与目标，最后落回显示系统的具体实例。后续章节依次展开需求（03）、软件（04）、硬件（05）、安全性（06）、适航符合性（07）、冗余与集成验证（08）。</p>
+      </div>
+    </details>
+    <div class="ds-src">
+      <h4>标准依据</h4>
+      <ul>
+        <li>本地：SAE ARP4754B《民用飞机和系统开发指南》，2023-12 修订，第 1–5 章（含 §5.5.5 验证方法）（章节级指引）</li>
+        <li>本地：CCAR-25-R4《运输类飞机适航标准》，2016-03-17 发文，§25.1301、§25.1309、§25.1321（ccar25r4_mu.txt）</li>
+        <li>联网（2026-11-23）：eCFR 14 CFR Part 25，2026-03-23 快照，https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-25</li>
+        <li>联网（2026-11-23）：EASA CS-25 Amendment 28，2023-12-15，ED Decision 2023/021/R</li>
+        <li>联网（2026-11-23）：RTCA SC-243《更新 DO-254/ED-80》任务书 Rev.3，2026-03-10 批准</li>
+        <li>联网（2026-11-23）[受限来源]：ARINC 661 Part 1，ARINC 661P1-9，2024 Edition Supplement 9，2024-02-09 现行——标准全文为付费文档，仅据公开元数据</li>
+        <li>本地：SAE ARP4754A《民用飞机和系统开发指南》中文翻译稿，128 页（需求层级与分配相关章节，章节级指引）</li>
+        <li>本地：SAE ARP4761 中文版 331 页 + ARP4761A-2023 中文 921 页 / 英文 692 页（失效状态分类与开发保证等级分配，章节级指引）</li>
+        <li>本地：RTCA DO-178B 中文译稿，2010，第2章（系统生命周期与软件生命周期的衔接）；DO-178C 元数据与扫描件来源边界见 ds-04 标准依据（章节级指引）</li>
+        <li>本地：RTCA DO-330《软件工具鉴定考虑》，2011-03，英文 138 页（工具影响与工具鉴定等级）；DO-331《基于模型的开发与验证》，DO-178C 补充件，英文 138 页 + 中文 110 页（第 2 节、附录 A 目标表）（章节级指引）</li>
+        <li>本地：RTCA DO-254《机载电子硬件设计保证指南》，2000-04-19 发布，英文 137 页（硬件开发保证目标，章节级指引）</li>
+        <li>本地：RTCA DO-160F《机载设备环境条件和试验程序》，418 页（环境条件与试验，章节级指引）</li>
+      </ul>
+    </div>
+    <div class="ds-xref">
+      <h4>相关章节</h4>
+      <a href="#ata-22">ATA 22 自动飞行</a>
+      <a href="#ata-31">ATA 31 指示与记录</a>
+      <a href="#ata-34">ATA 34 导航</a>
+    </div>
+  </article>
+
+  <article class="ds" id="ds-02">
+    <div class="ds-head">
+      <h3><span class="ds-no">02</span> 设计理念与人机界面</h3>
+      <span class="ds-badge">标准依据 + 联网核实 2026-11-23</span>
+    </div>
+    <div class="ds-princ">
+      <p>第一性原理：驾驶舱是为人设计的，而人的感知与认知资源有硬边界——注意力不能同时覆盖所有参数，工作记忆只能同时保持少量条目，扫视需要时间，暗适应会被强光破坏，高工作负荷与颠簸会放大操作误差。因此显示与控制的设计理念不是「要求飞行员不犯错」，而是三件事：<b>让正确操作容易</b>（信息按任务优先级布置、符号符合直觉）、<b>让错误操作困难</b>（防误操作设计、模式显式化）、<b>让残余错误可被发现和包容</b>（告警分级、反馈、失效指示）。AC 20-175A 的通用控制指导与 CCAR-25 §25.1321「布局和可见度」、§25.1322「警告灯、戒备灯和提示灯」，都是这一原理的制度化表达。</p>
+    </div>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 420" font-size="13" fill="#1e293b" font-family="inherit">
+        <title>人-机-环信息处理回路与告警层级</title>
+        <desc>左侧为感知、理解、决策、操作构成的信息处理回路，飞机与环境状态反馈回感知；右侧为警告、戒备、提示三级告警的颜色编码。</desc>
+        <defs><marker id="dsArrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"></path></marker></defs>
+        <rect x="30" y="160" width="110" height="54" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="85" y="192" text-anchor="middle">感知</text>
+        <rect x="165" y="160" width="110" height="54" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="220" y="192" text-anchor="middle">理解</text>
+        <rect x="300" y="160" width="110" height="54" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="355" y="192" text-anchor="middle">决策</text>
+        <rect x="435" y="160" width="110" height="54" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="490" y="192" text-anchor="middle">操作</text>
+        <rect x="570" y="160" width="130" height="54" rx="6" fill="#e9f7ef" stroke="#27ae60" stroke-width="1.2"></rect>
+        <text x="635" y="192" text-anchor="middle">飞机与环境</text>
+        <path d="M 140 187 L 165 187" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow2)" fill="none"></path>
+        <path d="M 275 187 L 300 187" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow2)" fill="none"></path>
+        <path d="M 410 187 L 435 187" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow2)" fill="none"></path>
+        <path d="M 545 187 L 570 187" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow2)" fill="none"></path>
+        <path d="M 635 214 L 635 300 L 85 300 L 85 214" stroke="#64748b" stroke-width="1.5" marker-end="url(#dsArrow2)" fill="none"></path>
+        <rect x="730" y="40" width="140" height="52" rx="6" fill="#fdedec" stroke="#c0392b" stroke-width="1.2"></rect>
+        <text x="800" y="72" text-anchor="middle">警告（红）·声响</text>
+        <rect x="730" y="120" width="140" height="52" rx="6" fill="#fef5e7" stroke="#d68910" stroke-width="1.2"></rect>
+        <text x="800" y="152" text-anchor="middle">戒备（琥珀）</text>
+        <rect x="730" y="200" width="140" height="52" rx="6" fill="#eafaf1" stroke="#229954" stroke-width="1.2"></rect>
+        <text x="800" y="232" text-anchor="middle">提示（绿）</text>
+        <text x="800" y="292" text-anchor="middle">颜色编码 §25.1322</text>
+        <text x="355" y="120" text-anchor="middle">信息处理回路</text>
+      </svg>
+      <figcaption>图 3　人-机-环信息处理回路与告警层级</figcaption>
+    </figure>
+    <details open class="ds-mod" id="dsb-02-1">
+      <summary>人-机-环信息回路</summary>
+      <div class="ds-mod-body">
+        <p>把驾驶舱看成一个闭环控制回路：飞机与环境状态被传感并显示（刺激），飞行员<b>感知</b>到符号变化，<b>理解</b>其含义并纳入当前态势，形成<b>决策</b>，通过操纵<b>操作</b>，飞机状态随之改变，再被重新显示。回路每一环都存在延迟与失真——符号设计差会延长理解时间，布局不合理会增加扫视，反馈缺失会让操作者无法确认动作是否生效；这正是人因（human factors）设计要压缩的对象。AC 20-175A 2.5 节专门规定控制装置的<b>反馈</b>：操纵必须产生可被感知的视觉、力觉或运动响应，否则「操作已执行」只能靠猜测，这在故障处置时不可接受。</p>
+        <p>布局遵循任务优先级：与姿态制导直接相关的 PFD 位于视线中央下方，战术信息 ND 居侧，系统与告警信息集中于中央上部，形成稳定的扫视模式；飞行员可以依靠空间记忆定位信息，把认知资源留给判断本身。戴手套、颠簸与振动、任务中断与延误、物理妨碍以及一名飞行员失能等情形（AC 20-175A 2.1.5–2.1.9）进一步要求关键操纵在这些条件下仍可达、且单人可完成关键处置；关键信息的冗余呈现则是另一类设计要求，应以显示系统需求与人因分析为依据。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-02-2">
+      <summary>信息架构与告警分级</summary>
+      <div class="ds-mod-body">
+        <p>告警系统要解决的问题是：异常很多，而飞行员的注意力与响应能力有限，因此必须把异常按后果排序，用固定编码让飞行员在最短时间内完成「发现—定位—定级—处置」。CCAR-25 §25.1322「警告灯、戒备灯和提示灯」把颜色编码写成强制规定：红色用于警告灯（指示危险情况、可能要求立即采取纠正动作），琥珀色用于戒备灯（指示可能需要采取纠正动作），绿色用于安全工作灯；任何其它颜色（包括白色）必须与前三者明显区别，以避免混淆。颜色是跨机型的通用语，任何一处例外都会破坏直觉。配套的 §25.1321「布局和可见度」要求飞行员尽可能少偏移正常姿势和视线即可看清所需仪表，飞行仪表应构成组列并尽可能集中在向前视线附近的垂直平面内、姿态仪表位于仪表板上部中心——这为「什么信息放在哪里」给出了法规级答案；§25.1309(c) 则从更高层要求必须提供警告信息，指出系统不安全工作情况并使机组能采取纠正动作。</p>
+        <p>信息架构与告警分级必须联合设计：显示页面按「正常监控—异常处置—应急处置」分层，告警按等级上浮，高等级告警拥有显示优先级（可覆盖当前页面、可抑制低等级提示），避免「满屏都是灯」导致注意涣散。抑制逻辑本身也是需求对象——什么条件下抑制、是否可逆、抑制状态是否可见，都必须在 V 字左翼定义并由右翼验证（见 03、04 章）。告警的验证还包含故障注入与模拟器试验，确保每条告警路径在集成后真实可达。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-02-3">
+      <summary>照明·反馈·防误操作与新交互</summary>
+      <div class="ds-mod-body">
+        <p><b>照明</b>约束来自两个极端：日光直射下的可读性与夜间飞行对暗适应的保持。AC 20-175A 2.1.4 要求显示与标记在明亮与昏暗照明条件下都可读，工程手段包括高亮背光、抗反射镀膜、可调亮度与夜视兼容照明；亮度调节范围与调节方式本身也是人因设计对象。<b>防误操作</b>（2.10 节）的手段按代价递增排列：模式与状态显式显示、需要序列操作或确认的动作、凹槽与护盖、对多功能控制的明确标记——目标是让误操作在发生之前就被物理或流程拦住，而不是依赖飞行员小心。</p>
+        <p><b>新交互</b>带来新的约束。<b>触屏</b>（AC 20-175A 3.4 节）省去光标移动，但在颠簸中点击精度下降、手指遮挡与误触风险上升，因此需要更大的目标尺寸、触觉或视觉确认以及物理备份通道；<b>光标控制装置 CCD</b>（3.3 节）在颠簸下更稳定，成为折中方案。<b>HUD（平视显示器）</b>把关键飞行与制导信息投射到飞行员正前方视线，省去低头扫视，在进近着陆阶段显著缩短反应链；CAAC《使用平视显示器（HUD）运行的评估与批准程序》咨询通告则规定了从设备到运行最低标准的整套批准路径——新技术必须同时通过设计验证与运行批准两道门。</p>
+      </div>
+    </details>
+    <div class="ds-src">
+      <h4>标准依据</h4>
+      <ul>
+        <li>本地：AC 20-175A《驾驶舱系统控制装置》中译本，2026-11 前译；译本 2.1–2.11 条（通用控制指导）与第3节（控制系统与装置：多功能控制、CCD、触屏）</li>
+        <li>本地：CCAR-25-R4，§25.1309（设备、系统及安装）、§25.1321（布局和可见度）、§25.1322（警告灯、戒备灯和提示灯）（章节级指引：ccar25r4_mu.txt 全文）</li>
+        <li>联网（2026-11-23）：FAA AC 25.1302-1《机组使用的安装系统与设备》，2013-05-03 发布，状态 Active</li>
+        <li>联网（2026-11-23）：FAA《Human Factors Considerations in the Design and Evaluation of Flight Deck Displays and Controls》Version 3.0（ROSA P 报告）</li>
+        <li>联网（2026-11-23）：CAAC《使用平视显示器（HUD）运行的评估与批准程序》咨询通告（HUD 运行批准与最低标准）</li>
+        <li>联网（2026-11-23）[受限来源]：FAA AC 25-11B《电子飞行甲板显示器》，2014-10-07——faa.gov 全文直连 403，仅据官方 AC 清单元数据</li>
+      </ul>
+    </div>
+    <div class="ds-xref">
+      <h4>相关章节</h4>
+      <a href="#ata-22">ATA 22 自动飞行</a>
+      <a href="#ata-31">ATA 31 指示与记录</a>
+    </div>
+  </article>
+
+    <article class="ds" id="ds-03">
+    <div class="ds-head">
+      <h3><span class="ds-no">03</span> 需求工程与验证</h3>
+      <span class="ds-badge">标准依据 + 联网核实 2026-11-23</span>
+    </div>
+    <div class="ds-princ">
+      <p>第一性原理：显示系统的全部价值在于「机组在需要时看到正确的信息」，而「正确」必须先被定义才能被证明。需求就是这个定义——它把运行意图、适航条款、人因约束和性能边界翻译成可判定、可分配、可验证的条文。由此直接推出三条硬约束：<b>无歧义</b>（一句话只允许一种解释）、<b>可追溯</b>（每条需求都能回答「来自哪里」和「被谁满足」）、<b>可验证</b>（写下需求的同时必须知道用哪种方法证明它）。做不到这三条的不是需求，是愿望；愿望进不了 V 字右翼。</p>
+    </div>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 470" font-size="12" fill="#1e293b" font-family="inherit">
+        <title>需求层级—验证方法矩阵</title>
+        <desc>纵轴为相关方、飞机、系统、配置项四层需求，横轴为检查/审查、分析、测试或演示、相似性/服务经验四种验证方法，格内圆点表示典型适用组合，左侧箭头表示自顶向下分配。</desc>
+        <rect x="20" y="70" width="150" height="48" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="95" y="99" text-anchor="middle">相关方需求</text>
+        <rect x="20" y="150" width="150" height="48" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="95" y="179" text-anchor="middle">飞机级需求</text>
+        <rect x="20" y="230" width="150" height="48" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="95" y="259" text-anchor="middle">系统级需求</text>
+        <rect x="20" y="310" width="150" height="48" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="95" y="339" text-anchor="middle">配置项需求</text>
+        <rect x="220" y="20" width="150" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="295" y="44" text-anchor="middle">检查/审查</text>
+        <rect x="390" y="20" width="150" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="465" y="44" text-anchor="middle">分析</text>
+        <rect x="560" y="20" width="150" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="635" y="44" text-anchor="middle">测试或演示</text>
+        <rect x="730" y="20" width="140" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="800" y="44" text-anchor="middle">相似性/服务经验</text>
+        <circle cx="295" cy="94" r="8" fill="#2563eb"></circle>
+        <circle cx="465" cy="94" r="8" fill="#2563eb"></circle>
+        <circle cx="635" cy="174" r="8" fill="#2563eb"></circle>
+        <circle cx="800" cy="174" r="8" fill="#2563eb"></circle>
+        <circle cx="295" cy="254" r="8" fill="#2563eb"></circle>
+        <circle cx="465" cy="254" r="8" fill="#2563eb"></circle>
+        <circle cx="635" cy="254" r="8" fill="#2563eb"></circle>
+        <circle cx="800" cy="254" r="8" fill="#2563eb"></circle>
+        <circle cx="295" cy="334" r="8" fill="#2563eb"></circle>
+        <circle cx="465" cy="334" r="8" fill="#2563eb"></circle>
+        <circle cx="635" cy="334" r="8" fill="#2563eb"></circle>
+        <line x1="95" y1="118" x2="95" y2="150" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="95" y1="198" x2="95" y2="230" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="95" y1="278" x2="95" y2="310" stroke="#64748b" stroke-width="1.5"></line>
+        <polygon points="89,146 101,146 95,154" fill="#64748b"></polygon>
+        <polygon points="89,226 101,226 95,234" fill="#64748b"></polygon>
+        <polygon points="89,306 101,306 95,314" fill="#64748b"></polygon>
+        <text x="440" y="420" text-anchor="middle" font-size="11" fill="#5b6b84">● 典型适用组合（示意·教学归纳）　← 分配时选定方法，右翼按方法取证</text>
+      </svg>
+      <figcaption>图 4　需求层级—验证方法矩阵（点位为示意·教学归纳，非标准规定）</figcaption>
+    </figure>
+    <details open class="ds-mod" id="dsb-03-1">
+      <summary>需求从哪里来</summary>
+      <div class="ds-mod-body">
+        <p>需求有四个源头，缺一个都会在 V 字右翼付出代价。<b>适航条款</b>给出不可谈判的底线：CCAR-25 §25.1309(a) 要求设备在各种可预期运行条件下完成功能，§25.1301 规定设备种类与设计同预定功能相适应、标牌与安装符合限制、安装后功能正常，§25.1309 另要求失效状态概率受控，§25.1321 与 §25.1322 约束布局与告警——显示系统每一条安全相关需求都能沿这条链回到条款。<b>运行与任务</b>回答「飞行员要靠它做什么」：进近、复飞、单发失效、暗夜低能见度，每种场景都派生出信息需求。<b>人因约束</b>规定信息如何呈现才被人可靠接收：布局、编码、刷新率、亮度范围。<b>性能与接口</b>把上游数据源的能力、精度与延迟变成显示侧的边界条件。</p>
+        <p>源头不同，需求落点也不同——这决定它在 V 字左翼的哪一层。条款与运行意图停留在相关方与飞机级；人因与性能大部分沉到系统级；接口与实现约束最终成为配置项需求。层次不是行政划分而是<b>责任划分</b>：每一层只对上一层负责，也只被上一层验证。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-03-2">
+      <summary>四层需求与分配追溯</summary>
+      <div class="ds-mod-body">
+        <p>四层需求构成一条<b>分配链</b>：相关方与运行需求 → 飞机级需求 → 系统级需求 → 软/硬件配置项需求。分配不是抄写而是<b>选择与取舍</b>——把「两秒内给出决断提示」这条示意性飞机级意图（教学示例，非某机型实际数据）分配给显示系统时，必须同时确定由哪个显示单元、哪条数据链、哪个符号生成模块承担，不承担的部分由谁负责。每次分配还会派生新需求，派生需求必须标注来源，否则右翼无法证明它被覆盖。一条示意需求可以这样写（示意，非某机型实际数据）：「在选定进近形态下，自决断条件成立至 PFD 符号变更不超过 0.5 s」——它有来源（运行任务）、有层次（系统级）、有方法（测试或演示）。</p>
+        <p><b>追溯</b>是分配的逆运算，也是 V 字左右两侧的缝合线。正向追溯回答「这条需求被谁实现」，逆向追溯回答「这个实现为什么存在」。工程上用需求矩阵维护双向关系；审定中矩阵本身就是证据——它把「系统满足条款」这句空话，变成可逐环审计的链：条款 → 飞机需求 → 系统需求 → 配置项需求 → 设计元素 → 验证用例。任何一环断裂，右翼的符合性声明就失去根基。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-03-3">
+      <summary>四种验证方法与评审</summary>
+      <div class="ds-mod-body">
+        <p>ARP4754B §5.5.5 规定四种基本验证方法：<b>检查/审查、分析、测试或演示、相似性/服务经验</b>。落到显示系统需求上，含义很具体——<b>检查/审查</b>用清单与同行评审核对需求的无歧义性与完整性（「是否可按标准所述进行核查」正是评审问题清单的一项）；<b>分析</b>用模型与计算证明性能类需求在包线内成立（刷新延迟、亮度余量、处理容量）；<b>测试或演示</b>在集成后的实物或模拟器上让需求「被看见」——一条告警需求，只有在故障注入后灯亮、色对、声别，才算验证完成；<b>相似性/服务经验</b>在与已取证系统足够相似且运行经验充分时提供符合性信用，但相似性论证必须等信心积累足够才可使用，不能当捷径。</p>
+        <p>方法在需求<b>定义时选定</b>，不是验证时补选。每条需求条目标注预期方法与成功准则，评审时一并检查「是否可验证」。需求评审是闸门：未通过评审的需求不进入分配，未标注验证方法的需求不通过评审。这条纪律保证 V 字左翼写下的每一句话，在右翼都有对应的证据位。</p>
+      </div>
+    </details>
+    <div class="ds-src">
+      <h4>标准依据</h4>
+      <ul>
+        <li>本地：SAE ARP4754A《民用飞机和系统开发指南》中文翻译稿，128 页，需求层级与分配相关章节（章节级指引）</li>
+        <li>本地：SAE ARP4754B，2023-12 修订，需求开发、分配与验证相关章节（章节级指引）</li>
+        <li>本地：RTCA DO-178B 中文译稿，2010，第2章（系统生命周期与软件生命周期的衔接）</li>
+        <li>本地：CCAR-25-R4，§25.1301、§25.1309、§25.1321、§25.1322（需求来源示例：条款级要求）</li>
+        <li>本地：SAE ARP4754B，§5.5.5 验证方法及 5.5.5.1–5.5.5.4 子节——检查/审查、分析、测试或演示、相似性/服务经验（中英文原文对照核实）</li>
+      </ul>
+    </div>
+    <div class="ds-xref">
+      <h4>相关章节</h4>
+      <a href="#ata-31">ATA 31 指示与记录</a>
+      <a href="#ata-45">ATA 45 中央维护</a>
+    </div>
+  </article>
+
+
+    <article class="ds" id="ds-04">
+    <div class="ds-head">
+      <h3><span class="ds-no">04</span> 软件设计、开发与验证</h3>
+      <span class="ds-badge">标准依据 + 联网核实 2026-11-23</span>
+    </div>
+    <div class="ds-princ">
+      <p>第一性原理：显示软件在毫秒级循环里把数据变成符号，而它的危险失效方式不是「少画一个像素」，是「画出一个可信的错误」——后者比硬件故障更阴险，因为机组没有理由怀疑一块正常发光的屏幕。因此显示软件的设计目标不是功能最大化，而是<b>失效可察</b>：数据无效时显式标注、内部不一致时冻结或清屏、看门狗超时交出控制。DO-178 的整套目标表——从计划、配置管理到验证——都围着这一条展开：用过程的确定性，约束代码的不确定性。</p>
+    </div>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 430" font-size="12" fill="#1e293b" font-family="inherit">
+        <title>软件生命周期过程与 DAL 目标强度</title>
+        <desc>左侧三组过程为计划、开发、综合，右侧为四类数据，底部为 A 至 E 五级阶梯，连线表示过程产出数据、等级由安全性评估分配并决定目标强度。</desc>
+        <rect x="30" y="40" width="200" height="56" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="130" y="73" text-anchor="middle">软件计划过程</text>
+        <rect x="30" y="126" width="200" height="56" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="130" y="150" text-anchor="middle">开发过程</text>
+        <text x="130" y="170" text-anchor="middle" font-size="11" fill="#5b6b84">需求·设计·编码·集成</text>
+        <rect x="30" y="212" width="200" height="56" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="130" y="236" text-anchor="middle">综合过程</text>
+        <text x="130" y="256" text-anchor="middle" font-size="11" fill="#5b6b84">验证·构型·质保·审定联络</text>
+        <rect x="560" y="40" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="635" y="65" text-anchor="middle">计划数据</text>
+        <rect x="560" y="100" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="635" y="125" text-anchor="middle">需求数据</text>
+        <rect x="560" y="160" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="635" y="185" text-anchor="middle">设计数据</text>
+        <rect x="560" y="220" width="150" height="40" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="635" y="245" text-anchor="middle">验证数据</text>
+        <line x1="230" y1="68" x2="560" y2="60" stroke="#64748b" stroke-width="1.3"></line>
+        <line x1="230" y1="154" x2="560" y2="120" stroke="#64748b" stroke-width="1.3"></line>
+        <line x1="230" y1="154" x2="560" y2="180" stroke="#64748b" stroke-width="1.3"></line>
+        <line x1="230" y1="240" x2="560" y2="240" stroke="#64748b" stroke-width="1.3"></line>
+        <text x="440" y="305" text-anchor="middle" font-size="11" fill="#5b6b84">安全性评估分配等级 → 目标强度自 A 至 E 递减</text>
+        <rect x="40" y="330" width="145" height="46" rx="6" fill="#fdedec" stroke="#c0392b" stroke-width="1.2"></rect>
+        <text x="112" y="358" text-anchor="middle">A 级 · 全目标</text>
+        <rect x="205" y="330" width="145" height="46" rx="6" fill="#fef5e7" stroke="#d68910"></rect>
+        <text x="277" y="358" text-anchor="middle">B 级</text>
+        <rect x="370" y="330" width="145" height="46" rx="6" fill="#fef9e7" stroke="#b7950b"></rect>
+        <text x="442" y="358" text-anchor="middle">C 级</text>
+        <rect x="535" y="330" width="145" height="46" rx="6" fill="#e9f7ef" stroke="#27ae60"></rect>
+        <text x="607" y="358" text-anchor="middle">D 级</text>
+        <rect x="700" y="330" width="145" height="46" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="772" y="358" text-anchor="middle">E 级 · 最低</text>
+        <text x="790" y="120" text-anchor="middle" font-size="11" fill="#5b6b84">四类数据</text>
+        <text x="790" y="138" text-anchor="middle" font-size="11" fill="#5b6b84">= 目标达成</text>
+        <text x="790" y="156" text-anchor="middle" font-size="11" fill="#5b6b84">的唯一准绳</text>
+      </svg>
+      <figcaption>图 5　软件生命周期过程与 DAL 目标强度</figcaption>
+    </figure>
+    <details open class="ds-mod" id="dsb-04-1">
+      <summary>生命周期与计划族</summary>
+      <div class="ds-mod-body">
+        <p>DO-178 把软件研制切成三组过程：<b>计划过程</b>先回答「怎么做、做到什么程度」；<b>开发过程</b>完成需求、设计、编码与集成；<b>综合过程</b>（验证、构型管理、质量保证、审定联络）贯穿始终，既监督开发也产出证据。本章依据是本地持有的 <b>DO-178B</b> 中文译稿（2010，全 109 页）；现行版本为 DO-178C（2011），其新增与变更由补充件承载——本组持有 <b>DO-330</b>（工具鉴定）与 <b>DO-331</b>（基于模型的开发与验证），更完整的标准地图见 ds-01。</p>
+        <p>计划不是行政文书，是符合性契约。<b>软件开发计划</b>规定生命周期与标准，<b>软件验证计划</b>规定方法与独立性，<b>构型管理计划</b>规定标识与基线，<b>质量保证计划</b>规定审计，<b>软件审定联络计划</b>规定与局方的接口；每份计划对应一族<b>计划数据</b>——四类数据（计划、需求、设计、验证）中的第一类。计划之间必须自洽：验证计划声称的独立性，要能在开发计划的人员与组织安排里找到支撑。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-04-2">
+      <summary>等级、数据与完整过程</summary>
+      <div class="ds-mod-body">
+        <p><b>软件等级 A–E</b> 由安全性评估分配（见 ds-06）。它不改变「做什么」，只改变「做到多严」：A 级要求达成全部适用目标，E 级几乎只要求完成功能。目标以表的形式列在标准附录，逐条对应一类输出——这就是<b>四类数据</b>（计划数据、需求数据、设计数据、验证数据）存在的理由：目标是否达成，以数据为准，不以口头为准。</p>
+        <p>「完整」体现在目标的覆盖面：<b>开发过程</b>要证明需求无歧义且覆盖系统分配、设计满足需求、代码实现设计、集成闭合接口；<b>综合过程</b>要证明验证活动本身被计划与评审过、构型项全程受控、质量保证独立于开发、审定联络记录完整。对显示软件，最易被低估的是<b>构型管理</b>——符号库、显示页定义、参数表都是构型项，一次符号微调若不走基线，右翼的验证结论就不再对应被试件。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-04-3">
+      <summary>显示软件特点与模型化、工具鉴定</summary>
+      <div class="ds-mod-body">
+        <p>显示软件有三个区别于一般机载软件的特点。其一，<b>符号生成是数据驱动的</b>：画什么由显示页定义与符号库决定（行业层面由 ARINC 661 一类接口标准约束用户系统与显示系统的分工，本页仅据公开元数据，见标准依据），代码与数据的边界必须划清，否则等级覆盖范围说不清。其二，<b>实时性是功能的一部分</b>：一帧迟到的空速指示与错误的空速指示同样误导，时序需求必须进入验证。其三，<b>人眼是最终裁判</b>：符号重叠、对比度不足、刷新撕裂这类缺陷只有在真实显示链路上才暴露，桌面单元测试覆盖不了。</p>
+        <p>两条补充路径。<b>基于模型的开发与验证（DO-331）</b>允许用模型替代或补充手工产物，但模型本身成为受控构型项，其验证与鉴定要求随之而来。凡是用于开发或验证的软件<b>工具</b>，若其失效可能引入或未检出错误，就必须按 DO-330 做<b>工具鉴定</b>——编译器、代码生成器、覆盖率分析器、模型仿真器都可能落网；鉴定等级由工具影响与工具鉴别力共同决定。对显示团队，模型化画法与自动化测试架通常正是工具鉴定投入最集中的地方。</p>
+      </div>
+    </details>
+    <div class="ds-src">
+      <h4>标准依据</h4>
+      <ul>
+        <li>本地：RTCA DO-178B《机载系统和设备合格审查中软件方面的考虑》中文译稿，2010，全 109 页（第 1–11 章）</li>
+        <li>本地：RTCA DO-331《基于模型的开发与验证》DO-178C 补充件，英文 138 页 + 中文 110 页（第 2 节、附录 A 目标表）</li>
+        <li>本地：RTCA DO-330《软件工具鉴定考虑》，2011-03，英文 138 页（工具影响与工具鉴定等级）</li>
+        <li>本地：SAE ARP4754B，2023-12 修订，系统需求向软/硬件分配相关章节（章节级指引）</li>
+        <li>联网（2026-11-23）：DO-178C 于 2011 年发布，配套 DO-330/331/332/333 四份补充件；检索未见 DO-178D 发布</li>
+        <li>联网（2026-11-23）[受限来源]：DO-178C 中英文本体为扫描件、无文字层且本机无 OCR——本页不引用其正文，C 版特有表述经补充件与官方摘要覆盖并标注来源边界</li>
+        <li>联网（2026-11-23）[受限来源]：ARINC 661 Part 1，ARINC 661P1-9，2024 Edition Supplement 9，2024-02-09 现行——标准全文为付费文档，仅据公开元数据（与 ds-01 标准依据同条目）</li>
+      </ul>
+    </div>
+    <div class="ds-xref">
+      <h4>相关章节</h4>
+      <a href="#ata-31">ATA 31 指示与记录</a>
+      <a href="#ata-45">ATA 45 中央维护</a>
+    </div>
+  </article>
+
+
+    <article class="ds" id="ds-05">
+    <div class="ds-head">
+      <h3><span class="ds-no">05</span> 硬件设计、开发与验证</h3>
+      <span class="ds-badge">标准依据 + 联网核实 2026-11-23</span>
+    </div>
+    <div class="ds-princ">
+      <p>第一性原理：显示硬件的存在理由是把电信号变成机组能看见的光，而它的失效特征是「渐变」——背光衰减、液晶响应变慢、接口接触不良，都不像软件那样非黑即白。因此硬件设计的核心不是「永不坏」（物理上不可能），而是<b>可预期地坏</b>：失效模式要被枚举、退化趋势要可监测、坏到什么程度必须被发现。DO-254 的配置项思维与 DO-160 的环境试验，都是围绕这两点建立的。换句话说：硬件保证的目标不是消除失效，而是让失效的形态、时机与后果都处在设计预期内。</p>
+    </div>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 460" font-size="12" fill="#1e293b" font-family="inherit"><defs><marker id="dsArr5_64748b" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker></defs>
+        <title>硬件生命周期与显示硬件链路</title>
+        <desc>左列为 DO-254 硬件生命周期五阶段，右侧为显示硬件信号链路，底部为 DO-160 环境试验类别。</desc>
+        <rect x="30" y="36" width="170" height="50" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="115" y="66" text-anchor="middle">硬件计划过程</text>
+        <rect x="30" y="116" width="170" height="50" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="115" y="146" text-anchor="middle">硬件需求过程</text>
+        <rect x="30" y="196" width="170" height="50" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="115" y="226" text-anchor="middle">硬件设计过程</text>
+        <rect x="30" y="276" width="170" height="50" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="115" y="306" text-anchor="middle">实现（RTL·PCB）</text>
+        <rect x="30" y="356" width="170" height="50" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="115" y="386" text-anchor="middle">硬件验证过程</text>
+        <line x1="115" y1="86" x2="115" y2="116" stroke="#64748b" stroke-width="1.4" marker-end="url(#dsArr5_64748b)"></line>
+        <line x1="115" y1="166" x2="115" y2="196" stroke="#64748b" stroke-width="1.4" marker-end="url(#dsArr5_64748b)"></line>
+        <line x1="115" y1="246" x2="115" y2="276" stroke="#64748b" stroke-width="1.4" marker-end="url(#dsArr5_64748b)"></line>
+        <line x1="115" y1="326" x2="115" y2="356" stroke="#64748b" stroke-width="1.4" marker-end="url(#dsArr5_64748b)"></line>
+        <rect x="300" y="150" width="120" height="64" rx="6" fill="#fef9e7" stroke="#b7950b" stroke-width="1.2"></rect>
+        <text x="360" y="178" text-anchor="middle">输入接口</text>
+        <text x="360" y="198" text-anchor="middle" font-size="11" fill="#5b6b84">总线·协议</text>
+        <rect x="450" y="150" width="120" height="64" rx="6" fill="#fef9e7" stroke="#b7950b" stroke-width="1.2"></rect>
+        <text x="510" y="178" text-anchor="middle">图形处理</text>
+        <text x="510" y="198" text-anchor="middle" font-size="11" fill="#5b6b84">FPGA·GPU</text>
+        <rect x="600" y="150" width="120" height="64" rx="6" fill="#fef9e7" stroke="#b7950b" stroke-width="1.2"></rect>
+        <text x="660" y="178" text-anchor="middle">驱动·背光</text>
+        <text x="660" y="198" text-anchor="middle" font-size="11" fill="#5b6b84">时序·亮度</text>
+        <rect x="750" y="150" width="120" height="64" rx="6" fill="#fef9e7" stroke="#b7950b" stroke-width="1.2"></rect>
+        <text x="810" y="178" text-anchor="middle">LCD·人眼</text>
+        <text x="810" y="198" text-anchor="middle" font-size="11" fill="#5b6b84">成像·感知</text>
+        <line x1="420" y1="182" x2="450" y2="182" stroke="#64748b" stroke-width="1.4"></line>
+        <line x1="570" y1="182" x2="600" y2="182" stroke="#64748b" stroke-width="1.4"></line>
+        <line x1="720" y1="182" x2="750" y2="182" stroke="#64748b" stroke-width="1.4"></line>
+        <polygon points="444,177 444,187 452,182" fill="#64748b"></polygon>
+        <polygon points="594,177 594,187 602,182" fill="#64748b"></polygon>
+        <polygon points="744,177 744,187 752,182" fill="#64748b"></polygon>
+        <text x="575" y="110" text-anchor="middle" font-size="11" fill="#5b6b84">显示硬件信号链路</text>
+        <rect x="300" y="350" width="100" height="38" rx="19" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="350" y="374" text-anchor="middle">温度</text>
+        <rect x="410" y="350" width="100" height="38" rx="19" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="460" y="374" text-anchor="middle">振动</text>
+        <rect x="520" y="350" width="100" height="38" rx="19" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="570" y="374" text-anchor="middle">湿度</text>
+        <rect x="630" y="350" width="100" height="38" rx="19" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="680" y="374" text-anchor="middle">冲击</text>
+        <rect x="740" y="350" width="100" height="38" rx="19" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="790" y="374" text-anchor="middle">电源·EMI</text>
+        <text x="575" y="320" text-anchor="middle" font-size="11" fill="#5b6b84">DO-160 环境试验类别（按安装位置选类别）</text>
+      </svg>
+      <figcaption>图 6　硬件生命周期与显示硬件链路</figcaption>
+    </figure>
+    <details open class="ds-mod" id="dsb-05-1">
+      <summary>硬件生命周期与等级</summary>
+      <div class="ds-mod-body">
+        <p>DO-254 把硬件研制同样切成「计划—需求—设计—实现—验证」的循环：<b>硬件计划过程</b>先定标准、生命周期与验证方法；<b>硬件需求过程</b>把系统分配变成可实现的条文；<b>硬件设计过程</b>把需求映射为架构与详细设计；<b>硬件实现过程</b>完成 RTL、网表与 PCB；<b>硬件验证过程</b>用仿真、原型与测试逐条关闭需求。</p>
+        <p><b>硬件等级 A–E</b>（hardware assurance level）与软件等级同构：按配置项失效导致的失效状态严重性分级，等级越高，要求达成的 DO-254 目标越多。本页依据是本地持有的 DO-254 英文原件（2000-04-19，137 页）；其更新版本 DO-254A/ED-80A 正由 RTCA SC-243 与 EUROCAE WG-128 编制（FRAC 2027-09，计划 2027-12 完成），见标准依据。验证的难点在于硬件的「实现即定型」：PCB 走线一旦制版就难以迭代，FPGA 位流一旦固化就要按构型管理走变更——因此 DO-254 要求在需求阶段就选定验证方法（分析、检查、仿真、测试），并在设计阶段为每条需求预留可观测、可注入的验证手段。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-05-2">
+      <summary>配置项、复杂电子与显示硬件链路</summary>
+      <div class="ds-mod-body">
+        <p><b>配置项</b>（configuration item）是 DO-254 的基本管理单元：一块板卡、一片 FPGA、一段不可分割的电路都可以是一个 CI，每个 CI 独立承担等级、独立出需求、独立验证。<b>复杂电子器件</b>——尤其是 FPGA 与不可测试的 ASIC——是硬件保证的难点：内部节点无法探针，等价性只能靠仿真覆盖率与形式化手段间接证明。显示系统恰好集中了这类器件：图形生成、时序控制、接口协议多由 FPGA 或专用处理器承担。</p>
+        <p>把镜头拉到系统层，显示硬件是一条<b>链路</b>：输入接口接收航电总线数据 → 图形处理与符号渲染 → 面板驱动与背光控制 → LCD/OLED 成像 → 人眼接收。链路上每一环都有自己的失效模式：接口误码、渲染错位、驱动失步、背光衰减、像素坏点。硬件设计的任务是让这些模式在需求阶段就被枚举，在验证阶段逐条有对策——这正是「可预期地坏」的落实。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-05-3">
+      <summary>环境鉴定与 COTS</summary>
+      <div class="ds-mod-body">
+        <p>机载设备必须在真实环境里活着，而不只是在实验室里工作。<b>DO-160</b>《机载设备的环境条件和试验程序》把环境切成温度、湿度、振动、冲击、电源输入、雷电与 HIRF、EMI 等若干节，每节给出条件类别与试验方法；显示单元作为安装在驾驶舱的电子设备，要按其安装位置选定类别并逐节取证。本页依据是本地持有的 DO-160F 中文版（418 页）作节结构讲解骨架；<b>现行版本为 DO-160G（2010-12）</b>，由 FAA AC 21-16G 引用——两者节结构连续，差异在具体条件与方法的修订。以显示单元为例，工业级面板的标称温度范围未必覆盖驾驶舱仪表板在太阳辐射下的高温工况，这类缺口正是环境鉴定要逐条点名、靠降额与散热设计补足的地方。</p>
+        <p><b>COTS</b>（商用现成品）器件与模块能显著降低成本与周期，但把它们装上飞机不等于完成保证：COTS 的失效数据、工艺变更通知、生命周期支持都不可控，因此必须用额外分析与试验补足——降额设计覆盖应力边界，环境试验覆盖条件包线，批次管理覆盖一致性。对显示硬件，面板、背光与接口芯片大量来自工业供应链，COTS 管理往往是型号保证计划里最容易被低估的一章。</p>
+      </div>
+    </details>
+    <div class="ds-src">
+      <h4>标准依据</h4>
+      <ul>
+        <li>本地：RTCA DO-254《机载电子硬件设计保证指南》，2000-04-19，英文 137 页（第 1–11 章）</li>
+        <li>本地：RTCA DO-160F《机载设备的环境条件和试验程序》中文版，418 页（节结构作讲解骨架）</li>
+        <li>本地：SAE ARP4754B，2023-12 修订，硬件需求分配与复杂电子器件相关章节（章节级指引）</li>
+        <li>联网（2026-11-23）：DO-254A/ED-80A 编制中——RTCA SC-243 任务书 Rev.3（2026-03-10）：FRAC 2027-09，计划 2027-12 完成</li>
+        <li>联网（2026-11-23）：DO-160G 为现行版本，2010-12 发布，经 FAA AC 21-16G 引用</li>
+        <li>联网（2026-11-23）[受限来源]：CAAC CTSO-C113b《机载多功能电子显示器》（2022 征求修订）与 SAE AS 8034B《机载多功能电子显示器最低工作性能标准》，2011-06——仅据 CAAC 技术标准规定页面与公开标准清单元数据</li>
+      </ul>
+    </div>
+    <div class="ds-xref">
+      <h4>相关章节</h4>
+      <a href="#ata-24">ATA 24 电源</a>
+      <a href="#ata-31">ATA 31 指示与记录</a>
+    </div>
+  </article>
+
+    <article class="ds" id="ds-06">
+    <div class="ds-head">
+      <h3><span class="ds-no">06</span> 安全性设计</h3>
+      <span class="ds-badge">标准依据 + 联网核实 2026-11-23</span>
+    </div>
+    <div class="ds-princ">
+      <p>第一性原理：显示系统最危险的失效不是罢工，而是<b>说谎</b>——一块空白屏机组立刻知道坏了，一块显示着错误高度的屏却会被当成真。安全性设计的全部努力，就是把这个不对称性压平：先用功能危害评估把「说谎」的后果定级，再用架构与开发保证把它的概率压到与后果相称的水平。ARP4761 系列的评估流程与 ARP4754 的开发保证，正是这套压平术的两道工序。它同时解释了为什么显示系统的安全性不能只靠测试兜底：说谎型失效往往在测试用例覆盖不到的边界上才现形。</p>
+    </div>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 440" font-size="12" fill="#1e293b" font-family="inherit"><defs><marker id="dsArr6_64748b" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker></defs>
+        <title>安全性评估流程与分析工具</title>
+        <desc>FHA、PSSA、SSA 三次评估自左向右递进，下方为 FMEA、FTA、CCA 分析工具与评估产出（失效状态分类、DAL 分配），底部给出显示系统三类典型失效状态。</desc>
+        <rect x="40" y="36" width="230" height="64" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="155" y="62" text-anchor="middle">FHA 功能危害评估</text>
+        <text x="155" y="84" text-anchor="middle" font-size="11" fill="#5b6b84">定失效状态与严重性</text>
+        <rect x="325" y="36" width="230" height="64" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="440" y="62" text-anchor="middle">PSSA 初步系统安全性评估</text>
+        <text x="440" y="84" text-anchor="middle" font-size="11" fill="#5b6b84">向架构分配安全性要求</text>
+        <rect x="610" y="36" width="230" height="64" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="725" y="62" text-anchor="middle">SSA 系统安全性评估</text>
+        <text x="725" y="84" text-anchor="middle" font-size="11" fill="#5b6b84">确认实现满足要求</text>
+        <line x1="270" y1="68" x2="325" y2="68" stroke="#64748b" stroke-width="1.4"></line>
+        <line x1="555" y1="68" x2="610" y2="68" stroke="#64748b" stroke-width="1.4"></line>
+        <polygon points="317,63 317,73 325,68" fill="#64748b"></polygon>
+        <polygon points="602,63 602,73 610,68" fill="#64748b"></polygon>
+        <text x="40" y="140" font-size="11" fill="#5b6b84">分析工具</text>
+        <rect x="40" y="150" width="100" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="90" y="174" text-anchor="middle">FMEA</text>
+        <rect x="150" y="150" width="90" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="195" y="174" text-anchor="middle">FTA</text>
+        <rect x="250" y="150" width="130" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="315" y="174" text-anchor="middle">CCA（ZSA·PRA·CMA）</text>
+        <rect x="440" y="140" width="400" height="86" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+        <text x="640" y="166" text-anchor="middle">评估产出</text>
+        <text x="640" y="190" text-anchor="middle" font-size="11" fill="#5b6b84">失效状态分类（灾难性 … 无影响）</text>
+        <text x="640" y="210" text-anchor="middle" font-size="11" fill="#5b6b84">→ 开发保证等级 DAL A–E</text>
+        <line x1="725" y1="100" x2="725" y2="140" stroke="#64748b" stroke-width="1.4" marker-end="url(#dsArr6_64748b)"></line>
+        <line x1="380" y1="169" x2="440" y2="169" stroke="#64748b" stroke-width="1.4" marker-end="url(#dsArr6_64748b)"></line>
+        <rect x="40" y="290" width="360" height="104" rx="6" fill="#fdedec" stroke="#c0392b" stroke-width="1.2"></rect>
+        <text x="220" y="316" text-anchor="middle">显示失效状态示例</text>
+        <text x="60" y="342" font-size="11">· 空白／清屏：信息彻底丧失，可察</text>
+        <text x="60" y="364" font-size="11">· 冻结：画面停更，陈旧伪装成实时</text>
+        <text x="60" y="386" font-size="11">· 误导：显示与真实不符，最危险</text>
+        <line x1="640" y1="226" x2="300" y2="290" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5,4"></line>
+        <text x="640" y="262" text-anchor="middle" font-size="11" fill="#5b6b84">后果定级驱动架构与保证要求</text>
+      </svg>
+      <figcaption>图 7　安全性评估流程与分析工具</figcaption>
+    </figure>
+    <details open class="ds-mod" id="dsb-06-1">
+      <summary>FHA、PSSA、SSA 主线</summary>
+      <div class="ds-mod-body">
+        <p>ARP4761 系列把安全性评估组织成三次递进的对话。<b>FHA（功能危害评估）</b>在系统功能层面问「这个功能没了或错了，后果是什么」，把失效状态按严重性分为灾难性（Catastrophic）、危险/严重（Hazardous）、重大（Major）、轻微（Minor）、无安全影响（No Safety Effect）——注意这正是软件与硬件等级的输入：等级不是拍脑袋，而是被后果推出来的。<b>PSSA（初步系统安全性评估）</b>在架构尚可更改时介入，针对 FHA 确认的失效状态向候选架构索要安全性要求——哪些功能必须独立、哪些通道必须隔离、开发保证要做到哪一级。</p>
+        <p><b>SSA（系统安全性评估）</b>在实现完成后收口：用分析、试验与服役经验确认实际系统确实满足 PSSA 提出的要求。三次评估构成闭环——FHA 定后果，PSSA 定要求，SSA 验证闭环；一旦 SSA 发现缺口，要么改设计回到 PSSA，要么改结论回到 FHA。评估活动本身也要安排独立性——评估人员与被评估设计的职责分离，是结论可信的前提。本页依据是本地持有的 ARP4761 中文版（331 页）与 <b>ARP4761A</b>（2023，中文 921 页 + 英文 692 页）——A 版取代旧版并扩展了过程与工具的覆盖。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-06-2">
+      <summary>失效状态与 FMEA、FTA</summary>
+      <div class="ds-mod-body">
+        <p>定量与定性工具各管一半。<b>FMEA（失效模式与影响分析）</b>自下而上：枚举每个部件、每种失效模式，逐条追问对系统的影响——显示单元的「无输出」模式在这里会被追成「关键信息丧失」。<b>FMEDA</b> 进一步加入失效率数据，把定性判断变成定量证据。<b>FTA（故障树分析）</b>自上而下：从「灾难性失效状态」这个顶事件出发，用逻辑门往下拆，直到能与部件失效率对接。两者互为校验：FMEA 防漏枚举，FTA 防低估组合。</p>
+        <p>对显示系统，最要紧的失效状态有三类：<b>空白</b>（信息彻底丧失，机组立刻察觉，危害高但可察）、<b>冻结</b>（画面停止更新，陈旧信息伪装成实时，察觉延迟）、<b>误导</b>（显示与真实状态不符，最危险——机组会按错误信息做出「正确动作」）。FHA 给这三类定级，FMEA 与 FTA 分别从部件侧和顶事件侧约束其发生概率，两路证据共同支撑 SSA 的结论。在架构层面，显示系统还常用<b>失效-工作</b>（检测到失效后转入降级但仍可用的工作状态）与<b>失效-静默</b>（检测到失效即主动断开输出，避免以错误信息误导机组）两类失效响应，约束失效状态的呈现方式。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-06-3">
+      <summary>独立性、共模与等级分配</summary>
+      <div class="ds-mod-body">
+        <p>独立性是余度设计的骨骼，<b>共模</b>是它的软肋。两路通道如果共享电源、共享同一份软件缺陷、共享同一供应商同一批次的芯片，那么「独立」只在图纸上成立。安全性评估要求用 <b>CCA（共因分析）</b>把纸面独立还原成物理独立：区域安全性分析（ZSA）查物理邻接，特定风险分析（PRA）查外部事件，共模分析（CMA）逐项审查设计、环境与人因共因。对显示系统，典型的共模陷阱包括双通道共用同一图形库缺陷、共用同一块电源模块、以及两块屏幕并排安装在同一次鸟撞或碎片冲击的路径上。</p>
+        <p><b>DAL（开发保证等级）</b>的分配是安全性评估的出口：FHA 定后果、PSSA 定要求，最终落成配置项的 A–E 等级，等级再驱动 DO-178（软件）与 DO-254（硬件）的目标覆盖与独立性要求。等级与架构相互牵制：把关键显示功能拆得越碎、越独立，单个配置项承担的后果越轻、等级越低，但接口与集成复杂度上升——PSSA 正是在这架天平上做权衡，而不是先画架构再补评估。</p>
+      </div>
+    </details>
+    <div class="ds-src">
+      <h4>标准依据</h4>
+      <ul>
+        <li>本地：SAE ARP4761《安全性评估指南》中文版，331 页（FHA、PSSA、SSA 与 CCA 各节）</li>
+        <li>本地：SAE ARP4761A-2023，中文版 921 页 + 英文版 692 页（第 4–9 章过程与附录工具）</li>
+        <li>本地：SAE ARP4754B，2023-12 修订，PSSA、SSA 与开发保证相关章节（章节级指引）</li>
+        <li>本地：RTCA DO-178B 中文译稿，2010，第2章（安全性目标到软件保证等级）</li>
+        <li>联网（2026-11-23）：ARP4761A（2023）取代 ARP4761 的版本关系与新增内容——以本地两版封面与目录对照为准，联网来源与检索状态见账本</li>
+        <li>本地：RTCA DO-254《机载电子硬件设计保证指南》，2000-04-19，英文 137 页，第 6 章（Verification）——开发保证等级到硬件目标的驱动（章节级指引）</li>
+      </ul>
+    </div>
+    <div class="ds-xref">
+      <h4>相关章节</h4>
+      <a href="#ata-24">ATA 24 电源</a>
+      <a href="#ata-31">ATA 31 指示与记录</a>
+    </div>
+  </article>
+
+    <article class="ds" id="ds-07">
+    <div class="ds-head">
+      <h3><span class="ds-no">07</span> 适航性设计与符合性验证</h3>
+      <span class="ds-badge">标准依据 + 联网核实 2026-11-23</span>
+    </div>
+    <div class="ds-princ">
+      <p>第一性原理：适航不是「产品做完了去拿个证」，而是<b>把安全目标翻译成可检查条款、再逐条交出证据</b>的过程。对显示系统，这个翻译有两跳：第一跳把「机组要能正确判断飞行状态」翻成 CCAR-25 的布局、告警与系统安全性条款；第二跳把条款翻成型号项目里的符合性方法与证据。两跳之间任何一环含糊，审定就会停在那里——适航性设计的任务，就是在研制开始时把这两跳铺通。这两跳的顺序不能颠倒：先有条款与方法，才有设计输入；反过来做的项目，最后总要在审定现场补课。</p>
+    </div>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 430" font-size="12" fill="#1e293b" font-family="inherit"><defs><marker id="dsArr7_64748b" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker></defs>
+        <title>符合性证据链与三当局基线</title>
+        <desc>从适航条款与专用条件经符合性方法、证据形态到局方审定关闭的四步链条，下方为证据形态与三当局符合性基线。</desc>
+        <rect x="30" y="50" width="190" height="76" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="125" y="80" text-anchor="middle">适航条款与专用条件</text>
+        <text x="125" y="104" text-anchor="middle" font-size="11" fill="#5b6b84">CCAR-25 / FAR 25 / CS-25</text>
+        <rect x="250" y="50" width="190" height="76" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="345" y="80" text-anchor="middle">符合性方法</text>
+        <text x="345" y="104" text-anchor="middle" font-size="11" fill="#5b6b84">分析·试验·检查·演示</text>
+        <rect x="470" y="50" width="190" height="76" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="565" y="80" text-anchor="middle">符合性证据</text>
+        <text x="565" y="104" text-anchor="middle" font-size="11" fill="#5b6b84">报告·试验件·数据</text>
+        <rect x="690" y="50" width="160" height="76" rx="6" fill="#e9f7ef" stroke="#27ae60" stroke-width="1.2"></rect>
+        <text x="770" y="80" text-anchor="middle">局方审定</text>
+        <text x="770" y="104" text-anchor="middle" font-size="11" fill="#5b6b84">逐环核对·关闭</text>
+        <line x1="220" y1="88" x2="250" y2="88" stroke="#64748b" stroke-width="1.4"></line>
+        <line x1="440" y1="88" x2="470" y2="88" stroke="#64748b" stroke-width="1.4"></line>
+        <line x1="660" y1="88" x2="690" y2="88" stroke="#64748b" stroke-width="1.4"></line>
+        <polygon points="244,83 244,93 250,88" fill="#64748b"></polygon>
+        <polygon points="464,83 464,93 470,88" fill="#64748b"></polygon>
+        <polygon points="684,83 684,93 690,88" fill="#64748b"></polygon>
+        <text x="40" y="160" font-size="11" fill="#5b6b84">证据形态</text>
+        <rect x="40" y="168" width="95" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="87" y="191" text-anchor="middle">分析</text>
+        <rect x="145" y="168" width="95" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="192" y="191" text-anchor="middle">试验</text>
+        <rect x="250" y="168" width="95" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="297" y="191" text-anchor="middle">检查</text>
+        <rect x="355" y="168" width="95" height="36" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="402" y="191" text-anchor="middle">演示</text>
+        <rect x="560" y="160" width="290" height="44" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+        <text x="705" y="187" text-anchor="middle" font-size="11">构型标识必须与被审件对应</text>
+        <line x1="565" y1="126" x2="565" y2="160" stroke="#64748b" stroke-width="1.3" marker-end="url(#dsArr7_64748b)"></line>
+        <text x="60" y="275" font-size="11" fill="#5b6b84">符合性基线与政策（检索 2026-11-23）</text>
+        <rect x="60" y="290" width="170" height="40" rx="20" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="145" y="315" text-anchor="middle">CCAR-25-R4</text>
+        <rect x="250" y="290" width="170" height="40" rx="20" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="335" y="315" text-anchor="middle">14 CFR 25（≥25-149）</text>
+        <rect x="440" y="290" width="170" height="40" rx="20" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="525" y="315" text-anchor="middle">CS-25 Amd 28</text>
+        <rect x="630" y="290" width="170" height="40" rx="20" fill="#fef5e7" stroke="#d68910"></rect>
+        <text x="715" y="315" text-anchor="middle">CPG-7（2022）</text>
+        <text x="440" y="385" text-anchor="middle" font-size="11" fill="#5b6b84">每一条条款 → 一个方法 → 一组证据 → 一次审定关闭</text>
+      </svg>
+      <figcaption>图 8　符合性证据链与三当局基线</figcaption>
+    </figure>
+    <details open class="ds-mod" id="dsb-07-1">
+      <summary>适航要求从哪里来</summary>
+      <div class="ds-mod-body">
+        <p>适航要求有三个层次。<b>顶层是法规</b>：CCAR-25《运输类飞机适航标准》对显示相关功能给出条款级要求——§25.1309(a) 要求设备在各种可预期运行条件下完成功能，§25.1309 另要求系统失效状态概率受控并提供警告信息，§25.1301 规定设备种类与设计同预定功能相适应、标牌与安装符合限制、安装后功能正常，§25.1321 约束仪表布局与可见度，§25.1322 约束警告灯、戒备灯与提示灯的颜色，§25.1529 与附录 H 要求申请人编制适航当局可接受的持续适航文件（ICA）。这些条款是型号合格审定的符合性基线，项目不得自行放宽。</p>
+        <p><b>中层是审定政策与专用条件</b>：CCAR-21 规定型号合格审定的程序框架；对条款未覆盖的新技术（例如新型显示构型或触屏交互），局方以专用条件（special conditions，部分资料亦译作特殊条件）补充要求，其效力与条款同等。<b>底层是可接受符合性方法</b>：CAAC 审定政策指导 CPG-7（2022）把 CCAR-25 各条款的可接受符合性方法整理成册，并给出 FAA/EASA 对应指导的参考清单，是把条款翻译成项目动作的直接工具。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-07-2">
+      <summary>符合性方法与证据链</summary>
+      <div class="ds-mod-body">
+        <p><b>符合性方法</b>（means of compliance，MoC）回答「用什么方式证明这条条款被满足」。CPG-7 与国际通行做法给出符合性方法选项（检查、演示、试验、分析等，属 CPG-7 的 MoC 清单）；ARP4754B §5.5.5 的四种验证方法则为检查/审查、分析、测试或演示、相似性/服务经验——两者同源而粒度不同。条款不同，方法组合不同——布局可见度靠检查与人因分析，系统安全性靠定量分析加故障注入试验，显示性能靠试验加演示。方法在项目早期就要选定，因为它决定要造什么试验件、留什么数据、请谁来评审。CPG-7 特别写明：咨询通告提供的是「一种可接受的符合性方法，但并不是唯一的方法」，且不更改规章要求——方法选择权在项目，责任也在项目。</p>
+        <p><b>证据链</b>是审定的实际对象：每条条款对应一个符合性声明，声明后面挂着一组证据——分析报告、试验大纲与结果、检查记录、演示纪要，以及贯穿其间的构型标识。证据必须与被审件对应：试验用的软件版本、硬件序列号、试验件构型都要可追溯，否则「证据有效」无从谈起。局方审定就是沿这条链逐环核对，关闭一条条款即接受其整条链。实际项目里，证据链的维护成本往往高于产出成本——报告版本、试验记录、构型清单的每一次变动都要回写符合性矩阵，否则声明与证据会悄然脱节。</p>
+        <p>环境与技术标准构成另一条基线：<b>§25.1316</b> 要求电气与电子系统在雷电环境下仍能正常工作，显示系统作为电气/电子设备必须纳入雷电间接效应防护的符合性考虑；机载设备还需按 <b>DO-160</b> 的环境条件与试验程序（温度、振动、湿度、电源输入等）验证，并通过 <b>TSO</b>（技术标准规定）或等效方式表明设备级符合性——<b>CTSO-C113b</b> 对电子飞行显示器的性能与环境要求即为一例。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-07-3">
+      <summary>三当局对照与持续适航</summary>
+      <div class="ds-mod-body">
+        <p>三大审定体系的条款同源而有别：中国 CCAR-25-R4（2016-03-17 发文）以运输类飞机适航标准为基线；美国 14 CFR 25 现行于 eCFR（2026-03-23 快照），编号修订至少到 25-149；欧洲 CS-25 为 Amendment 28（2023-12-15，ED Decision 2023/021/R）。同一显示系统若要多体系取证，需要做条款差异分析——CPG-7 的参考清单正是为此准备的，它把 CCAR-25 条款与 FAA/EASA 对应指导并列，差异点即项目的风险点。</p>
+        <p><b>持续适航</b>把适航性从取证延伸到服役：§25.1529 要求申请人根据附录 H 编制适航当局可接受的<b>持续适航文件（ICA）</b>（含适航限制与维护要求）；它与局方在服役后颁发的<b>适航指令（AD）</b>性质不同——前者是申请人提交的持续适航文件，后者是局方的强制性指令。附录 H 规定其内容格式；显示系统的亮度衰减、背光寿命、面板更换周期都要进这份文件。取证时埋下的构型与数据基础，服役后就是排查与追溯的抓手——这正是「适航性设计」要从研制第一天开始的原因。持续适航文件的质量在服役数年后才见分晓：写不清的限制条款会让运营商要么过度维护、要么漏检——这是审定文件对运营经济性的长期影响。</p>
+      </div>
+    </details>
+    <div class="ds-src">
+      <h4>标准依据</h4>
+      <ul>
+        <li>本地：CCAR-25-R4《运输类飞机适航标准》全文，2016-03-17 发文，§25.1301、§25.1309、§25.1316、§25.1321、§25.1322、§25.1529 与附录 H（ccar25r4.pdf + ccar25r4_mu.txt，19.6 万汉字）</li>
+        <li>联网（2026-11-23，CAAC 规章表核对，未持本地全文）：CCAR-21《民用航空产品和零部件合格审定规定》现行版次（章节级指引：型号合格审定程序依据）</li>
+        <li>联网（2026-11-23，已取回官方附件正文）：CAAC 审定政策指导 CPG-7《关于〈运输类飞机适航标准〉（CCAR-25）可接受符合性方法的政策指南》，2022-09-16 发文，官方附件 PDF http://www.caac.gov.cn/PHONE/XXGK_17/XXGK/ZFGW/202404/P020240409308602452264.pdf</li>
+        <li>联网（2026-11-23）[受限来源]：FAA AC 25-11B《电子飞行甲板显示器》，2014-10-07——官方 PDF https://www.faa.gov/documentLibrary/media/Advisory_Circular/ac_25-11b.pdf，直连 403 未取回正文，仅据官方 AC 清单元数据</li>
+        <li>联网（2026-11-23）：FAA AC 25.1302-1《机组使用的安装系统与设备》，2013-05-03，状态 Active</li>
+        <li>联网（2026-11-23）：EASA CS-25 Amendment 28，2023-12-15（ED Decision 2023/021/R；官方文件 2025-11-20 修订勘误第 1171 页）</li>
+        <li>联网（2026-11-23）：14 CFR 25 编号修订 ≥ 25-149（Docket FAA-2019-0343《舱室减压准则》，生效 2023-08-14）；25-148 杂项技术修订 87 FR 75710（2022-12-09，勘误 88 FR 2813，2023-01-18）；25-146 生效 2018-11-19（83 FR 47548）</li>
+        <li>联网（2026-11-23）：FAA–EASA 差异对照（SSD，14 CFR 25 Amendment 25-145 ↔ CS-25 Amendment 21，更新 2023-11-27）——多体系取证的条款差异基线</li>
+        <li>本地：SAE ARP4754B，2023-12 修订，§5.5.5 四种验证方法（检查/审查、分析、测试或演示、相似性/服务经验）——中英文原文对照核实</li>
+        <li>本地：RTCA DO-160F《机载设备环境条件和试验程序》，418 页（环境条件与试验，章节级指引）</li>
+        <li>联网（2026-11-23）[受限来源]：CTSO-C113b《电子飞行显示器》技术标准规定与 AS 8034B 座舱电子显示器最低性能标准——标准全文为付费/受限文档，仅据公开元数据</li>
+      </ul>
+    </div>
+    <div class="ds-xref">
+      <h4>相关章节</h4>
+      <a href="#ata-31">ATA 31 指示与记录</a>
+      <a href="#ata-45">ATA 45 中央维护</a>
+    </div>
+  </article>
+
+    <article class="ds" id="ds-08">
+    <div class="ds-head">
+      <h3><span class="ds-no">08</span> 冗余架构与集成验证确认</h3>
+      <span class="ds-badge">标准依据 + 联网核实 2026-11-23</span>
+    </div>
+    <div class="ds-princ">
+      <p>第一性原理：余度的全部逻辑可以压成一句话——<b>用多个不完美的通道，换一个足够可信的结果</b>。这句话自带三个推论：通道之间必须<b>独立</b>（否则多个通道会一起错），结果必须<b>可仲裁</b>（否则多出来的通道只会制造分歧），失效必须<b>可切换</b>（否则余度只在图纸上存在）。显示系统的双/三余度架构、交叉链路与切换逻辑，都是这三个推论的工程展开。这三个推论同时给出了余度设计的三条验收标准：独立性可论证、仲裁规则可追溯、切换行为可实测。</p>
+    </div>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 900 540" font-size="12" fill="#1e293b" font-family="inherit">
+<title id="ds9t8">三余度显示架构（示意）</title>
+<desc id="ds9d8">三套符号生成通道经交叉耦合排分别选通至机长与副驾驶显示；通道表决、故障隔离与降级重构构成切换逻辑；底部共模屏障保证独立性。示意·通用架构，非特定机型。</desc>
+<defs><marker id="dsArr8_2563eb" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker><marker id="dsArr8_d97706" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#d97706"/></marker><marker id="dsArr8_dc2626" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" fill="#dc2626"/></marker></defs>
+<rect x="20" y="60" width="150" height="64" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="95" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">符号生成 A</text>
+<text x="95" y="108" text-anchor="middle" font-size="11" fill="#64748b">IPC 通道 A</text>
+<rect x="20" y="170" width="150" height="64" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="95" y="198" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">符号生成 B</text>
+<text x="95" y="218" text-anchor="middle" font-size="11" fill="#64748b">IPC 通道 B</text>
+<rect x="20" y="280" width="150" height="64" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="95" y="308" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">符号生成 C</text>
+<text x="95" y="328" text-anchor="middle" font-size="11" fill="#64748b">IPC 通道 C</text>
+<rect x="210" y="40" width="250" height="330" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="335" y="62" text-anchor="middle" font-size="11" fill="#92400e">交叉耦合排（每台显示可任选 A/B/C）</text>
+<rect x="245" y="90" width="200" height="70" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="345" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">机长显示选通</text>
+<text x="345" y="138" text-anchor="middle" font-size="11" fill="#64748b">选通 · 多数表决</text>
+<rect x="245" y="230" width="200" height="70" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="345" y="258" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">副驾驶显示选通</text>
+<text x="345" y="278" text-anchor="middle" font-size="11" fill="#64748b">选通 · 多数表决</text>
+<rect x="600" y="90" width="260" height="70" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="730" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">显示单元 · 机长</text>
+<text x="730" y="138" text-anchor="middle" font-size="11" fill="#64748b">可任选 A/B/C 供号</text>
+<rect x="600" y="230" width="260" height="70" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="730" y="258" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">显示单元 · 副驾驶</text>
+<text x="730" y="278" text-anchor="middle" font-size="11" fill="#64748b">可任选 A/B/C 供号</text>
+<line x1="170" y1="92" x2="245" y2="125" stroke="#2563eb" stroke-width="1.6" marker-end="url(#dsArr8_2563eb)"/>
+<line x1="170" y1="92" x2="245" y2="265" stroke="#2563eb" stroke-width="1.6" marker-end="url(#dsArr8_2563eb)"/>
+<line x1="170" y1="202" x2="245" y2="125" stroke="#2563eb" stroke-width="1.6" marker-end="url(#dsArr8_2563eb)"/>
+<line x1="170" y1="202" x2="245" y2="265" stroke="#2563eb" stroke-width="1.6" marker-end="url(#dsArr8_2563eb)"/>
+<line x1="170" y1="312" x2="245" y2="125" stroke="#2563eb" stroke-width="1.6" marker-end="url(#dsArr8_2563eb)"/>
+<line x1="170" y1="312" x2="245" y2="265" stroke="#2563eb" stroke-width="1.6" marker-end="url(#dsArr8_2563eb)"/>
+<line x1="445" y1="125" x2="600" y2="125" stroke="#2563eb" stroke-width="2" marker-end="url(#dsArr8_2563eb)"/>
+<line x1="445" y1="265" x2="600" y2="265" stroke="#2563eb" stroke-width="2" marker-end="url(#dsArr8_2563eb)"/>
+<rect x="230" y="390" width="190" height="50" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="325" y="412" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">通道表决</text>
+<text x="325" y="430" text-anchor="middle" font-size="11" fill="#64748b">2oo3 · 去除个别异常</text>
+<rect x="440" y="390" width="190" height="50" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="535" y="412" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">故障隔离</text>
+<text x="535" y="430" text-anchor="middle" font-size="11" fill="#64748b">切除失效通道</text>
+<rect x="650" y="390" width="210" height="50" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="755" y="412" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">降级重构</text>
+<text x="755" y="430" text-anchor="middle" font-size="11" fill="#64748b">3→2→1 逐级降级</text>
+<line x1="325" y1="390" x2="325" y2="370" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#dsArr8_d97706)"/>
+<path d="M535 390 L535 382 L460 382 L460 370" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#dsArr8_d97706)"/>
+<path d="M860 415 L876 415 L876 450 L430 450 L430 370" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#dsArr8_d97706)"/>
+<rect x="600" y="310" width="260" height="50" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="610" y="330" font-size="11" fill="#991b1b">降级路径示意：A 失效 → 隔离 A</text>
+<text x="610" y="348" font-size="11" fill="#991b1b">→ B/C 交叉接管 → 画面不中断</text>
+<line x1="600" y1="335" x2="460" y2="335" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#dsArr8_dc2626)"/>
+<rect x="20" y="460" width="860" height="65" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="40" y="480" font-size="12" font-weight="bold" fill="#334155">共模屏障（余度的价值取决于独立性）</text>
+<rect x="40" y="488" width="250" height="30" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="165" y="508" text-anchor="middle" font-size="12" fill="#0f172a">独立电源</text>
+<rect x="310" y="488" width="250" height="30" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="435" y="508" text-anchor="middle" font-size="12" fill="#0f172a">独立软件</text>
+<rect x="580" y="488" width="250" height="30" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="705" y="508" text-anchor="middle" font-size="12" fill="#0f172a">物理隔离</text>
+</svg>
+      <figcaption>图 9　三余度显示架构与信号切换</figcaption>
+    </figure>
+    <details open class="ds-mod" id="dsb-08-1">
+      <summary>冗余的第一性原理</summary>
+      <div class="ds-mod-body">
+        <p>从「用多个不完美的通道换一个足够可信的结果」出发，三条推论逐一展开。<b>独立</b>：通道间不能共享足以同时击穿它们的缺陷——电源、软件、结构、维护差错都要分开算，这就是 ds-06 讲的共模分析在架构上的落点。<b>仲裁</b>：多个通道结论不一致时必须有规则决定信谁——表决、优先级、健康监控，规则本身要作为需求来设计与验证。<b>切换</b>：检测到通道异常后要把它的输出摘出去，并把替代通道接上，切换的触发条件、延迟与可观测性同样要被验证。</p>
+        <p>余度不是越多越好：通道数上升，独立性维护、仲裁复杂度与验证工作量同步上升，而收益递减。选双余度还是三余度，本质是把「失效概率目标」与「独立性可达程度」放在天平两端——这个决策属于 PSSA，而不是画图时的随手选择。独立性因此不是一句定性口号，而是可以逐项审查的设计属性。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-08-2">
+      <summary>双·三余度架构与切换</summary>
+      <div class="ds-mod-body">
+        <p>典型显示架构沿两条轴组织。<b>按生成端</b>：符号生成可以集中在双/三台符号生成器（图形计算机），也可以下放到每个显示单元自带——集中式便于仲裁与统一构型，分布式减少单点但增加一致性维护。<b>按显示端</b>：每块屏幕可以由固定通道驱动，也可以经交叉链路从任一通道取信号；交叉链路让单台生成器故障不致于让某块屏变黑，代价是切换矩阵与隔离设计。</p>
+        <p><b>切换逻辑</b>是架构里最需要验证的部分：什么时候判通道失效（瞬态还是持续）、切换是否无扰（画面不闪烁不跳变）、切换后构型是否上报、能否切回。每一次切换都要在集成阶段用故障注入实测，而不是靠分析宣称。一套示意的双余度配置（示意，非某机型实际数据）是：两台符号生成器互为热备，任一失效即由健康监控触发切换，交叉链路保证两块主显示器都能拿到健康信号。</p>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-08-3">
+      <summary>集成验证与符合性闭环</summary>
+      <div class="ds-mod-body">
+        <p>V 字右翼在这里收口。<b>集成</b>按层次爬升：先在台架上验证单个显示单元与符号生成器，再做系统级集成——把数据源、告警、余度切换接进来，用代表性的任务场景跑通；每一层集成都有对应的集成测试用例，用例从左翼的需求与接口定义派生。<b>确认</b>（validation）与验证（verification）分工不同：验证问「做出来的东西符合规格吗」，确认问「规格本身满足运行意图吗」——显示系统的确认往往要靠驾驶舱铁鸟、模拟器与试飞，由飞行员按真实任务评估可读性、告警可理解性与工作负荷。</p>
+        <p>最后是<b>证据链</b>闭环：每层集成与验证的结论，连同构型标识、试验数据与不符合项处置，汇成符合性声明的支撑材料，交给审定沿链核对（见 ds-07）。右翼全部关闭之日，才是左翼每一句需求真正兑现之时——这正是 V 字模型把「集成验证确认」单列一章的原因。符合性闭环还有一个容易被忽略的侧面：不符合项的处置记录本身也是证据——它证明问题被发现、被分析、被关闭，而不是被掩盖。</p>
+        <p><b>持续适航</b>把闭环延伸到服役：取证时的构型、限制与试验数据进入 §25.1529 与附录 H 的持续适航文件后，成为运营商维护与局方追溯的依据（见 ds-07）——试飞与服役中暴露的显示问题回流为改进需求，闭环因此覆盖整个服役期。</p>
+      </div>
+    </details>
+    <div class="ds-src">
+      <h4>标准依据</h4>
+      <ul>
+        <li>本地：SAE ARP4754B，2023-12 修订，系统集成、验证与确认相关章节（章节级指引）</li>
+        <li>本地：SAE ARP4761A-2023，中文版 921 页，独立性、共模与分区相关章节（章节级指引）</li>
+        <li>本地：RTCA DO-178B 中文译稿，2010，第4章与第6章（软件验证过程与活动）</li>
+        <li>本地：RTCA DO-254，2000-04-19，英文 137 页，第6章（Verification）</li>
+        <li>本地：CCAR-25-R4，§25.1309（系统安全性）与 §25.1529（持续适航）</li>
+        <li>联网（2026-11-23）[受限来源]：ARINC 661P1-9，2024 Edition Supplement 9，2024-02-09 现行——驾驶舱显示系统接口范围与符号行为仅据公开元数据</li>
+      </ul>
+    </div>
+    <div class="ds-xref">
+      <h4>相关章节</h4>
+      <a href="#ata-22">ATA 22 自动飞行</a>
+      <a href="#ata-24">ATA 24 电源</a>
+      <a href="#ata-31">ATA 31 指示与记录</a>
+      <a href="#ata-45">ATA 45 中央维护</a>
+    </div>
+  </article>
+  <article class="ds" id="ds-09">
+    <div class="ds-head">
+      <h3><span class="ds-no">09</span> 显示系统详细设计</h3>
+      <span class="ds-badge">工程全景 + 可落地示例 · 示意·通用架构</span>
+    </div>
+    <div class="ds-princ">
+      <p>第一性原理：显示系统的设计可以还原为一条信息链的四次转换——传感器把物理量变成数据，计算与符号生成把数据变成像素规则，显示单元把规则变成光，机组把光变成态势与决策。链条上任何一环的偏差都会原样传到人眼：算错则符号错（误导），算慢则符号旧（冻结），传丢则符号缺（空白），画不清则符号在而读不出（可读性失效）。因此详细设计的三条主线是：<b>职责划分</b>（谁算、谁画、谁送——IDU 与 IPC 的边界）、<b>交联定义</b>（外部系统经过什么总线送来什么信息）、<b>降级路径</b>（任一环失效后机组还剩什么可用信息）。本章按工程全景展开整体架构（9a）、IDU（9b）、IPC（9c）与其他未尽事项（9d）；其中的清单与参数一律以「示意·通用架构」呈现——手上无机型/厂所资料，不画任何真实接线；付费标准仅据公开元数据，出处逐条标注 [受限来源]。</p>
+    </div>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 386" font-size="12" fill="#1e293b" font-family="inherit">
+        <title>显示系统分层架构</title>
+        <desc>自上而下分为机组层、IDU 显示与控制层、IPC 符号生成与页面管理层、总线与网络层、外部系统层；左右两条平行链表示余度通道 A/B——示意·通用架构，非特定机型。图中单条总线/外部带为图面简化，物理为 A/B 双份并行；IPC → IDU 的 ARINC 818 视频链路单独标出。</desc>
+        <rect x="320" y="16" width="240" height="38" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="440" y="40" text-anchor="middle">机组：感知 → 理解 → 决策</text>
+        <rect x="150" y="86" width="250" height="48" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <rect x="480" y="86" width="250" height="48" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="275" y="115" text-anchor="middle">IDU-A（显示 + 光标/旋钮）</text>
+        <text x="605" y="115" text-anchor="middle">IDU-B（显示 + 光标/旋钮）</text>
+        <rect x="150" y="170" width="250" height="48" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+        <rect x="480" y="170" width="250" height="48" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+        <text x="275" y="199" text-anchor="middle">IPC-A：符号 / 页面 / 健康管理</text>
+        <text x="605" y="199" text-anchor="middle">IPC-B：符号 / 页面 / 健康管理</text>
+        <rect x="120" y="254" width="640" height="38" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+        <text x="440" y="278" text-anchor="middle">总线与网络（IPC ↔ 外部）：ARINC 429 · AFDX（ARINC 664）· 离散与模拟</text>
+        <rect x="120" y="316" width="640" height="32" rx="6" fill="#f1f5f9" stroke="#94a3b8"></rect>
+        <text x="440" y="337" text-anchor="middle">外部系统：大气数据 / 姿态基准 / FMS / 自动飞行 / 告警 CAS / TCAS·WXR·地形 / 维护 BITE</text>
+        <line x1="360" y1="54" x2="275" y2="86" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="520" y1="54" x2="605" y2="86" stroke="#64748b" stroke-width="1.5"></line>
+        <line x1="275" y1="134" x2="275" y2="170" stroke="#2563eb" stroke-width="1.5"></line>
+        <line x1="605" y1="134" x2="605" y2="170" stroke="#2563eb" stroke-width="1.5"></line>
+        <line x1="275" y1="218" x2="275" y2="254" stroke="#d35400" stroke-width="1.5"></line>
+        <line x1="605" y1="218" x2="605" y2="254" stroke="#d35400" stroke-width="1.5"></line>
+        <line x1="400" y1="194" x2="480" y2="194" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3"></line>
+        <text x="440" y="242" text-anchor="middle" font-size="11" fill="#5b6b84">交叉链路：健康状态 / 控制权（尽量少）</text>
+        <text x="440" y="155" text-anchor="middle" font-size="11" fill="#5b6b84">IPC → IDU：ARINC 818 视频</text>
+        <text x="440" y="378" text-anchor="middle" font-size="10.5" fill="#5b6b84">A/B 两条链路自交联到显示各自成链；图中单条总线/外部带为图面简化，物理为双通道并行</text>
+        <line x1="275" y1="292" x2="275" y2="316" stroke="#d35400" stroke-width="1.5"></line>
+        <line x1="605" y1="292" x2="605" y2="316" stroke="#d35400" stroke-width="1.5"></line>
+      </svg>
+      <figcaption>图 1　显示系统分层架构（示意·通用架构，非特定机型）</figcaption>
+    </figure>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 372" font-size="12" fill="#1e293b" font-family="inherit">
+        <title>外部系统交联信号流</title>
+        <desc>左侧为五类源系统，中间为总线与网络带，右侧为 IPC 与 IDU 页面落点（PFD/ND/EI/SYS/FMS）——示意·通用架构，非特定机型。图中单条总线带与单个 IPC/IDU 框为图面简化，物理为 A/B 双份并行。</desc>
+        <rect x="20" y="20" width="190" height="44" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="115" y="47" text-anchor="middle">大气数据 / 姿态基准</text>
+        <rect x="20" y="86" width="190" height="44" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="115" y="113" text-anchor="middle">FMS 航路与性能</text>
+        <rect x="20" y="152" width="190" height="44" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="115" y="179" text-anchor="middle">自动飞行指引</text>
+        <rect x="20" y="218" width="190" height="44" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="115" y="245" text-anchor="middle">告警计算机 CAS</text>
+        <rect x="20" y="284" width="190" height="44" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="115" y="311" text-anchor="middle">中央维护 / BITE</text>
+        <rect x="260" y="20" width="360" height="308" rx="8" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+        <text x="440" y="52" text-anchor="middle">总线与网络（A/B 双通道）</text>
+        <text x="440" y="92" text-anchor="middle">ARINC 429 · AFDX（ARINC 664）· 离散与模拟</text>
+        <rect x="310" y="130" width="260" height="56" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+        <text x="440" y="155" text-anchor="middle">IPC：符号生成 · 页面管理</text>
+        <text x="440" y="175" text-anchor="middle">健康管理 · 余度表决</text>
+        <text x="440" y="226" text-anchor="middle">↓ ARINC 818 视频</text>
+        <rect x="310" y="250" width="260" height="60" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"></rect>
+        <text x="440" y="274" text-anchor="middle">IDU 页面落点</text>
+        <text x="440" y="296" text-anchor="middle">PFD · ND · HSI · EI · SYS · FMS</text>
+        <line x1="210" y1="42" x2="260" y2="80" stroke="#2563eb" stroke-width="1.4"></line>
+        <line x1="210" y1="108" x2="260" y2="96" stroke="#2563eb" stroke-width="1.4"></line>
+        <line x1="210" y1="174" x2="260" y2="112" stroke="#2563eb" stroke-width="1.4"></line>
+        <line x1="210" y1="240" x2="260" y2="128" stroke="#2563eb" stroke-width="1.4"></line>
+        <line x1="210" y1="306" x2="260" y2="144" stroke="#2563eb" stroke-width="1.4"></line>
+                        <text x="440" y="360" text-anchor="middle" font-size="11" fill="#5b6b84">（示意：源 → 总线 → IPC → 页面；A/B 双通道对称，图中单链为图面简化，物理各自成链）</text>
+        <rect x="660" y="120" width="150" height="64" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"></rect>
+        <text x="735" y="146" text-anchor="middle">健康状态 / 交叉通报</text>
+        <text x="735" y="168" text-anchor="middle" font-size="11" fill="#5b6b84">（A ↔ B 通道）</text>
+        <line x1="660" y1="142" x2="570" y2="150" stroke="#6a1b9a" stroke-width="1.4"></line>
+        <line x1="660" y1="162" x2="570" y2="272" stroke="#6a1b9a" stroke-width="1.4"></line>
+      </svg>
+      <figcaption>图 2　外部系统交联信号流（示意·通用架构，非特定机型）</figcaption>
+    </figure>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 300" font-size="12" fill="#1e293b" font-family="inherit">
+        <title>IDU 页面族与控制布局</title>
+        <desc>IDU 正面示意：显示区划分为 PFD/ND/HSI/EI/SYS/FMS 六类页面卡片，底部为亮度旋钮、页选择旋钮与光标确认键组成的控件带——示意·通用布局。</desc>
+        <rect x="60" y="20" width="760" height="220" rx="10" fill="#fafafa" stroke="#455a64" stroke-width="1.5"></rect>
+        <rect x="80" y="40" width="220" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="190" y="85" text-anchor="middle">PFD 主飞行</text>
+        <rect x="320" y="40" width="220" height="80" rx="6" fill="#e8f5e9" stroke="#2e7d32"></rect>
+        <text x="430" y="85" text-anchor="middle">ND 导航</text>
+        <rect x="560" y="40" width="240" height="80" rx="6" fill="#fff4e6" stroke="#d35400"></rect>
+        <text x="680" y="85" text-anchor="middle">EI 发动机指示</text>
+        <rect x="80" y="140" width="220" height="80" rx="6" fill="#f3e5f5" stroke="#6a1b9a"></rect>
+        <text x="190" y="185" text-anchor="middle">HSI 水平状态</text>
+        <rect x="320" y="140" width="220" height="80" rx="6" fill="#fce4ec" stroke="#ad1457"></rect>
+        <text x="430" y="185" text-anchor="middle">SYS 系统概览</text>
+        <rect x="560" y="140" width="240" height="80" rx="6" fill="#e0f2f1" stroke="#00695c"></rect>
+        <text x="680" y="185" text-anchor="middle">FMS 航路 / 性能</text>
+        <rect x="60" y="254" width="760" height="34" rx="6" fill="#eceff1" stroke="#90a4ae"></rect>
+        <text x="220" y="276" text-anchor="middle">亮度旋钮</text>
+        <text x="440" y="276" text-anchor="middle">页选择旋钮 / 光标</text>
+        <text x="660" y="276" text-anchor="middle">确认键 · 告警指示</text>
+        <line x1="340" y1="254" x2="340" y2="240" stroke="#90a4ae"></line>
+        <line x1="540" y1="254" x2="540" y2="240" stroke="#90a4ae"></line>
+      </svg>
+      <figcaption>图 3　IDU 页面族与控制布局（示意·通用布局，非特定机型）</figcaption>
+    </figure>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 300" font-size="12" fill="#1e293b" font-family="inherit">
+        <title>IPC 总线与网络拓扑</title>
+        <desc>IPC 内部（处理器与图形模块）经接口模块连接 ARINC 429 收发、AFDX 交换网络、ARINC 818 视频与离散/模拟 I/O；A/B 双网并行并有交叉链路——示意·通用架构。处理器/图形模块/IDU 物理双份，图面简化为单框。</desc>
+        <rect x="40" y="40" width="200" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+        <text x="140" y="76" text-anchor="middle">处理器</text>
+        <text x="140" y="96" text-anchor="middle">显示应用 / 健康管理</text>
+        <text x="140" y="116" text-anchor="middle">时间与空间分区</text>
+        <rect x="40" y="170" width="200" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+        <text x="140" y="200" text-anchor="middle">图形模块</text>
+        <text x="140" y="220" text-anchor="middle">符号渲染 / 帧缓存</text>
+        <rect x="320" y="30" width="150" height="46" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="395" y="58" text-anchor="middle">429 收发接口</text>
+        <rect x="320" y="96" width="150" height="46" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="395" y="124" text-anchor="middle">AFDX 端口</text>
+        <rect x="320" y="162" width="150" height="46" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="395" y="190" text-anchor="middle">818 视频接口</text>
+        <rect x="320" y="228" width="150" height="46" rx="6" fill="#eaf1fb" stroke="#2563eb"></rect>
+        <text x="395" y="256" text-anchor="middle">离散 / 模拟 I/O</text>
+        <rect x="560" y="60" width="130" height="56" rx="6" fill="#fff4e6" stroke="#d35400"></rect>
+        <text x="625" y="85" text-anchor="middle">交换网络 A</text>
+        <text x="625" y="103" text-anchor="middle">VLAN / 虚链路</text>
+        <rect x="560" y="170" width="130" height="56" rx="6" fill="#fff4e6" stroke="#d35400"></rect>
+        <text x="625" y="195" text-anchor="middle">交换网络 B</text>
+        <text x="625" y="213" text-anchor="middle">冗余并行</text>
+        <rect x="760" y="100" width="100" height="90" rx="6" fill="#f3e5f5" stroke="#6a1b9a"></rect>
+        <text x="810" y="139" text-anchor="middle">IDU</text>
+        <text x="810" y="159" text-anchor="middle">显示链路</text>
+        <text x="810" y="179" text-anchor="middle">控制回传</text>
+        <line x1="240" y1="85" x2="320" y2="53" stroke="#2e7d32" stroke-width="1.4"></line>
+        <line x1="240" y1="95" x2="320" y2="119" stroke="#2e7d32" stroke-width="1.4"></line>
+        <line x1="240" y1="205" x2="320" y2="185" stroke="#2e7d32" stroke-width="1.4"></line>
+        <line x1="240" y1="215" x2="320" y2="251" stroke="#2e7d32" stroke-width="1.4"></line>
+        <line x1="470" y1="119" x2="560" y2="88" stroke="#d35400" stroke-width="1.4"></line>
+        <line x1="470" y1="119" x2="560" y2="198" stroke="#d35400" stroke-width="1.4"></line>
+        <path d="M470 185 L470 160 L760 160 L760 145" stroke="#6a1b9a" stroke-width="1.4" fill="none"/>
+        <line x1="690" y1="88" x2="760" y2="125" stroke="#d35400" stroke-width="1.4"></line>
+        <line x1="690" y1="198" x2="760" y2="165" stroke="#d35400" stroke-width="1.4"></line>
+        <text x="440" y="292" text-anchor="middle" font-size="11" fill="#5b6b84">（示意：双网并行、交叉链路只传状态；A/B 全链物理双份、单框为图面简化；参数以 ICD 为准）</text>
+              <line x1="625" y1="116" x2="625" y2="170" stroke="#6a1b9a" stroke-width="1.2" stroke-dasharray="4 3"></line>
+</svg>
+      <figcaption>图 4　IPC 总线与网络拓扑（示意·通用架构，非特定机型）</figcaption>
+    </figure>
+    <figure class="ds-fig">
+      <svg class="ds-svg" role="img" viewBox="0 0 880 300" font-size="12" fill="#1e293b" font-family="inherit">
+        <title>显示系统其他未尽事项全景</title>
+        <desc>四象限示意：机内自检与维护、电源与冷却、备份与扩展（备份仪表/HUD/EFB）、网络与信息安全；各象限标注其失效后果与验证落点——示意·通用架构。</desc>
+        <rect x="40" y="30" width="380" height="110" rx="8" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+        <text x="230" y="66" text-anchor="middle"><tspan font-weight="bold">机内自检与维护</tspan></text>
+        <text x="230" y="92" text-anchor="middle">故障可发现 · 可隔离 · 可下传</text>
+        <text x="230" y="118" text-anchor="middle">ATA 45 / 31 · 验证：地面 + 飞行中</text>
+        <rect x="460" y="30" width="380" height="110" rx="8" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+        <text x="650" y="66" text-anchor="middle"><tspan font-weight="bold">电源与冷却</tspan></text>
+        <text x="650" y="92" text-anchor="middle">供电质量与热边界内保持显示</text>
+        <text x="650" y="118" text-anchor="middle">ATA 24 / 26 · 验证：DO-160 试验</text>
+        <rect x="40" y="160" width="380" height="110" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"></rect>
+        <text x="230" y="196" text-anchor="middle"><tspan font-weight="bold">备份与扩展</tspan></text>
+        <text x="230" y="222" text-anchor="middle">主显示全失效时的独立信息路径</text>
+        <text x="230" y="248" text-anchor="middle">备份仪表 · HUD · EFB 信息边界</text>
+        <rect x="460" y="160" width="380" height="110" rx="8" fill="#e0f2f1" stroke="#00695c" stroke-width="1.2"></rect>
+        <text x="650" y="196" text-anchor="middle"><tspan font-weight="bold">网络与信息安全</tspan></text>
+        <text x="650" y="222" text-anchor="middle">网联节点暴露面 · 隔离 · 升级</text>
+        <text x="650" y="248" text-anchor="middle">暴露评估与审定路径（内容任务展开）</text>
+        <text x="440" y="292" text-anchor="middle" font-size="11" fill="#5b6b84">（示意：四主题按「失效后果 → 设计要点 → 验证与审定落点」展开）</text>
+      </svg>
+      <figcaption>图 5　显示系统其他未尽事项全景（示意·通用架构，非特定机型）</figcaption>
+    </figure>
+    <details open class="ds-mod" id="dsb-09-1">
+      <summary>9a 整体架构（IDU·IPC·交联）</summary>
+      <div class="ds-mod-body">
+        <p>整体架构先回答三个问题：画面在哪里生成（IPC 的符号生成与页面管理）、在什么上显示（IDU 的显示组件与人机控件）、数据从哪里来（经总线与网络交联的外部系统）。典型分工是 IPC 集中算、IDU 就近显：图形算力与页面逻辑收敛在 IPC，IDU 专注像素呈现、亮度与环境适应以及光标/旋钮交互；两条余度通道（A/B）各自成链，交叉处只交换健康状态与必要的控制权。下面两张清单把「谁与谁连、连什么」落成可讨论的表格——均为示意，不是任何机型的接口规范。</p>
+        <p><b>职责划分的权衡</b>集中在四件事。其一，<b>算力归属</b>：符号生成与页面逻辑集中在 IPC，可统一构型、统一升级、便于做跨页面一致性检查，代价是 IPC 到每块屏的视频链路成为单点——因此视频链路本身要有主/备或旁路，且 IPC 失效时 IDU 至少能显示本机生成的告警与备份画面。其二，<b>线缆与重量</b>：集中算意味着长距离视频传输，近端算则意味着把处理器、存储与散热搬进每块屏后面；运输机通常取折中——核心页面集中生成，备份与告警保留近端通路。其三，<b>热与维护</b>：集中散热更易管理，分散发热要求每块屏独立降额与温度监控；维护边界要划到 LRU 级，否则外场更换时构型与校准数据无处安放。其四，<b>余度独立性</b>：A/B 两条链路各自从交联、符号生成到显示成链，交叉处只交换健康状态与必要控制权，表决点尽量少——表决点越多，共模与软件缺陷的影响面越大（共因分析见 ds-06）。图 1、图 2 的单条总线/外部带为图面简化，物理为 A/B 双份并行。</p>
+        <p><b>交联的三类信息与降级路径</b>：外部交联按性质分三类——<b>周期数据</b>（大气数据、姿态、发动机参数）要求刷新周期与数据龄期被显式监控，超龄即按失效处理；<b>事件数据</b>（告警、模式变化、构型事件）要求不丢、不重、时序可追溯；<b>维护数据</b>（故障码、寿命计数、自检结果）要求与构型严格绑定。降级路径因此要逐跳定义：触发条件（谁判定、依据什么数据、多长时间完成）、跳变后的画面构型（哪些元素保留、哪些显式失效）、恢复条件。典型量级上通道切换应在人无感知的帧间隔内完成，页面级重构允许秒级——这些是工程示意值，必须由需求与试验确认，而非照抄本页。</p>
+                          <p>模块内三张图依次给出设备级（LRU 与双套布置）、功能级（功能块与数据流）与组件接口细节（端口 / 方向 / 承载），均为示意，不对应任何具体机型的接口规范。</p>
+          <figure class="ds-fig" id="dsi-9a-1">
+            <svg class="ds-svg" role="img" viewBox="0 0 880 340" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>整体设备级架构</title>
+              <desc>设备级架构示意：IDU×3 与 IPC-A/B 双套、外部交联/电源冷却/维护三类接口 LRU 及其连接；非特定机型。</desc>
+              <text x="24" y="16" text-anchor="start" font-size="11" fill="#5b6b84">（LRU 视角 · 示意）</text>
+              <rect x="70" y="24" width="190" height="60" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="165" y="58" text-anchor="middle" font-size="12">IDU 机长侧</text>
+              <rect x="345" y="24" width="190" height="60" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="440" y="58" text-anchor="middle" font-size="12">IDU 中央</text>
+              <rect x="620" y="24" width="190" height="60" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="715" y="58" text-anchor="middle" font-size="12">IDU 副驾驶侧</text>
+              <rect x="140" y="140" width="220" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="250" y="179" text-anchor="middle" font-size="12">IPC-A</text>
+              <rect x="520" y="140" width="220" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="630" y="179" text-anchor="middle" font-size="12">IPC-B</text>
+              <rect x="60" y="260" width="300" height="60" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+              <text x="210" y="294" text-anchor="middle" font-size="12">外部交联接口 LRU（A/B 双套）</text>
+              <rect x="420" y="260" width="200" height="60" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+              <text x="520" y="294" text-anchor="middle" font-size="12">电源 + 冷却（双套）</text>
+              <rect x="660" y="260" width="160" height="60" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+              <text x="740" y="294" text-anchor="middle" font-size="12">维护接口 LRU</text>
+              <line x1="165" y1="84" x2="200" y2="140" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="440" y1="84" x2="300" y2="140" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="440" y1="84" x2="580" y2="140" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="715" y1="84" x2="630" y2="140" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="200" y1="210" x2="200" y2="260" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="250" y1="210" x2="340" y2="260" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="630" y1="210" x2="340" y2="260" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="360" y1="190" x2="420" y2="280" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="520" y1="190" x2="480" y2="260" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="740" y1="175" x2="740" y2="260" stroke="#64748b" stroke-width="1.4"></line>
+            </svg>
+            <figcaption>图 9a-1　整体设备级架构（示意·非特定机型）</figcaption>
+          </figure>
+
+                    <figure class="ds-fig" id="dsi-9a-2">
+            <svg class="ds-svg" role="img" viewBox="0 0 880 320" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>整体功能级架构</title>
+              <desc>功能级架构示意：传感接入→数据处理→符号生成→页面管理→显示驱动主链，人机交互/健康管理/余度表决支撑支路；非特定机型。</desc>
+              <text x="440" y="22" text-anchor="middle" font-size="11" fill="#5b6b84">功能级架构（功能视角 · 示意）</text>
+              <rect x="20" y="60" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="95" y="104" text-anchor="middle" font-size="12">传感接入</text>
+              <rect x="190" y="60" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="265" y="104" text-anchor="middle" font-size="12">数据处理</text>
+              <rect x="360" y="60" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="435" y="104" text-anchor="middle" font-size="12">符号生成</text>
+              <rect x="530" y="60" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="605" y="104" text-anchor="middle" font-size="12">页面管理</text>
+              <rect x="700" y="60" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="775" y="104" text-anchor="middle" font-size="12">显示驱动</text>
+              <line x1="170" y1="100" x2="190" y2="100" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="340" y1="100" x2="360" y2="100" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="510" y1="100" x2="530" y2="100" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="680" y1="100" x2="700" y2="100" stroke="#64748b" stroke-width="1.4"></line>
+              <rect x="100" y="200" width="180" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="190" y="239" text-anchor="middle" font-size="12">人机交互（输入编码 · 反馈）</text>
+              <rect x="370" y="200" width="180" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="460" y="239" text-anchor="middle" font-size="12">健康管理（监控 · 降级）</text>
+              <rect x="640" y="200" width="180" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="730" y="239" text-anchor="middle" font-size="12">余度表决 / 切换</text>
+              <line x1="280" y1="200" x2="250" y2="140" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="400" y1="200" x2="430" y2="140" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="700" y1="200" x2="760" y2="140" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="280" y1="235" x2="370" y2="235" stroke="#64748b" stroke-width="1.4"></line>
+              <text x="865" y="170" text-anchor="end" font-size="11" fill="#5b6b84">→ 人眼 / 机组</text>
+            </svg>
+            <figcaption>图 9a-2　整体功能级架构（示意·非特定机型）</figcaption>
+          </figure>
+
+                    <figure class="ds-fig" id="dsi-9a-3">
+            <svg class="ds-svg" role="img" viewBox="0 0 880 380" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>组件接口细节</title>
+              <desc>组件接口细节示意表：组件端口、方向与承载三列六行；非特定机型。</desc>
+              <rect x="40" y="30" width="300" height="40" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="190" y="54" text-anchor="middle" font-size="12" font-weight="600">组件 · 端口</text>
+              <rect x="340" y="30" width="120" height="40" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="400" y="54" text-anchor="middle" font-size="12" font-weight="600">方向</text>
+              <rect x="460" y="30" width="380" height="40" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="650" y="54" text-anchor="middle" font-size="12" font-weight="600">承载</text>
+              <rect x="40" y="70" width="300" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="190" y="97" text-anchor="middle" font-size="12">IDU 视频输入</text>
+              <rect x="340" y="70" width="120" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="400" y="97" text-anchor="middle" font-size="12">入</text>
+              <rect x="460" y="70" width="380" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="650" y="97" text-anchor="middle" font-size="12">ARINC 818（[受限来源]）</text>
+              <rect x="40" y="116" width="300" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="190" y="143" text-anchor="middle" font-size="12">IDU 控制输入</text>
+              <rect x="340" y="116" width="120" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="400" y="143" text-anchor="middle" font-size="12">入</text>
+              <rect x="460" y="116" width="380" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="650" y="143" text-anchor="middle" font-size="12">离散 / 模拟（旋钮 · 按键 · 亮度）</text>
+              <rect x="40" y="162" width="300" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="190" y="189" text-anchor="middle" font-size="12">IPC 系统数据</text>
+              <rect x="340" y="162" width="120" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="400" y="189" text-anchor="middle" font-size="12">入</text>
+              <rect x="460" y="162" width="380" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="650" y="189" text-anchor="middle" font-size="12">AFDX（ARINC 664）[受限来源]</text>
+              <rect x="40" y="208" width="300" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="190" y="235" text-anchor="middle" font-size="12">IPC 传感数据</text>
+              <rect x="340" y="208" width="120" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="400" y="235" text-anchor="middle" font-size="12">入</text>
+              <rect x="460" y="208" width="380" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="650" y="235" text-anchor="middle" font-size="12">ARINC 429 [受限来源]</text>
+              <rect x="40" y="254" width="300" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="190" y="281" text-anchor="middle" font-size="12">IPC 维护接口</text>
+              <rect x="340" y="254" width="120" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="400" y="281" text-anchor="middle" font-size="12">双向</text>
+              <rect x="460" y="254" width="380" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="650" y="281" text-anchor="middle" font-size="12">AFDX / 专用维护口（[受限来源]）</text>
+              <rect x="40" y="300" width="300" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="190" y="327" text-anchor="middle" font-size="12">IDU / IPC 电源·冷却</text>
+              <rect x="340" y="300" width="120" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="400" y="327" text-anchor="middle" font-size="12">入</text>
+              <rect x="460" y="300" width="380" height="46" fill="#fff" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="650" y="327" text-anchor="middle" font-size="12">28 V DC · 强制风冷（ATA 24 / 26）</text>
+            </svg>
+            <figcaption>图 9a-3　组件接口细节（示意·非特定机型）</figcaption>
+          </figure>
+
+<div class="ds-example">
+          <h4>【可落地示例】外部系统交联接口清单（示意）</h4>
+          <table>
+            <thead><tr><th>源系统</th><th>信息族</th><th>方向</th><th>典型承载</th><th>落点页面</th></tr></thead>
+            <tbody>
+              <tr><td>大气数据 / 姿态基准</td><td>空速、高度、姿态、航向</td><td>入</td><td>ARINC 429 / AFDX</td><td>PFD、ND</td></tr>
+              <tr><td>FMS</td><td>航路、航点、性能</td><td>入</td><td>AFDX（ARINC 664）</td><td>ND、FMS 页</td></tr>
+              <tr><td>自动飞行</td><td>飞行指引、模式</td><td>入</td><td>ARINC 429</td><td>PFD</td></tr>
+              <tr><td>告警计算机</td><td>CAS 告警与提示</td><td>入</td><td>ARINC 429 / AFDX</td><td>PFD、EI、SYS</td></tr>
+              <tr><td>中央维护</td><td>故障与维护数据</td><td>双向</td><td>AFDX / 离散</td><td>SYS 维护页</td></tr>
+              <tr><td>IPC → IDU</td><td>渲染画面 / 视频</td><td>出</td><td>ARINC 818 视频</td><td>IDU 显示屏</td></tr>
+            </tbody>
+          </table>
+          <p class="ds-example-note">示意·通用架构（非特定机型实测）；来源档位：B（[受限来源] ARINC 429/664/818 公开元数据 + 联网核实，检索日 2026-11-23）；承载方式与页面归属为工程量级示意，非接口规范。</p>
+        </div>
+        <div class="ds-example">
+          <h4>【可落地示例】ARINC 429 字结构（示意）</h4>
+          <table>
+            <thead><tr><th>字段</th><th>位段（示意）</th><th>作用</th></tr></thead>
+            <tbody>
+              <tr><td>标号 Label</td><td>8 bit</td><td>标识信号类别</td></tr>
+              <tr><td>SDI</td><td>2 bit</td><td>源 / 目的识别</td></tr>
+              <tr><td>数据 Data</td><td>19 bit</td><td>数值或离散编码（BNR / BCD 等）</td></tr>
+              <tr><td>SSM</td><td>2 bit</td><td>符号 / 状态矩阵（正常、失效等）</td></tr>
+              <tr><td>奇偶位</td><td>1 bit</td><td>奇校验</td></tr>
+            </tbody>
+          </table>
+          <p class="ds-example-note">示意·通用架构（非特定机型实测）；来源档位：B（[受限来源] ARINC 429 公开元数据 + 联网核实，检索日 2026-11-23）；具体标号→信号映射必须以项目接口控制文件（ICD）为准。</p>
+        </div>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-09-2">
+      <summary>9b IDU 详细设计（PFD·ND·HSI·EI·SYS·FMS）</summary>
+      <div class="ds-mod-body">
+        <p>IDU 是信息链的最后一次转换：把 IPC 送来的符号规则变成机组可读的光。工程上按任务把画面组织成六类页面——<b>PFD</b> 姿态制导最小信息集、<b>ND</b> 战术与战略导航、<b>HSI</b> 水平状态的独立/组合呈现与备份价值、<b>EI</b> 发动机参数与告警联动、<b>SYS</b> 系统概览页族（液压/电气/燃油/环控/起落架等，一页一系统族）、<b>FMS</b> 与 CDU 分工的航路与性能页面；页面切换、亮度与告警抑制由控件带与软件共同完成。人因口径与布局依据见 ds-02，告警与布局的条款依据见 ds-07。</p>
+        <p><b>六类页面的工程要点</b>。PFD 按「中央姿态、两侧带状参数、顶部模式、底部航向与引导」分区，信息密度以不遮挡姿态为硬约束；空速与高度带的失效要用旗标或显式失效字符，不能停在最后有效值；抖动抑制、数据源标识与气压基准提示属于「可判真伪」的落地项。ND 在地图与罗盘两种基本形态间切换，航路、台站、交通、气象、地形按图层叠加，图层优先级与自动抑制规则（如近地时地形压过气象）必须进入需求；测距环与方位刻度服务于距离方位的快速心算。HSI 可独立呈现，也可与姿态/航向组合；作为备份时它的价值在于与主路径不同的数据源与显示链路，设计重点不是画面多漂亮，而是「主显示全失效后它还在、还算得对」。EI 把发动机参数按发动机分组、按参数族排布，正常范围静默、超限高亮并与告警联动；参数失效同样显式标注。SYS 页族一页一系统族，用阀、泵、汇流条、门的图形化拓扑表达构型，数据来自各系统控制器而非直接传感器，因此页面上要能区分「系统真实状态」与「页面数据中断」。FMS 页与 CDU/MCDU 分工：CDU 负责录入与战术查询，大页面负责航路、性能与进度全局呈现；两者数据同源、互为校验，页面航路必须与 CDU 及自动飞行实际跟随的航路一致。</p>
+        <p><b>页面管理与失效降级</b>。页切换、亮度、告警抑制由控件带与软件共同完成：控件映射要一致（同一旋钮在不同页面含义不漂移）、反馈明确、防误触；亮度调节同时服务日光可读与夜间暗适应。失效降级按配置项逐条定义：某数据源失效时，对应元素是失效指示、失效-工作（降级可用）还是失效-静默（断开输出），由安全性评估决定（见 ds-06）；切换过程中不应出现空白帧或半渲染状态。人因口径（布局、编码、反馈、工作负荷）见 ds-02，布局与告警的条款依据见 ds-07——每条画面规则都应能同时回答「谁要求的」（安全性/人因/条款）与「怎么证明做到了」（验证方法）。</p>
+                          <p>模块内六张图中，前四张为画面示意构图（PFD / ND / EI / SYS），非某机型实际符号规格；后两张分别给出 IDU 内部的设备级与功能级架构，均为示意。</p>
+                  <p>模块内六张图中，前四张为画面示意构图（PFD / ND / EI / SYS），非某机型实际符号规格；后两张分别给出 IDU 内部的设备级与功能级架构，均为示意。</p>
+          <figure class="ds-fig" id="dsi-9b-1">
+            <svg class="ds-svg" role="img" viewBox="0 0 640 400" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>PFD 显示示例</title>
+              <desc>PFD 画面示意构图：速度带、高度带、中央姿态区、顶部 FMA、底部航向与右侧 VS；非特定机型实际符号规格。</desc>
+              <rect x="20" y="20" width="600" height="360" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"></rect>
+              <text x="320" y="38" text-anchor="middle" font-size="11" fill="#5b6b84">PFD 示意</text>
+              <rect x="140" y="50" width="360" height="30" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"></rect>
+              <text x="320" y="70" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">FMA 飞行模式</text>
+              <rect x="60" y="80" width="70" height="240" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"></rect>
+              <text x="95" y="95" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">空速</text>
+              <text x="95" y="150" text-anchor="middle" font-size="12" fill="#0f172a">260</text>
+              <text x="95" y="210" text-anchor="middle" font-size="12" fill="#0f172a">240</text>
+              <rect x="510" y="80" width="70" height="240" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"></rect>
+              <text x="545" y="95" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">高度</text>
+              <text x="545" y="150" text-anchor="middle" font-size="11" fill="#0f172a">10100</text>
+              <text x="545" y="210" text-anchor="middle" font-size="11" fill="#0f172a">10000</text>
+              <line x1="60" y1="120" x2="130" y2="120" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="510" y1="120" x2="580" y2="120" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="60" y1="180" x2="130" y2="180" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="510" y1="180" x2="580" y2="180" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="60" y1="240" x2="130" y2="240" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="510" y1="240" x2="580" y2="240" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="60" y1="300" x2="130" y2="300" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="510" y1="300" x2="580" y2="300" stroke="#64748b" stroke-width="1.4"></line>
+              <rect x="200" y="100" width="240" height="80" rx="4" fill="#bae6fd" stroke="#64748b" stroke-width="1.2"></rect>
+              <rect x="200" y="180" width="240" height="80" rx="4" fill="#fde68a" stroke="#64748b" stroke-width="1.2"></rect>
+              <text x="320" y="130" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">姿态</text>
+              <line x1="260" y1="140" x2="380" y2="140" stroke="#64748b" stroke-width="1"></line>
+              <line x1="260" y1="220" x2="380" y2="220" stroke="#64748b" stroke-width="1"></line>
+              <polygon points="320,168 332,194 320,187 308,194" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"></polygon>
+              <rect x="586" y="100" width="24" height="200" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"></rect>
+              <rect x="180" y="330" width="280" height="30" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"></rect>
+              <text x="320" y="350" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">航向 270</text>
+            </svg>
+            <figcaption>图 9b-1　PFD 显示示例（示意·非特定机型）</figcaption>
+          </figure>
+
+
+                              <figure class="ds-fig" id="dsi-9b-2">
+            <svg class="ds-svg" role="img" viewBox="0 0 640 400" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>ND 显示示例</title>
+              <desc>ND 地图模式示意构图：航路与航点、测距环、气象与交通叠加、风与航向标注；非特定机型实际符号规格。</desc>
+              <rect x="20" y="20" width="600" height="360" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"></rect>
+              <text x="320" y="45" text-anchor="middle" font-size="11" fill="#5b6b84">HDG 270</text>
+              <rect x="60" y="60" width="520" height="280" rx="4" fill="#f0f9ff" stroke="#94a3b8" stroke-width="1.2"></rect>
+              <circle cx="320" cy="200" r="90" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 5"></circle>
+              <circle cx="320" cy="200" r="130" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="5 5"></circle>
+              <polygon points="90,246 145,238 168,264 154,294 104,300 84,274" fill="#86efac" stroke="#16a34a" stroke-width="1.2"></polygon>
+              <text x="126" y="274" text-anchor="middle" font-size="11" fill="#14532d" font-weight="600">气象</text>
+              <polygon points="320,186 332,210 320,203 308,210" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"></polygon>
+              <polygon points="540,64 548,84 540,78 532,84" fill="#0f172a" stroke="#0f172a" stroke-width="1.2"></polygon>
+              <text x="540" y="100" text-anchor="middle" font-size="11" fill="#0f172a" font-weight="600">N</text>
+              <text x="110" y="320" text-anchor="middle" font-size="11" fill="#5b6b84">风 270/40</text>
+              <text x="320" y="322" text-anchor="middle" font-size="11" fill="#5b6b84">测距环 40 NM</text>
+              <text x="240" y="150" text-anchor="middle" font-size="11" fill="#1d4ed8" font-weight="600">航路</text>
+              <rect x="140" y="120" width="40" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"></rect>
+              <text x="160" y="136" text-anchor="middle" font-size="11" fill="#0c4a6e" font-weight="600">A</text>
+              <rect x="300" y="170" width="40" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"></rect>
+              <text x="320" y="186" text-anchor="middle" font-size="11" fill="#0c4a6e" font-weight="600">B</text>
+              <rect x="460" y="130" width="40" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"></rect>
+              <text x="480" y="146" text-anchor="middle" font-size="11" fill="#0c4a6e" font-weight="600">C</text>
+              <rect x="80" y="200" width="40" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"></rect>
+              <text x="100" y="216" text-anchor="middle" font-size="10" fill="#14532d">起点</text>
+              <rect x="500" y="240" width="40" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"></rect>
+              <text x="520" y="256" text-anchor="middle" font-size="10" fill="#14532d">终点</text>
+              <rect x="420" y="196" width="50" height="20" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"></rect>
+              <text x="445" y="211" text-anchor="middle" font-size="10" fill="#7f1d1d">交通</text>
+              <line x1="120" y1="212" x2="140" y2="132" stroke="#2563eb" stroke-width="1.6"></line>
+              <line x1="180" y1="132" x2="300" y2="182" stroke="#2563eb" stroke-width="1.6"></line>
+              <line x1="340" y1="182" x2="460" y2="142" stroke="#2563eb" stroke-width="1.6"></line>
+              <line x1="480" y1="154" x2="520" y2="240" stroke="#2563eb" stroke-width="1.6"></line>
+            </svg>
+            <figcaption>图 9b-2　ND 显示示例（示意·非特定机型）</figcaption>
+          </figure>
+
+
+                              <figure class="ds-fig" id="dsi-9b-3">
+            <svg class="ds-svg" role="img" viewBox="0 0 640 300" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>EI 显示示例</title>
+              <desc>EI 示意构图：双发 N1/EGT/FF 参数条与第二发 EGT 超限高亮；非特定机型实际符号规格。</desc>
+              <rect x="20" y="20" width="600" height="260" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"></rect>
+              <text x="320" y="45" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">EI 发动机参数指示（示意）</text>
+              <rect x="70" y="70" width="220" height="140" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"></rect>
+              <text x="180" y="92" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">发动机 1</text>
+              <text x="100" y="122" text-anchor="start" font-size="11" fill="#334155" font-weight="600">N1</text>
+              <rect x="125" y="110" width="100" height="14" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="260" y="122" text-anchor="middle" font-size="11" fill="#334155">92.0</text>
+              <text x="100" y="152" text-anchor="start" font-size="11" fill="#334155" font-weight="600">EGT</text>
+              <rect x="125" y="140" width="100" height="14" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="260" y="152" text-anchor="middle" font-size="11" fill="#334155">640</text>
+              <text x="100" y="182" text-anchor="start" font-size="11" fill="#334155" font-weight="600">FF</text>
+              <rect x="125" y="170" width="100" height="14" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="260" y="182" text-anchor="middle" font-size="11" fill="#334155">2.1</text>
+              <rect x="350" y="70" width="220" height="140" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"></rect>
+              <text x="460" y="92" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">发动机 2</text>
+              <text x="380" y="122" text-anchor="start" font-size="11" fill="#334155" font-weight="600">N1</text>
+              <rect x="405" y="110" width="100" height="14" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="540" y="122" text-anchor="middle" font-size="11" fill="#334155">92.0</text>
+              <text x="380" y="152" text-anchor="start" font-size="11" fill="#334155" font-weight="600">EGT</text>
+              <rect x="405" y="140" width="100" height="14" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"></rect>
+              <text x="540" y="152" text-anchor="middle" font-size="11" fill="#dc2626" font-weight="600">超限</text>
+              <text x="380" y="182" text-anchor="start" font-size="11" fill="#334155" font-weight="600">FF</text>
+              <rect x="405" y="170" width="100" height="14" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"></rect>
+              <text x="540" y="182" text-anchor="middle" font-size="11" fill="#334155">2.1</text>
+            </svg>
+            <figcaption>图 9b-3　EI 显示示例（示意·非特定机型）</figcaption>
+          </figure>
+
+
+                              <figure class="ds-fig" id="dsi-9b-4">
+            <svg class="ds-svg" role="img" viewBox="0 0 640 300" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>SYS 显示示例</title>
+              <desc>SYS 液压页示意构图：两套系统的电动泵、油箱、作动筒拓扑；非特定机型实际符号规格。</desc>
+              <rect x="20" y="20" width="600" height="260" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2"></rect>
+              <text x="320" y="45" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">SYS 系统概览：液压（示意）</text>
+              <rect x="60" y="80" width="240" height="140" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"></rect>
+              <text x="180" y="100" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">液压系统 1</text>
+              <rect x="80" y="120" width="80" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="120" y="139" text-anchor="middle" font-size="11" fill="#14532d">电动泵</text>
+              <rect x="80" y="170" width="80" height="30" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+              <text x="120" y="189" text-anchor="middle" font-size="11" fill="#7c2d12">油箱</text>
+              <rect x="180" y="120" width="100" height="60" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="230" y="153" text-anchor="middle" font-size="11" fill="#1e3a8a">作动筒</text>
+              <text x="230" y="168" text-anchor="middle" font-size="10" fill="#334155">压力</text>
+              <line x1="160" y1="135" x2="180" y2="140" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="120" y1="170" x2="120" y2="150" stroke="#64748b" stroke-width="1.4"></line>
+              <rect x="340" y="80" width="240" height="140" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"></rect>
+              <text x="460" y="100" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">液压系统 2</text>
+              <rect x="360" y="120" width="80" height="30" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="400" y="139" text-anchor="middle" font-size="11" fill="#14532d">电动泵</text>
+              <rect x="360" y="170" width="80" height="30" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+              <text x="400" y="189" text-anchor="middle" font-size="11" fill="#7c2d12">油箱</text>
+              <rect x="460" y="120" width="100" height="60" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="510" y="153" text-anchor="middle" font-size="11" fill="#1e3a8a">作动筒</text>
+              <text x="510" y="168" text-anchor="middle" font-size="10" fill="#334155">压力</text>
+              <line x1="440" y1="135" x2="460" y2="140" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="400" y1="170" x2="400" y2="150" stroke="#64748b" stroke-width="1.4"></line>
+            </svg>
+            <figcaption>图 9b-4　SYS 显示示例（示意·非特定机型）</figcaption>
+          </figure>
+
+
+                                        <figure class="ds-fig" id="dsi-9b-5">
+            <svg class="ds-svg" role="img" viewBox="0 0 880 340" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>IDU 内部设备级架构</title>
+              <desc>IDU 内部设备级架构示意：机箱内接口、视频处理、显示驱动、显示组件、控制、电源、背光与冷却风道模块及互连；非特定机型。</desc>
+              <rect x="40" y="40" width="800" height="240" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"></rect>
+              <text x="440" y="65" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">IDU 机箱（设备级 · 示意）</text>
+              <rect x="60" y="85" width="160" height="70" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="140" y="113" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="600">接口模块</text>
+              <text x="140" y="138" text-anchor="middle" font-size="10" fill="#334155">（视频输入 / 控制输出）</text>
+              <rect x="250" y="85" width="180" height="70" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="340" y="113" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="600">视频处理</text>
+              <text x="340" y="138" text-anchor="middle" font-size="10" fill="#334155">（接收 · 缩放 · 合成）</text>
+              <rect x="460" y="85" width="150" height="70" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="535" y="113" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="600">显示驱动</text>
+              <text x="535" y="138" text-anchor="middle" font-size="10" fill="#334155">（时序 · 输出）</text>
+              <rect x="640" y="85" width="160" height="150" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="720" y="150" text-anchor="middle" font-size="12" fill="#14532d" font-weight="600">显示组件（LCD）</text>
+              <text x="720" y="174" text-anchor="middle" font-size="10" fill="#334155">（面板）</text>
+              <rect x="60" y="170" width="160" height="60" rx="6" fill="#fce4ec" stroke="#ad1457" stroke-width="1.2"></rect>
+              <text x="140" y="194" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">控制模块</text>
+              <text x="140" y="216" text-anchor="middle" font-size="10" fill="#334155">（旋钮 · 按键）</text>
+              <rect x="250" y="170" width="180" height="60" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"></rect>
+              <text x="340" y="194" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">电源模块</text>
+              <text x="340" y="216" text-anchor="middle" font-size="10" fill="#334155">（28 V DC）</text>
+              <rect x="460" y="170" width="150" height="60" rx="6" fill="#fce4ec" stroke="#ad1457" stroke-width="1.2"></rect>
+              <text x="535" y="194" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">背光模块</text>
+              <text x="535" y="216" text-anchor="middle" font-size="10" fill="#334155">（亮度调节）</text>
+              <rect x="60" y="246" width="550" height="24" rx="4" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+              <text x="335" y="262" text-anchor="middle" font-size="11" fill="#7c2d12">冷却风道</text>
+              <line x1="220" y1="120" x2="250" y2="120" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="430" y1="120" x2="460" y2="120" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="610" y1="120" x2="640" y2="120" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="140" y1="170" x2="140" y2="155" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="340" y1="170" x2="340" y2="155" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="610" y1="190" x2="640" y2="190" stroke="#64748b" stroke-width="1.4"></line>
+            </svg>
+            <figcaption>图 9b-5　IDU 内部设备级架构（示意·非特定机型）</figcaption>
+          </figure>
+
+
+                              <figure class="ds-fig" id="dsi-9b-6">
+            <svg class="ds-svg" role="img" viewBox="0 0 880 340" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>IDU 内部功能级架构</title>
+              <desc>IDU 内部功能级架构示意：视频接收→缩放合成→显示驱动→面板背光主链，控制扫描/编码上报/健康监控/降级控制支路；非特定机型。</desc>
+              <text x="440" y="45" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">IDU 功能级（示意）</text>
+              <rect x="60" y="80" width="150" height="70" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="135" y="120" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">视频接收（ARINC 818）</text>
+              <rect x="260" y="80" width="150" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="335" y="120" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">缩放 / 合成</text>
+              <rect x="460" y="80" width="150" height="70" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="535" y="120" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">显示驱动</text>
+              <rect x="660" y="80" width="160" height="70" rx="6" fill="#fff4e6" stroke="#d35400" stroke-width="1.2"></rect>
+              <text x="740" y="120" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">面板 / 背光输出</text>
+              <rect x="60" y="220" width="150" height="60" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"></rect>
+              <text x="135" y="245" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">控制扫描</text>
+              <text x="135" y="264" text-anchor="middle" font-size="10" fill="#334155">旋钮 / 按键</text>
+              <rect x="260" y="220" width="150" height="60" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"></rect>
+              <text x="335" y="245" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">编码 / 上报</text>
+              <rect x="460" y="220" width="150" height="60" rx="6" fill="#fce4ec" stroke="#ad1457" stroke-width="1.2"></rect>
+              <text x="535" y="245" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">健康监控</text>
+              <rect x="660" y="220" width="160" height="60" rx="6" fill="#fce4ec" stroke="#ad1457" stroke-width="1.2"></rect>
+              <text x="740" y="245" text-anchor="middle" font-size="11" fill="#334155" font-weight="600">降级控制</text>
+              <line x1="210" y1="115" x2="260" y2="115" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="410" y1="115" x2="460" y2="115" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="610" y1="115" x2="660" y2="115" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="210" y1="250" x2="260" y2="250" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="410" y1="250" x2="460" y2="250" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="610" y1="250" x2="660" y2="250" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="535" y1="220" x2="535" y2="150" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="740" y1="220" x2="740" y2="150" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="410" y1="235" x2="460" y2="135" stroke="#64748b" stroke-width="1.4"></line>
+            </svg>
+            <figcaption>图 9b-6　IDU 内部功能级架构（示意·非特定机型）</figcaption>
+          </figure>
+
+
+<div class="ds-example">
+          <h4>【可落地示例】PFD 画面元素与信息源清单（示意）</h4>
+          <table>
+            <thead><tr><th>PFD 区域</th><th>显示元素</th><th>信息源</th><th>失效观念</th></tr></thead>
+            <tbody>
+              <tr><td>中央</td><td>姿态指引 ADI、飞行指引杆</td><td>姿态基准、自动飞行</td><td>失效-静默 / 备份切换</td></tr>
+              <tr><td>左侧带</td><td>空速带、马赫</td><td>大气数据</td><td>失效指示（旗标）</td></tr>
+              <tr><td>右侧带</td><td>高度带、垂直速度</td><td>大气数据、无线电高度</td><td>失效指示 / 交叉比较</td></tr>
+              <tr><td>顶部</td><td>飞行模式通告 FMA</td><td>自动飞行</td><td>模式显式化</td></tr>
+              <tr><td>底部</td><td>航向带、ILS 指引</td><td>姿态/航向、导航接收机</td><td>失效-工作（降级）</td></tr>
+              <tr><td>下部</td><td>决断高度、复飞指引</td><td>FMS、气压基准</td><td>来源标注</td></tr>
+              <tr><td>侧区</td><td>告警与提示 CAS</td><td>告警计算机</td><td>分级与抑制</td></tr>
+              <tr><td>边缘</td><td>数据源标识、构型</td><td>IPC 健康管理</td><td>真伪可判</td></tr>
+            </tbody>
+          </table>
+          <p class="ds-example-note">示意·通用架构（非特定机型实测）；来源档位：A（信息源—ATA 对照为工程通则）+ B（[受限来源] 具体符号与旗标规格以项目标准为准）。</p>
+        </div>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-09-3">
+      <summary>9c IPC 详细设计（总线·网络）</summary>
+      <div class="ds-mod-body">
+        <p>IPC 是显示系统的算力核心与交联枢纽：接收外部系统的数据，完成符号生成、页面管理、健康管理与余度表决，再把渲染结果与状态送往 IDU。总线与网络按职责分层——传感与系统数据走 ARINC 429 与 AFDX（ARINC 664），画面走 ARINC 818 视频，控制与告警用离散/模拟，软件承载引入 ARINC 653 的时间/空间分区观念；每条通道都要回答三个问题：多快、多重（余度）、坏了怎么办。</p>
+        <p><b>总线族的分层职责</b>。<b>ARINC 429</b> 以点对点、单发送多接收的方式承载传感与系统数据，字结构见上方示例；对显示系统最关键的是两个不同层面的判据：<b>SSM</b> 是 ARINC 429 字内的 2 bit 字段，其含义随标号与编码格式而定（如有效/失效/无数据/待定），属于字级状态；<b>数据龄期</b>不是字内字段，而是接收方/应用层按该标号的期望更新周期做超时监控得到的「值有多旧」，属于系统级判据——两者共同支撑「可判真伪」，超龄即按失效处理。数据龄期为本知识库的系统级示意表述，具体超时门限由项目需求定义，不得当作 ARINC 429 字段写入 ICD。标号→信号的映射必须以项目接口控制文件（ICD）为准，本文档不列具体标号表。<b>AFDX（ARINC 664 P7）</b>在交换式以太网之上引入虚链路（VL）与带宽分配间隔（BAG），把「谁能在什么时候发多少」静态固化，再用双网冗余吸收单网故障；对显示系统，它适合告警、航路、维护这类多源汇聚的系统数据。<b>ARINC 818</b> 承载 IPC 渲染画面到 IDU 的数字视频，关注帧完整性、低延迟与链路切换时的黑屏抑制；链路本身要按余度设计，切换期间的显示连续性进入验证用例。<b>离散与模拟</b>承担旋钮、按键、亮度与部分告警灯，物理通道的独立性是防共模的基础。<b>ARINC 653</b> 的时间/空间分区观念用于约束显示应用、健康管理与其他软件功能的相互影响——分区不是免费的，上下文切换与内存隔离的代价要与实时性需求一起权衡。</p>
+        <p><b>网络、时间与证据边界</b>。VLAN 与地址规划用于隔离不同性质的流量；端到端延迟与抖动要按最坏路径估算，本文给出的「帧间隔内完成切换」「秒级页面重构」等均为工程量级示意，必须由需求与试验确认。刷新机制分层：传感数据按总线周期到达，符号按帧更新，页面按任务与事件切换，健康管理按更短节拍监控——四层节拍互不阻塞，任一层超时都触发对应的降级判定。A/B 通道各自独立运行，交叉链路只传健康状态与必要的控制权，表决点越少越好。图 1、图 2、图 4 的单框/单带为图面简化，物理为双份。最后强调证据边界：本页所有 ARINC 内容均为付费标准的公开元数据级转述（[受限来源]，检索日 2026-11-23），示例表不构成接口规范；正式项目的信号定义、时序与余度要求必须落到 ICD 与经 ARP4754B 分配的系统需求上，再由 ds-03 的四种验证方法逐条取证。</p>
+                          <p>模块内两张图分别给出 IPC 的设备级（机箱内模块与端口）与功能级（数据流水线与表决 / 分区 / 健康 / 降级支路）架构，均为示意，不对应任何具体机型的实现。</p>
+          <figure class="ds-fig" id="dsi-9c-1">
+            <svg class="ds-svg" role="img" viewBox="0 0 880 400" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>IPC 内部设备级架构</title>
+              <desc>IPC 内部设备级架构示意：机箱内处理器/图形加速/内存/电源与离散、429、AFDX、818 端口模块及互连；非特定机型。</desc>
+              <rect x="40" y="30" width="800" height="320" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"></rect>
+              <text x="440" y="56" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">IPC 机箱（设备级 · 示意）</text>
+              <rect x="70" y="80" width="160" height="80" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="150" y="115" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">处理器</text>
+              <text x="150" y="137" text-anchor="middle" font-size="10" fill="#334155">（显示应用）</text>
+              <rect x="260" y="80" width="160" height="80" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="340" y="115" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">图形加速</text>
+              <text x="340" y="137" text-anchor="middle" font-size="10" fill="#334155">（符号渲染）</text>
+              <rect x="450" y="80" width="140" height="80" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"></rect>
+              <text x="520" y="115" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">内存</text>
+              <text x="520" y="137" text-anchor="middle" font-size="10" fill="#334155">（帧缓存）</text>
+              <rect x="620" y="80" width="190" height="80" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"></rect>
+              <text x="715" y="115" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">电源模块</text>
+              <text x="715" y="137" text-anchor="middle" font-size="10" fill="#334155">（28 V DC · 双套）</text>
+              <rect x="70" y="200" width="160" height="70" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="150" y="230" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">离散 / 模拟 I/O</text>
+              <text x="150" y="252" text-anchor="middle" font-size="10" fill="#334155">（旋钮 · 告警灯）</text>
+              <rect x="260" y="200" width="160" height="70" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="340" y="230" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">ARINC 429 收发</text>
+              <text x="340" y="252" text-anchor="middle" font-size="10" fill="#334155">（传感输入）</text>
+              <rect x="450" y="200" width="140" height="70" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="520" y="230" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">AFDX 端口</text>
+              <text x="520" y="252" text-anchor="middle" font-size="10" fill="#334155">（系统数据）</text>
+              <rect x="620" y="200" width="190" height="70" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="715" y="230" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">ARINC 818 输出</text>
+              <text x="715" y="252" text-anchor="middle" font-size="10" fill="#334155">（视频）</text>
+              <line x1="230" y1="120" x2="260" y2="120" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="420" y1="120" x2="450" y2="120" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="150" y1="200" x2="150" y2="160" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="260" y1="200" x2="230" y2="160" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="520" y1="200" x2="520" y2="160" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="620" y1="200" x2="420" y2="160" stroke="#64748b" stroke-width="1.4"></line>
+                          <line x1="620" y1="100" x2="590" y2="100" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"></line>
+              <line x1="715" y1="160" x2="715" y2="200" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"></line>
+              <text x="605" y="115" text-anchor="middle" font-size="9" fill="#5b6b84">供电</text>
+</svg>
+            <figcaption>图 9c-1　IPC 内部设备级架构（示意·非特定机型）</figcaption>
+          </figure>
+
+                    <figure class="ds-fig" id="dsi-9c-2">
+            <svg class="ds-svg" role="img" viewBox="0 0 880 400" font-size="12" fill="#1e293b" font-family="inherit">
+              <title>IPC 内部功能级架构</title>
+              <desc>IPC 内部功能级架构示意：数据接入→校验→符号生成→帧合成→通道输出主链，分区调度/健康监控/降级控制/余度表决支路；非特定机型。</desc>
+              <text x="440" y="40" text-anchor="middle" font-size="12" fill="#0f172a" font-weight="600">IPC 功能级（示意）</text>
+              <rect x="40" y="70" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="115" y="112" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">数据接入</text>
+              <text x="115" y="137" text-anchor="middle" font-size="10" fill="#334155">（总线适配）</text>
+              <line x1="190" y1="110" x2="210" y2="110" stroke="#64748b" stroke-width="1.4"></line>
+              <rect x="210" y="70" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="285" y="112" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">校验 / 格式转换</text>
+              <text x="285" y="137" text-anchor="middle" font-size="10" fill="#334155">（SSM · 数据龄期）</text>
+              <line x1="360" y1="110" x2="380" y2="110" stroke="#64748b" stroke-width="1.4"></line>
+              <rect x="380" y="70" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="455" y="112" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">符号生成</text>
+              <text x="455" y="137" text-anchor="middle" font-size="10" fill="#334155">（规则库）</text>
+              <line x1="530" y1="110" x2="550" y2="110" stroke="#64748b" stroke-width="1.4"></line>
+              <rect x="550" y="70" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="625" y="112" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">帧合成</text>
+              <text x="625" y="137" text-anchor="middle" font-size="10" fill="#334155">（视频帧）</text>
+              <line x1="700" y1="110" x2="720" y2="110" stroke="#64748b" stroke-width="1.4"></line>
+              <rect x="720" y="70" width="150" height="80" rx="6" fill="#eaf1fb" stroke="#2563eb" stroke-width="1.2"></rect>
+              <text x="795" y="112" text-anchor="middle" font-size="11" fill="#1e3a8a" font-weight="600">通道输出</text>
+              <text x="795" y="137" text-anchor="middle" font-size="10" fill="#334155">（818 / 离散）</text>
+              <rect x="40" y="230" width="170" height="80" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2"></rect>
+              <text x="125" y="265" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">分区调度</text>
+              <text x="125" y="290" text-anchor="middle" font-size="10" fill="#334155">（时间 / 空间）</text>
+              <rect x="240" y="230" width="170" height="80" rx="6" fill="#fce4ec" stroke="#ad1457" stroke-width="1.2"></rect>
+              <text x="325" y="265" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">健康监控</text>
+              <text x="325" y="290" text-anchor="middle" font-size="10" fill="#334155">（超时 · 比较）</text>
+              <rect x="440" y="230" width="170" height="80" rx="6" fill="#fce4ec" stroke="#ad1457" stroke-width="1.2"></rect>
+              <text x="525" y="265" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">降级控制</text>
+              <text x="525" y="290" text-anchor="middle" font-size="10" fill="#334155">（失效-工作 / 静默）</text>
+              <rect x="640" y="230" width="190" height="80" rx="6" fill="#fce4ec" stroke="#ad1457" stroke-width="1.2"></rect>
+              <text x="735" y="265" text-anchor="middle" font-size="12" fill="#334155" font-weight="600">余度表决</text>
+              <text x="735" y="290" text-anchor="middle" font-size="10" fill="#334155">（A / B 交叉）</text>
+              <line x1="115" y1="230" x2="115" y2="150" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="325" y1="230" x2="285" y2="150" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="525" y1="230" x2="625" y2="150" stroke="#64748b" stroke-width="1.4"></line>
+              <line x1="735" y1="230" x2="795" y2="150" stroke="#64748b" stroke-width="1.4"></line>
+            </svg>
+            <figcaption>图 9c-2　IPC 内部功能级架构（示意·非特定机型）</figcaption>
+          </figure>
+
+<div class="ds-example">
+          <h4>【可落地示例】IPC 总线—信号族—刷新观念分配表（示意）</h4>
+          <table>
+            <thead><tr><th>通道</th><th>总线 / 网络</th><th>典型信号族</th><th>刷新观念</th><th>余度</th></tr></thead>
+            <tbody>
+              <tr><td>传感输入</td><td>ARINC 429</td><td>大气数据、姿态、无线电高度</td><td>秒级周期</td><td>双通道并收</td></tr>
+              <tr><td>系统数据</td><td>AFDX（ARINC 664）</td><td>FMS 航路、告警、维护</td><td>事件 + 周期混合</td><td>双网冗余</td></tr>
+              <tr><td>视频输出</td><td>ARINC 818</td><td>IPC 渲染画面 → IDU</td><td>帧级（数十 Hz 量级）</td><td>主 / 备链路</td></tr>
+              <tr><td>控制输入</td><td>离散 / 模拟</td><td>旋钮、按键、亮度</td><td>变化沿触发</td><td>物理双通道</td></tr>
+              <tr><td>软件承载</td><td>ARINC 653 分区观念</td><td>显示应用与健康管理</td><td>时间分区调度</td><td>独立分区</td></tr>
+              <tr><td>健康监控</td><td>离散 + 软件</td><td>通道状态、降级请求</td><td>毫秒级监控</td><td>交叉通报</td></tr>
+              <tr><td>构型与版本</td><td>AFDX / 维护总线</td><td>软件版次、符号库、标定</td><td>事件触发</td><td>与构型绑定</td></tr>
+            </tbody>
+          </table>
+          <p class="ds-example-note">示意·通用架构（非特定机型实测）；来源档位：B（[受限来源] ARINC 429/664/818/653 公开元数据 + 联网核实，检索日 2026-11-23）；刷新率为工程量级示意，非规范值。</p>
+        </div>
+      </div>
+    </details>
+    <details open class="ds-mod" id="dsb-09-4">
+      <summary>9d 其他未尽事宜</summary>
+      <div class="ds-mod-body">
+        <p>显示系统还有四块容易被主线盖住、但同样决定可用性的事：机内自检与维护（让故障可被发现与隔离）、电源与冷却（让显示在供电质量与热环境边界内保持）、备份与扩展（主显示全失效时的姿态/空速/高度独立路径，以及 HUD/EFB 的信息边界）、网络与信息安全（网联节点的暴露面与审定路径）。每块都按「失效后果 → 设计要点 → 验证与审定落点」展开；环境条件与试验按 DO-160 系列执行，信息安全标准出处见本章标准依据（[受限来源]）。</p>
+        <p><b>机内自检与维护</b>：三级结构——上电自检覆盖显示链路、符号库与总线接口，飞行中监控持续检查画面冻结、数据超时与交叉比较，地面维护测试支持亮度、坏点与接口环回；自检规格（检测门限、覆盖率、故障码定义）属项目定义，本文仅给框架。故障隔离要落到 LRU 级：维护数据经中央维护系统（ATA 45）汇总下传，与构型、软件版次、寿命计数绑定，否则外场换件后新件与旧构型不匹配，维护记录失去追溯价值。<b>电源与冷却</b>：显示系统要经受供电质量边界（电压瞬变、跌落、中断）并在边界内保持规定画面，短暂失电期间的显示行为（保持、黑屏、重启序列）必须显式设计；热设计按最坏环境与降额曲线确定散热路径，温度监控进入健康管理，冷却失效的降级（降亮度、限功能、告警）与供电、维护页联动（ATA 24、26）。<b>备份与扩展</b>：主显示全失效时，姿态、空速、高度要有独立于主链路的数据源与显示路径（独立备份仪表或独立计算的备份画面），从主显示失效到备份信息可用的转换时间与操作负担要满足运行要求；HUD 把关键制导信息投到正前方视线，EFB 承担电子文档与辅助功能，两者的共同风险是与主显示的信息重复与注意力竞争——哪些信息必须冗余呈现、哪些必须单一权威来源，是人因与安全性的共同裁定（见 ds-02、ds-06）。<b>网络与信息安全</b>：显示系统是网联节点，暴露面包括外部数据接口、维护口与升级通道；按 DO-326A / ED-202A 的暴露评估观念，在研制早期识别威胁、定义隔离与防护措施，再把措施转成可验证的需求——安全措施本身也要避免成为可用性负担（如认证延迟影响告警显示）。上述四主题的环境与试验按 DO-160 系列执行，信息安全标准出处见本章标准依据（[受限来源]）。</p>
+        <p><b>四主题与 V 字的映射</b>：每一块都走同一条闭环——先由安全性评估给出失效后果与可接受风险（FHA/PSSA/SSA，见 ds-06），再由系统与配置项需求规定设计要点（ARP4754B 分配，见 ds-03），软硬件按 DAL/HAL 达成过程目标（见 ds-04、ds-05），最后由符合性方法组织证据、纳入持续适航文件（见 ds-07、ds-08）。显示系统的设计闭环不止于取证：服役中的故障数据、寿命数据与运行反馈回流为改进需求，维护与信息安全措施随威胁与机队状态更新——这正是「其他未尽事宜」不是附录、而是专题组成部分的原因。本章（9a–9d）与上方五张示意图共同给出显示系统详细设计的工程全景；所有具体数值、清单与拓扑均为示意·通用架构，正式项目的每一条都必须落到需求、ICD 与验证用例上。</p>
+        <div class="ds-example">
+          <h4>【可落地示例】显示系统机内测试与维护项目清单（示意）</h4>
+          <table>
+            <thead><tr><th>项目</th><th>触发时机</th><th>检测对象</th><th>数据去向</th><th>相关 ATA</th></tr></thead>
+            <tbody>
+              <tr><td>上电自检 PBIT</td><td>上电</td><td>显示链路、符号库、总线接口</td><td>维护页面、告警</td><td>31、45</td></tr>
+              <tr><td>飞行中连续监控</td><td>飞行中</td><td>画面冻结、数据超时、交叉比较</td><td>CAS 告警</td><td>31</td></tr>
+              <tr><td>地面维护测试（维护发起）</td><td>地面</td><td>亮度、坏点、接口环回</td><td>下传维护数据</td><td>45、31</td></tr>
+              <tr><td>构型与版本记录</td><td>事件</td><td>软件版本、符号库版次</td><td>维护记录</td><td>45</td></tr>
+              <tr><td>寿命与更换提示</td><td>累计</td><td>背光、面板寿命计数</td><td>持续适航文件</td><td>31、05</td></tr>
+              <tr><td>冷却与供电监控</td><td>连续</td><td>温度、电压瞬变</td><td>告警、维护</td><td>24、26、31</td></tr>
+              <tr><td>信息安全检查</td><td>上电 / 升级后</td><td>接口隔离、证书与配置</td><td>维护、告警</td><td>45、31</td></tr>
+            </tbody>
+          </table>
+          <p class="ds-example-note">示意·通用架构（非特定机型实测）；来源档位：A（ATA 归属为本知识库既有口径）+ B（[受限来源] 具体 BITE 规格与测试码以项目为准）。</p>
+        </div>
+      </div>
+    </details>
+    <div class="ds-src">
+      <h4>标准依据</h4>
+      <ul>
+        <li>本地：CCAR-25-R4《运输类飞机适航标准》，2016-03-17 发文，§25.1309、§25.1321、§25.1322（条款级要求，ccar25r4_mu.txt）</li>
+        <li>本地：SAE ARP4754B，2023-12 修订，需求分配、系统集成与验证相关章节（章节级指引）</li>
+        <li>本地：SAE ARP4761A-2023，中文 921 页，失效状态、独立性与共模相关章节（章节级指引）</li>
+        <li>本地：RTCA DO-178B 中文译稿，2010，第2章（软件生命周期与系统生命周期衔接，章节级指引）</li>
+        <li>本地：RTCA DO-254，2000-04-19，英文 137 页（硬件开发保证，章节级指引）</li>
+        <li>本地：RTCA DO-160F，418 页（环境条件与试验，章节级指引）</li>
+        <li>本地：AC 20-175A《驾驶舱系统控制装置》中译本，2026-11 前译；2.1–2.11 条与第3节（人因与新交互，章节级指引）</li>
+        <li>联网（2026-11-23）[受限来源]：ARINC 661 Part 1，ARINC 661P1-9，2024 Edition Supplement 9，2024-02-09 现行——标准全文为付费文档，仅据公开元数据</li>
+        <li>联网（2026-11-23）[受限来源]：ARINC 429 / ARINC 664（AFDX）/ ARINC 818 / ARINC 653 公开元数据与工程资料摘要——标准全文为付费文档，仅据公开元数据（Task 5 审计扩 token）</li>
+        <li>联网（2026-11-23）[受限来源]：RTCA DO-326A《航空系统网络安全与符合性方法》与 EUROCAE ED-202A——标准全文为付费文档，仅据公开元数据与工程资料摘要（暴露评估观念示意）</li>
+      </ul>
+    </div>
+    <div class="ds-xref">
+      <h4>相关章节</h4>
+      <a href="#ata-22">ATA 22 自动飞行</a>
+      <a href="#ata-24">ATA 24 电源</a>
+      <a href="#ata-31">ATA 31 指示与记录</a>
+      <a href="#ata-34">ATA 34 导航</a>
+      <a href="#ata-45">ATA 45 中央维护</a>
+    </div>
+  </article>
+</section>
+  </main>
 </div>
 
 <footer>
@@ -12409,7 +13971,7 @@ function revealTarget(){
   var id = location.hash.replace(/^#/, ''); if(!id) return;
   var el = document.getElementById(id); if(!el) return;
   var opened = false;
-  for(var n = el.parentElement; n && n !== document; n = n.parentElement){
+  for(var n = el; n && n !== document; n = n.parentElement){
     if(n.tagName === 'DETAILS' && !n.open){ n.open = true; opened = true; }
   }
   if(opened) el.scrollIntoView({block:'start'});
