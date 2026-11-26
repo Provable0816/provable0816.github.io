@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 640" width="940" height="640" style="max-width:100%;height:auto;background:#ffffff">
+  <ns0:defs>
+    <ns0:marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <ns0:path d="M0,0 L10,4 L0,8 z" fill="#475569"/>
+    </ns0:marker>
+    <ns0:marker id="arrow-purple" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <ns0:path d="M0,0 L10,4 L0,8 z" fill="#7c3aed"/>
+    </ns0:marker>
+  </ns0:defs>
+  <ns0:rect x="34" y="46" width="326" height="548" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <ns0:rect x="536" y="166" width="368" height="428" rx="18" fill="#fffaf5" stroke="#fed7aa" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <ns0:text x="197" y="72" font-size="14" font-weight="bold" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">评测层级</ns0:text>
+  <ns0:text x="720" y="192" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">回流动作</ns0:text>
+  <ns0:rect x="70" y="96" width="254" height="86" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+  <ns0:text x="197.0" y="126" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">预训练 loss / ppl</ns0:text>
+  <ns0:text x="197.0" y="148" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">训练稳定性</ns0:text>
+  <ns0:rect x="70" y="216" width="254" height="86" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <ns0:text x="197.0" y="246" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">下游微调评测</ns0:text>
+  <ns0:text x="197.0" y="268" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">适配能力</ns0:text>
+  <ns0:rect x="70" y="336" width="254" height="86" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+  <ns0:text x="197.0" y="366" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">对齐 / RL 评测</ns0:text>
+  <ns0:text x="197.0" y="388" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">指令、安全、推理</ns0:text>
+  <ns0:rect x="70" y="456" width="254" height="86" rx="14" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+  <ns0:text x="197.0" y="486" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">真实使用反馈</ns0:text>
+  <ns0:text x="197.0" y="508" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">成本、延迟、长尾失败</ns0:text>
+  <ns0:rect x="584" y="216" width="272" height="86" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+  <ns0:text x="720.0" y="246" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">失败分析</ns0:text>
+  <ns0:text x="720.0" y="268" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">定位阶段与对象</ns0:text>
+  <ns0:rect x="584" y="336" width="272" height="86" rx="14" fill="#fdf4ff" stroke="#d946ef" stroke-width="2"/>
+  <ns0:text x="720.0" y="366" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">新数据需求</ns0:text>
+  <ns0:text x="720.0" y="388" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">域 / verifier / 难例</ns0:text>
+  <ns0:rect x="584" y="456" width="272" height="86" rx="14" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+  <ns0:text x="720.0" y="486" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">数据改动</ns0:text>
+  <ns0:text x="720.0" y="508" font-size="10.5" font-weight="normal" fill="#475569" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">配比 / 清洗 / Verifier</ns0:text>
+  <ns0:path d="M 197 182 L 197 216" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <ns0:rect x="209.2" y="187.5" width="43.6" height="23" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="none"/>
+  <ns0:text x="231.0" y="200.5" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">继续评测</ns0:text>
+  <ns0:path d="M 197 302 L 197 336" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <ns0:rect x="205.5" y="307.5" width="51.0" height="23" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="none"/>
+  <ns0:text x="231.0" y="320.5" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">对齐后评测</ns0:text>
+  <ns0:path d="M 197 422 L 197 456" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <ns0:rect x="209.2" y="427.5" width="43.6" height="23" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="none"/>
+  <ns0:text x="231.0" y="440.5" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">上线观察</ns0:text>
+  <ns0:path d="M 720 302 L 720 336" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <ns0:rect x="732.2" y="307.5" width="43.6" height="23" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="none"/>
+  <ns0:text x="754.0" y="320.5" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">形成需求</ns0:text>
+  <ns0:path d="M 720 422 L 720 456" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <ns0:rect x="732.2" y="427.5" width="43.6" height="23" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="none"/>
+  <ns0:text x="754.0" y="440.5" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">转成改动</ns0:text>
+  <ns0:path d="M 324 499 L 450 499 L 450 259 L 584 259" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+  <ns0:rect x="430.2" y="367.5" width="43.6" height="23" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="none"/>
+  <ns0:text x="452" y="380.5" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">失败采集</ns0:text>
+  <ns0:path d="M 856 499 L 892 499 L 892 54 L 197 54 L 197 96" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" stroke-dasharray="7 5"/>
+  <ns0:rect x="534.5" y="28.5" width="51.0" height="23" rx="6" fill="#ffffff" fill-opacity="0.95" stroke="none"/>
+  <ns0:text x="560" y="41.5" font-size="10.5" font-weight="normal" fill="#6d28d9" text-anchor="middle" font-family="Microsoft YaHei,SimHei,Arial,sans-serif">更新后重评</ns0:text>
+</ns0:svg>
