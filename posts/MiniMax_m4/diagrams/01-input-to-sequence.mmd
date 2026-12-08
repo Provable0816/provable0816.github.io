@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph PREP["① 数据准备 · 每个请求只算一次"]
+    direction LR
+    TXT["指令文本约 30 token"]
+    IMG["截图 1344 × 896 × 3"]
+    TXT --> TOK["tokenizer<br/>约 70 个文本 token（含模板）"]
+    IMG --> RES["resize 对齐 28 像素整数倍<br/>两帧时间合并 2×14×14<br/>→ 6,144 个 patch"]
+    RES --> VIT["MiniMax ViT · 32 层<br/>3D RoPE · segment 内双向注意力"]
+    VIT --> PROJ["两阶段 projector<br/>per-patch MLP → 2×2 空间合并<br/>→ 1,536 个视觉 token"]
+    TOK --> MIX["文本与视觉交错 → 序列 S<br/>约 1,606 token"]
+    PROJ --> MIX
+  end
+
+  classDef io fill:#eff6ff,stroke:#2563eb,color:#1e3a8a;
+  classDef core fill:#f0fdf4,stroke:#16a34a,color:#14532d;
+  class TXT,IMG io;
+  class VIT,PROJ,MIX core;

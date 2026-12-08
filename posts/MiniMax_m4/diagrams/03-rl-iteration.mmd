@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  participant RS as Forge RL Scheduler
+  participant RO as Rollout 节点池<br/>Prefill / Decode<br/>Fast MegaEngine
+  participant TR as Trainer 节点
+  participant EX as Expert Nodes (OPD)
+  participant CS as Checkpoint Service
+
+  Note over RO: 迭代 t 开始 · 策略权重刚更新<br/>上一轮全部 KV 缓存失效
+  RS->>RO: 全部节点切到 Prefill 角色
+  RO->>RO: Reprefill：用新权重重算每条在途轨迹的上下文
+  RS->>RO: 按负载预测调整 Prefill:Decode 比，5–10 s 的 in-place hot-switch（原地热切换）
+  RO->>RO: 稳态多轮：模型输出 ↔ 工具执行 ↔ 新观测
+  par parallel（并行）：下面两条消息序列（OPD 打分 与 长尾分流）同时发生
+    RS->>EX: 完成的学生轨迹
+    EX->>EX: 批式 prefill 为轨迹打分（延迟被生成掩盖）
+  and long-tail routing（长尾提前分流）
+    RS->>RO: 预测 top-K 长尾 → Fast MegaEngine 低延迟通道
+  end
+  Note over RO: 窗口内完成轨迹凑满一个训练 batch
+  RS->>RO: 主池切 Trainer；少数节点留 Fast MegaEngine 收尾 straggler（拖后请求）
+  RS->>TR: 策略更新：semi-asynchronous（半异步）· P90/P99 off-policy staleness −37%/−68%
+  TR->>CS: 异步持久化 模型 + 优化器状态（丢失进度 ≤ 1 迭代）
+  CS->>RO: 广播新权重
+  Note over RO: 迭代 t+1 · KV 再次全部失效 → reprefill

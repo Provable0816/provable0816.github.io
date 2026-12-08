@@ -1,0 +1,16 @@
+flowchart LR
+  P["<b>预训练</b><br/>24K 序列<br/>从零使用稀疏注意力<br/>WSD · peak lr 2×10⁻⁵"]
+  M1["<b>中期 Stage 1</b><br/>→ 192K<br/>大规模引入智能体轨迹<br/>自然数据保持高占比"]
+  M2["<b>中期 Stage 2</b><br/>→ 1M<br/>学习率保持 Stage 1 末值<br/>YaRN：scale 相对 24K 设定"]
+  SFT["<b>中期 Stage 3 · SFT</b><br/>轨迹主导的 ChatML 数据<br/>短 warmup + cosine decay"]
+  RL["<b>28 个领域 RL 专家</b><br/>跨 7+ 领域并行<br/>CISPO · FP4 训练<br/>ViT / projector 冻结"]
+  MD["<b>MOPD 合并</b><br/>前缀先训 + 分阶段 horizon 扩展<br/>Muon β = 0.80<br/>→ 单一 MiniMax-M4"]
+
+  P --> M1 --> M2 --> SFT --> RL --> MD
+  M1 -.- CP1["中期训练<br/>= 预训练算力 20%"]
+  RL -.- CP2["后训练 RL<br/>= 预训练算力 21%"]
+
+  classDef stage fill:#eff6ff,stroke:#2563eb,color:#1e3a8a;
+  classDef final fill:#f0fdf4,stroke:#16a34a,color:#14532d;
+  class P,M1,M2,SFT,RL stage;
+  class MD final;

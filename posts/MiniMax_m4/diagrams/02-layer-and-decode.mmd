@@ -1,0 +1,32 @@
+flowchart TB
+  subgraph LAYER["② 68 层循环（MSA2 + MoE）"]
+    direction LR
+    XI["Index Branch<br/>输入 x'ₙ₋₂ · 超前 2 层<br/>16 个 index head · key 每 4 个池化成 1 个<br/>打分 = matmul + max，无指数"]
+    XN["当前层输入 xₙ"]
+    XI --> IDX["压缩索引<br/>每 4 个 index key 池化成 1 个"]
+    IDX --> TOPK["TopK 选出 128 个 block<br/>128 × 16 = 2,048 token"]
+    TOPK --> MAIN["Main Branch<br/>128 个 q head 共享 1 个 KV head（256 维）<br/>v 仅用 192 个非旋转维<br/>在被选 token 上做精确 softmax"]
+    XN --> MAIN
+    MAIN --> MOE["MoE<br/>top-4 / 384 路由专家 + 1 个共享专家<br/>专家 FFN f = 5,120"]
+    MOE --> XOUT["残差更新 → xₙ₊₁"]
+  end
+
+  subgraph DECODE["③ 解码循环 · 每步产出 1 个 token"]
+    direction LR
+    LM["LM head → 下一 token 的分布"]
+    SMP["采样 T=1.0 · top_p=0.95<br/>DSpark 投机解码 EAL ≈ 4.4"]
+    TYPE{"输出的是？"}
+    APP["普通文本：追加到序列"]
+    ENV["完整工具调用：停止输出<br/>AFlow 交给沙箱执行<br/>返回工具结果 + 新观测"]
+    LM --> SMP --> TYPE
+    TYPE -->|"普通文本"| APP
+    TYPE -->|"完整工具调用"| ENV
+  end
+
+  LAYER -->|"最后一层 → LM head"| DECODE
+  DECODE -->|"普通文本：回到 ②，只增量 prefill<br/>工具调用：新截图 + 工具结果并入序列"| LAYER
+
+  classDef core fill:#f0fdf4,stroke:#16a34a,color:#14532d;
+  classDef out fill:#fff7ed,stroke:#ea580c,color:#7c2d12;
+  class XI,IDX,TOPK,MAIN,MOE,XOUT,LM,SMP core;
+  class APP,ENV,TYPE out;

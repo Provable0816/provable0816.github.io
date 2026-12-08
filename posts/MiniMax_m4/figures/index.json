@@ -1,0 +1,478 @@
+[
+ {
+  "kind": "figure",
+  "num": "1",
+  "page": 1,
+  "caption": "Figure 1 | Overview of MiniMax-M4 agentic performance and serving efficiency. (a) M4 sets a new open-weight state of the art across six core agentic benchmarks, closely approaching fron- tier proprietary models and surpassing them in certain domains. (b) Our architecture enables the 2.7T M4 on Huawei Ascend 950DT to match smaller peer models on NVIDIA’s flagship GPUs. With 0.50× GB300’s HBM capacity/bandwidth and 0.13× its FP4 peak computation (inset), M4 reaches 1,589 tps/chip at 100 tps/user, matching GB300 peers and beating all GB200 baselines2.",
+  "file": "figures/fig-01.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.478,
+   0.901,
+   0.755
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "2",
+  "page": 4,
+  "caption": "Figure 2 | Overview of MiniMax-M4 post-training and RL scaling. Left: Built upon model–system– hardware co-design, post-training scales out 28 domain-specialized RL experts across multiple do- mains and scales in via multi-teacher on-policy distillation (MOPD) into a single model with frontier coding and agency at low latency and high throughput. Right: Scaling up RL compute from small- to large-scale regimes yields non-saturating gains on the Composite Benchmark Index, with ongoing training (dashed arrow and shaded band) projecting continued scaling into the unexplored compute regime.",
+  "file": "figures/fig-02.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.311
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "3",
+  "page": 5,
+  "caption": "Figure 3 | Overview of M4 architecture. Text embeddings and MiniMax ViT features are processed by stacked MSA2 and MoE layers. For 𝑛≥2, the Main Branch performs sparse attention on 𝑥𝑛, while the lookahead Index Branch uses 𝑥′ The MoE router combines shared and routed experts, routing each text token to its selected experts and applying block-wise expert-choice routing to visual tokens.",
+  "file": "figures/fig-03.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.132,
+   0.11,
+   0.871,
+   0.454
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "4",
+  "page": 7,
+  "caption": "Figure 4 | Vision pathway of M4. Images and video frames are resized to multiples of 28 pixels, grouped into 2×14×14 spatio-temporal patches, encoded by a 32-layer ViT with 3D RoPE, projected and merged 2 × 2 into language-model tokens, and interleaved with text.",
+  "file": "figures/fig-04.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.106,
+   0.102,
+   0.893,
+   0.356
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "5",
+  "page": 10,
+  "caption": "Figure 5 | Left: the M4 schedule maps singular values as small as 10−5 close to 1. Right: precision around one is similar for all three schedules under TF32.",
+  "file": "figures/fig-05.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.3
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "6",
+  "page": 12,
+  "caption": "Figure 6 | Relative sparse attention kernel TFLOP/s for QSA, GLM DSA, DeepSeek-V4-Pro Compressed Sparse Attention (CSA), MSA, and MSA2 (MSA = 1×). Left: BF16 training. Right: FP8 prefill and decode.",
+  "file": "figures/fig-06.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.335
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "7",
+  "page": 15,
+  "caption": "Figure 7 | Overview of our training scheduler. (a) Interleaved combined-1F1B pipeline schedule for one training step with PP = 4, VPP = 2, and 8 micro-batches, where numbers denote micro-batch IDs. (b) Detailed view of the boxed forward-and-backward (F&B) segment, illustrating the UltraEP replica operations and computation–communication overlap.",
+  "file": "figures/fig-07.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.286,
+   0.9,
+   0.693
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "8",
+  "page": 16,
+  "caption": "Figure 8 | Three-tier load balancing for the vision encoder, following one example through all tiers: DP-level sample reassignment, image-level LPT placement, and token-level ViT-CP for tail inputs. Each tier starts from the result of the previous one. Dashed lines mark the average load per rank. One bar per rank; each block is one input, labeled by its sample.",
+  "file": "figures/fig-08.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.434,
+   0.9,
+   0.692
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "9",
+  "page": 17,
+  "caption": "Figure 9 | Communication–computation overlap within MSA2 in the forward and backward passes.",
+  "file": "figures/fig-09.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.115,
+   0.426,
+   0.888,
+   0.654
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "10",
+  "page": 18,
+  "caption": "Figure 10 | KL backward prefetch enables computation–communication overlap in 1F1B scheduling; timings are schematic, and dashed boxes mark exposed waits.",
+  "file": "figures/fig-10.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.362,
+   0.9,
+   0.631
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "11",
+  "page": 21,
+  "caption": "Figure 11 | MFlashKV execution timeline. The lookahead indexer selects blocks for layer 𝑛during layer 𝑛−2. Separate I/O submission and completion kernels overlap asynchronous SSD reads with intervening computation, making selected KV available before attention consumes it. No I/O polling kernel remains resident while reads are in flight.",
+  "file": "figures/fig-11.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.132,
+   0.53,
+   0.864,
+   0.661
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "12",
+  "page": 24,
+  "caption": "Figure 12 | Relative FFN and INT8 combine costs across EP widths. (a) Increasing EP width reduces the FFN–combine crossover load and stage time. (b) Expressing load per expert and dividing stage time by the local expert count reveal a common communication-limited crossover, before the FFN reaches its compute roofline. Wider EP thus shortens the stage time without increasing the useful per-expert token limit. Axes are normalized within each panel; absolute token counts and latency scales are omitted. Curves are analytical estimates using the fused activation-traffic accounting in Equation 19, rather than measurements.",
+  "file": "figures/fig-12.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.135,
+   0.107,
+   0.888,
+   0.286
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "13",
+  "page": 26,
+  "caption": "Figure 13 | Decoding timeline of the persistent kernel chain, illustrated for single-request decoding (𝐵= 1). From layer 2 on, each layer is two persistent kernels per GPU (outlined), chained by early kernel launch; hand-offs across GPUs are epoch-tagged records pushed into peer-mapped GPU memory (within a GPU also release/acquire counters and per-token stamps), and the tensor-parallel all-reduces (hatched boxes marked AR) run inside the kernels. Rank0 serves the Index Branch: in the kernels of layer 𝑛it scores and selects the blocks of layer 𝑛+1 from 𝒙′ to other ranks, whose attention kernel of layer 𝑛+1 prefetches exactly the selected KV blocks while its consumers normalize and project.",
+  "file": "figures/fig-13.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.112,
+   0.106,
+   0.891,
+   0.281
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "14",
+  "page": 31,
+  "caption": "Figure 14 | Overview of the MSynth RL task synthesis system. Left (Coverage): Four agentic domains (Coding, Cowork, Computer Use, and Cybersecurity) are standardized in Harbor format as (Query, World, Verifier) triplets. Center (Synthesize): A broad Standard Pipeline mines real-world scenarios, while three Targeted Pipelines synthesize tasks from weak categories, de-identified on- line failure patterns, and opt-in internal workspace snapshots. Right (Refine): All candidates pass through Mill, a context-isolated Author →Solver →Reviewer loop that reduces false negatives (FN) and false positives (FP) before promotion to the RL training pool. A continuous feedback loop routes newly observed failure signals back into the targeted pipelines.",
+  "file": "figures/fig-14.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.35
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "15",
+  "page": 32,
+  "caption": "Figure 15 | Detailed workflow of the Mill refinement loop. Mill holds the problem statement (instruction.md) and base image (environment/) fixed while refining the verifier (tests/) and proof artifacts (traps/, alternatives/) across four automated stages. (1) Requirement- Driven Authoring builds a blind alternative before aligning tests and crafting single-requirement traps. (2) Mechanical Validation runs an agent-free gate checking reference reproducibility, no-op failure, trap rejection (false positives, FP ↓), and alternative acceptance (false negatives, FN ↓), triggering in-attempt repair on mismatch. (3) Blind Rollout Review audits verifier-blind Solver rollouts with an isolated Reviewer to grade each trial as correct, FN, or FP. (4) State-Controlled Iteration routes bounded attempts into clean, usable, disputed, or unsolvable outcomes to promote verified tasks or discard unrecoverable ones.",
+  "file": "figures/fig-15.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.331
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "16",
+  "page": 38,
+  "caption": "Figure 16 | Joint reasoning and turn penalties improve the performance–efficiency trade-off. (a)–(d) are five-effort training means from a shared checkpoint. Relative to the length penalty alone, the joint penalty reaches a higher training reward (a), sharply reduces the number of interaction turns (b), and finishes with about 20% fewer total response tokens (c), while increasing the number of tokens produced in each turn (d). (e) and (f) show the corresponding DeepSWE v1.1 Pareto frontiers on mini-SWE-agent and OpenCode. At every effort level, the joint penalty attains a higher pass rate with about 20% fewer output tokens.",
+  "file": "figures/fig-16.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.373
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "17",
+  "page": 39,
+  "caption": "Figure 17 | RL training across domains. Solid lines show the benchmark score, while dashed lines show output length as a function of cumulative RL steps. The disconnected colored segments repre- sent successive training stages separated by changes in the task mixture or training strategy. Early- stage training focuses on scaling performance without penalizing output length or the number of turns. Length and turn penalties are introduced in the middle and later stages to curb further growth in output length, or reduce it, while performance continues to improve.",
+  "file": "figures/fig-17.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.465
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "18",
+  "page": 41,
+  "caption": "Figure 18 | Mean expert–student log-probability gap during MOPD under different Muon momentum coefficients 𝛽. A large momentum (𝛽= 0.95) causes a sharp early drop and converges to a worse plateau, whereas 𝛽= 0.80 recovers rapidly and reaches a much smaller steady-state gap. Reducing 𝛽further to 0.50 brings no additional gain in the final plateau.",
+  "file": "figures/fig-18.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.228,
+   0.108,
+   0.774,
+   0.281
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "19",
+  "page": 43,
+  "caption": "Figure 19 | Staged horizon expansion versus full-length MOPD on three representative benchmarks: DeepSWE v1.1, ProgramBench, and AutomationBench. Vertical dotted lines mark horizon expan- sions, and horizontal dash-dotted lines indicate domain expert performance. Staged expansion closes most of the gap during the initial prefix stage and approaches or slightly exceeds the expert ceiling using only a fraction of the GPU hours required by full-length training.",
+  "file": "figures/fig-19.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.266
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "20",
+  "page": 44,
+  "caption": "Figure 20 | Overall architecture of Forge. Rollout and Trainer colocate on a shared accelerator pool orchestrated by the RL Scheduler, with Encode–Prefill–Decode (EPD) disaggregation, switchable P/D instances, and a low-latency Fast MegaEngine tier on the rollout side, alongside time-multiplexed Expert Nodes for OPD. Checkpoint Service, a distributed Storage Pool, and a Standby Node Pool form a unified weight, state, and cache plane, while AFlow decouples external agent harnesses and sandboxes behind the Inference Gateway.",
+  "file": "figures/fig-20.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.117,
+   0.111,
+   0.883,
+   0.384
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "21",
+  "page": 45,
+  "caption": "Figure 21 | Execution timeline across one RL iteration. Student rollout and trainer nodes transi- tion from an all-prefill reprefill opening to workload-aware P/D hot-switching with proactive Fast MegaEngine routing, followed by a semi-asynchronous tail overlapped with policy training and weight synchronization (WS). Under OPD (top), Expert Nodes score completed trajectories in paral- lel with rollout and host Fast MegaEngine instances for residual student stragglers during the training window.",
+  "file": "figures/fig-21.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.098,
+   0.087,
+   0.887,
+   0.252
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "22",
+  "page": 46,
+  "caption": "Figure 22 | Coordinated predictive rollout scheduling between AFlow and the Forge RL Scheduler. AFlow tracks all active sessions in a Global Session Table and forecasts tool-return waves and remain- ing trajectory turns/tokens via a Unified Trajectory Predictor; the RL Scheduler consumes these live states and forecasts to drive proactive P/D role switching and early top-𝐾long-tail routing to Fast MegaEngine.",
+  "file": "figures/fig-22.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.11,
+   0.109,
+   0.89,
+   0.306
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "23",
+  "page": 48,
+  "caption": "Figure 23 | Per-instance scoring throughput without and with expert hot-switching. (a) Without expert switching, dedicating one instance per expert leaves instances 2–4 largely underutilized or idle under skewed domain traffic. (b) With low-overhead expert switching, a shared instance time- multiplexes multiple experts to sustain high scoring throughput.",
+  "file": "figures/fig-23.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.187,
+   0.097,
+   0.813,
+   0.405
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "24",
+  "page": 49,
+  "caption": "Figure 24 | Delta-based expert hot-switching for MOPD. (a) Normal mode: per-instance max-queue scheduling and parallel shard loading from Checkpoint Service. (b) Blocking mode: preemptive switching to the expert holding up the head-of-window trajectory under Windowed FIFO.",
+  "file": "figures/fig-24.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.388
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "25",
+  "page": 50,
+  "caption": "Figure 25 | Tree-MSA prefix-shared tree training and capacity-aware packing. (a) Merging multi-turn calls of a trajectory into a prefix tree eliminates redundant prefix recomputation across branches under tree attention. (b) Under a fixed sequence-row capacity 𝑀, main-path-first packing avoids the cross-row deep-prefix replication incurred by insertion-order packing and preserves contiguous free capacity for other trees.",
+  "file": "figures/fig-25.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.119,
+   0.112,
+   0.881,
+   0.483
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "26",
+  "page": 51,
+  "caption": "Figure 26 | Rollout-driven EPLB across training and rollout. Per-token routing statistics recorded in step 𝑛−1 rollout guide (1) mini-batch cross-node Expert Shuffle and (2) per-layer intra-node temporary-buffer Expert Duplication during step 𝑛−1 training, as well as (3) static cross-node resi- dent expert and replica placement upon weight synchronization into step 𝑛rollout.",
+  "file": "figures/fig-26.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.336
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "27",
+  "page": 52,
+  "caption": "Figure 27 | Expected acceptance length (EAL, including the bonus token) of DSpark over RL training steps on a coding RL task under a frozen draft model, joint training without Rollout Anchor Replay (RAR), and joint training with RAR.",
+  "file": "figures/fig-27.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.199,
+   0.097,
+   0.802,
+   0.331
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "28",
+  "page": 56,
+  "caption": "Figure 28 | Score versus output length across the five reasoning effort levels (low, medium, high, xhigh, and max) on Code++ (internal), OSWorld V2.1, and Frontier Finance. Each effort level occupies a distinct operating point: on all three benchmarks, both output length and score increase monotonically from low to max, so higher levels consistently spend more tokens and achieve higher scores. Moving from low to max improves the score by 18.3, 10.6, and 7.4 points at 1.5×, 1.9×, and 5.7× the output tokens, respectively, allowing users to trade inference compute for performance in predictable steps.",
+  "file": "figures/fig-28.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.097,
+   0.9,
+   0.253
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "29",
+  "page": 58,
+  "caption": "Figure 29 | Stone arch and Jacquard loom. The film frames show timber support before closure, the crown joint, and the opening after support removal (A–C). The browser views show the loom, the card that selects the warp threads, and the resulting interlacing (D–F).",
+  "file": "figures/fig-29.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.108,
+   0.275,
+   0.894,
+   0.558
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "30",
+  "page": 59,
+  "caption": "Figure 30 | Grey Tide’s quay and warehouse (A–B). The ski route on survey contours and in the game (C–D). Elevation profiles and residuals at matching route positions (E).",
+  "file": "figures/fig-30.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.108,
+   0.098,
+   0.894,
+   0.571
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "31",
+  "page": 60,
+  "caption": "Figure 31 | Marina Bay in the Cycles finale (A), on the working map (B), and across the Canvas-to-CSS wipe (C). Map data © OpenStreetMap contributors. In the bogie film, the spring traces accompany the three axles crossing the joint (D). Close-ups show the leading wheel at the joint (E) and on the curve (F).",
+  "file": "figures/fig-31.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.108,
+   0.098,
+   0.894,
+   0.543
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "1",
+  "page": 35,
+  "caption": "Table 1 | Overview of our domain-specialized expert portfolio, comprising 28 specialized experts across 7+ domains.",
+  "file": "figures/tab-01.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.1,
+   0.142,
+   0.9,
+   0.482
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "2",
+  "page": 55,
+  "caption": "Table 2 | Benchmark results across five capability domains.",
+  "file": "figures/tab-02.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.099,
+   0.126,
+   0.903,
+   0.81
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "3",
+  "page": 77,
+  "caption": "Table 3 | Coefficients of the 10-step Newton–Schulz schedule used in M4.",
+  "file": "figures/tab-03.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.271,
+   0.126,
+   0.729,
+   0.324
+  ]
+ }
+]

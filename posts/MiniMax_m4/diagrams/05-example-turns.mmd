@@ -1,0 +1,17 @@
+sequenceDiagram
+  autonumber
+  actor U as 用户
+  participant M as MiniMax-M4<br/>(68 层 MoE)
+  participant V as Windows 虚拟桌面<br/>(World / 沙箱)
+  participant VF as Verifier
+
+  U->>M: 指令「打开 config.txt，把端口 8080 改成 9090 并保存」+ 截图① 1344×896
+  Note over M: ViT 编码 → 1,536 视觉 token<br/>序列约 1,606 token<br/>Index 选块：101 候选，少于 128 → 近似全注意力<br/>MoE top-4 → 解码
+  M->>V: click(412, 308)
+  V-->>M: 截图② + 工具结果
+  Note over M: 前缀 KV 命中缓存<br/>只增量 prefill 约 1,600 token<br/>序列到 3,200 token<br/>200 个 block → 真正开始稀疏<br/>选出相关的 2,048 token
+  M->>V: type("9090")，再按 Ctrl+S 保存
+  V-->>M: config.txt 内容 = port=9090（已保存）
+  M->>VF: 轨迹结束
+  VF-->>U: 任务奖励 R=1 · efficiency penalty（效率惩罚）r_eff≈−0.15 → shaped reward（塑形奖励）0.85
+  Note over M,V: 下一 RL 迭代：策略权重更新<br/>本轮 3,200 token 的 KV 全部失效 → reprefill

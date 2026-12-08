@@ -138,5 +138,12 @@
     "date": "2026-12-04",
     "tags": ["AI", "学习路线"],
     "description": "AI体系化学习路线"
+  },
+  {
+    "slug": "MiniMax_m4阅读报告",
+    "title": "MiniMax_m4阅读报告",
+    "date": "2026-12-08",
+    "tags": ["LLM", "MiniMax", "阅读报告"],
+    "description": "MiniMax_m4阅读报告"
   }
 ]
