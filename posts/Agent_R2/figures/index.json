@@ -1,0 +1,400 @@
+[
+ {
+  "kind": "figure",
+  "num": "1",
+  "page": 1,
+  "caption": "Figure 1: GDPval Pass@1 comparison. Agent-R2-4B im- proves the Qwen3-4B-Thinking base model by 18.6 points and surpasses several larger open-source baselines.",
+  "file": "figures/fig-01.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.386,
+   0.215,
+   0.917,
+   0.433
+  ],
+  "label": "fig:intro_gdpval_pass1",
+  "source_files": [
+   "Figures/intro_gdpval_pass1.pdf"
+  ],
+  "tex_line": 18,
+  "refs": [
+   "§1 Introduction (L29)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "2",
+  "page": 3,
+  "caption": "Figure 2: Agent-R2 data synthesis pipeline. The framework extracts file-oriented workflow blueprints from real web-corpus evidence, retrieves and verifies public attachments, and synthesizes instructions, rubrics, and references in sandbox.",
+  "file": "figures/fig-02.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.083,
+   0.064,
+   0.917,
+   0.376
+  ],
+  "label": "fig:pipeline",
+  "source_files": [
+   "Figures/pipeline.pdf"
+  ],
+  "tex_line": 87,
+  "refs": [
+   "§3.1 Pipeline (L94)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "3",
+  "page": 4,
+  "caption": "Figure 3: Rubric-based RL training. Agent-R2 samples multi-turn rollouts in sandbox, renders generated deliverables for MLLM-as-a-judge scoring against rubrics and references, and updates the policy with group advantages and KL regularization.",
+  "file": "figures/fig-03.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.083,
+   0.064,
+   0.917,
+   0.206
+  ],
+  "label": "fig:train",
+  "source_files": [
+   "Figures/train.pdf"
+  ],
+  "tex_line": 117,
+  "refs": [
+   "§4.1 Training Framework (L188)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "4",
+  "page": 6,
+  "caption": "Figure 4: Model behavior and completion quality. Left: completion rate, average tool-call steps, and average tool- call errors across the base, SFT, and RL variants. Right: win/tie/loss outcomes of the RL-trained model against the SFT-only model after valid completion on GDPval, where green, orange, and gray segments indicate RL wins, ties, and SFT wins, respectively.",
+  "file": "figures/fig-04.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.517,
+   0.064,
+   0.917,
+   0.211
+  ],
+  "label": "fig:sft_rl_behavior_tooluse",
+  "source_files": [
+   "Figures/rl_behavior.pdf"
+  ],
+  "tex_line": 253,
+  "refs": [
+   "§4.4 Analysis (L248)",
+   "§4.4 Analysis (L251)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "5",
+  "page": 6,
+  "caption": "Figure 5: Effective Steps vs. GDPval Performance. Ef- fective steps are computed as average tool-call steps minus tool-call errors. Models with more effective steps generally achieve higher GDPval Pass@1.",
+  "file": "figures/fig-05.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.517,
+   0.328,
+   0.917,
+   0.498
+  ],
+  "label": "fig:effective_steps_pass1",
+  "source_files": [
+   "Figures/effective_steps_pass1.pdf"
+  ],
+  "tex_line": 260,
+  "refs": [
+   "§4.4 Analysis (L279)",
+   "§B.5 Why Effective Steps Decrease after RL (L543)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "6",
+  "page": 7,
+  "caption": "Figure 6: Case study of shortcut behavior in materials-test report generation. The base model and Gemini-2.5-Pro produce flawed reports from incomplete or invalid spreadsheet evidence, whereas Agent-R2-4B recovers from parsing and execution errors, computes the required values, and verifies the generated plots in the final PDF deliverable.",
+  "file": "figures/fig-06.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.083,
+   0.064,
+   0.917,
+   0.367
+  ],
+  "label": "fig:case_study",
+  "source_files": [
+   "Figures/case_study.pdf"
+  ],
+  "tex_line": 268,
+  "refs": [
+   "§4.4 Analysis (L302)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "7",
+  "page": 10,
+  "caption": "Figure 7: Training reward during reinforcement learn- ing.",
+  "file": "figures/fig-07.png",
+  "mode": "整页"
+ },
+ {
+  "kind": "figure",
+  "num": "8",
+  "page": 10,
+  "caption": "Figure 8: Cosine similarity across synthesis stages.",
+  "file": "figures/fig-08.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.517,
+   0.064,
+   0.917,
+   0.176
+  ],
+  "label": "fig:training_reward, fig:embedding_similarity",
+  "source_files": [
+   "Figures/training_reward.pdf",
+   "Figures/embedding_similarity.pdf"
+  ],
+  "tex_line": 411,
+  "refs": [
+   "§A.2.2 Training Details (L389)",
+   "§E.2 Semantic Similarity Across Synthesis Sta (L610)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "9",
+  "page": 11,
+  "caption": "Figure 9: Synthesized task statistics: attachments per task, rubric items per task, and expert-trajectory length.",
+  "file": "figures/fig-09.png",
+  "mode": "整页",
+  "label": "tab:attachment_profile, fig:data_statistics",
+  "source_files": [
+   "Figures/statistics.pdf"
+  ],
+  "tex_line": 433,
+  "refs": [
+   "§3.2 Statistics (L136)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "1",
+  "page": 5,
+  "caption": "Table 1: Main results on GDPval. Pass@k allows up to k attempts and scores the first attempt that produces a deliverable; results are reported for office, non-office, and full subsets. Agent-R2-4B consistently improves over its base and SFT variants and outperforms several larger open-source baselines on the full set.",
+  "file": "figures/tab-01.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.083,
+   0.256,
+   0.917,
+   0.328
+  ],
+  "label": "tab:main_gdpval_results",
+  "source_files": [],
+  "tex_line": 144,
+  "refs": [
+   "§4.3 Main Results (L217)",
+   "§A.2.3 Evaluation Protocol (L431)",
+   "§B.1 Judge Stability across Repeats and Judge (L469)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "2",
+  "page": 5,
+  "caption": "Table 2: OOD results on OfficeQA. Pass@k measures whether at least one of k attempts yields a correct answer (k = 1, 3). Agent-R2-4B outperforms Qwen3-235B-A22B- Thinking-2507.",
+  "file": "figures/tab-02.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.522,
+   0.538,
+   0.912,
+   0.656
+  ],
+  "label": "tab:officeqa",
+  "source_files": [],
+  "tex_line": 219,
+  "refs": [
+   "§4.3 Main Results (L240)",
+   "§A.2.3 Evaluation Protocol (L431)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "3",
+  "page": 7,
+  "caption": "Table 3: Direct evidence on shortcut behavior on GDPval. All values are percentages: re-checking and placeholder rates are measured over eligible tasks, bypass and fix rates over the corresponding error episodes, and numeric traceability as the mean per-task share of traceable numbers.",
+  "file": "figures/tab-03.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.083,
+   0.439,
+   0.483,
+   0.535
+  ],
+  "label": "tab:shortcut_stats",
+  "source_files": [],
+  "tex_line": 282,
+  "refs": [
+   "§4.4 Analysis (L281)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "4",
+  "page": 7,
+  "caption": "Table 4: Ablation of real files and rubric rewards on GDP- val. SFT models use matched real-file or synthetic-file tasks. RL variants use or omit rubric rewards, starting from the same SFT model.",
+  "file": "figures/tab-04.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.563,
+   0.439,
+   0.871,
+   0.529
+  ],
+  "label": "tab:ablation",
+  "source_files": [],
+  "tex_line": 307,
+  "refs": [
+   "§4.5 Ablation Studies (L325)",
+   "§4.5 Ablation Studies (L326)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "5",
+  "page": 10,
+  "caption": "Table 5: Auxiliary vision models used for text-only solvers in GDPval evaluation.",
+  "file": "figures/tab-05.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.083,
+   0.23,
+   0.467,
+   0.365
+  ],
+  "label": "tab:solver_vision_models",
+  "source_files": [],
+  "tex_line": 359,
+  "refs": [
+   "§A.1 Model Configuration (L350)",
+   "§A.2.3 Evaluation Protocol (L431)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "6",
+  "page": 10,
+  "caption": "Table 6: Hyperparameters used for reinforcement learning.",
+  "file": null,
+  "mode": "未裁出",
+  "label": "tab:rl_training_hyperparameters",
+  "source_files": [],
+  "tex_line": 391,
+  "refs": [
+   "§A.2.2 Training Details (L389)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "7",
+  "page": 11,
+  "caption": "Table 7: Attachment statistics. Counts and complexity statistics for the four major office-oriented attachment types.",
+  "file": "figures/tab-07.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.083,
+   0.113,
+   0.512,
+   0.157
+  ],
+  "label": "tab:attachment_profile",
+  "source_files": [
+   "Figures/training_reward.pdf",
+   "Figures/embedding_similarity.pdf"
+  ],
+  "tex_line": 438,
+  "refs": [
+   "§3.2 Statistics (L136)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "8",
+  "page": 10,
+  "caption": "Table 8: GDPval Pass@1 range over three independent eval- uations by each judge model.",
+  "file": "figures/tab-08.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.517,
+   0.664,
+   0.92,
+   0.724
+  ],
+  "label": "tab:judge_stability",
+  "source_files": [],
+  "tex_line": 471,
+  "refs": [
+   "§B.1 Judge Stability across Repeats and Judge (L469)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "9",
+  "page": 11,
+  "caption": "Table 9: Data scaling of SFT on 100 held-out synthesized tasks and on GDPval.",
+  "file": null,
+  "mode": "未裁出",
+  "label": "tab:data_scaling",
+  "source_files": [],
+  "tex_line": 492,
+  "refs": [
+   "§B.2 Data Scaling (L490)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "10",
+  "page": 11,
+  "caption": "Table 10: Separating the effect of additional data from the RL stage.",
+  "file": "figures/tab-10.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.083,
+   0.68,
+   0.485,
+   0.766
+  ],
+  "label": "tab:ablation_rl_vs_data",
+  "source_files": [],
+  "tex_line": 517,
+  "refs": [
+   "§B.3 Additional Data versus the RL Stage (L513)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "11",
+  "page": 11,
+  "caption": "Table 11: Decomposition of effective steps on GDPval from SFT to RL.",
+  "file": "figures/tab-11.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.544,
+   0.239,
+   0.89,
+   0.342
+  ],
+  "label": "tab:effective_step_breakdown",
+  "source_files": [],
+  "tex_line": 545,
+  "refs": [
+   "§B.5 Why Effective Steps Decrease after RL (L543)"
+  ]
+ }
+]

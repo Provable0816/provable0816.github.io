@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>完整阅读报告 · Freehand: The Bitter Lesson Comes to Agent Harnesses</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --ink2:#3d3d3d; --muted:#6b6b6b; --line:#e2e2e2;
+    --bg:#ffffff; --panel:#f6f7f9; --accent:#d83a2e; --accent-soft:#fdecea;
+    --blue:#1f5fa9; --blue-soft:#eaf2fb; --teal:#0f7b6c; --teal-soft:#e7f5f2;
+    --amber:#9a6700; --amber-soft:#fff6e0; --purple:#6b3fa0;
+    --code-bg:#f3f4f6; --fh:#d83a2e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:16px; line-height:1.78;
+  }
+  .wrap{max-width:1060px; margin:0 auto; padding:0 28px 80px}
+  h1,h2,h3,h4{line-height:1.35; color:var(--ink); scroll-margin-top:20px}
+  h1{font-size:2.05rem; margin:0 0 6px; letter-spacing:-.01em}
+  h2{font-size:1.5rem; margin:56px 0 14px; padding-bottom:8px; border-bottom:2px solid var(--ink)}
+  h3{font-size:1.18rem; margin:34px 0 10px; color:var(--blue)}
+  h4{font-size:1.03rem; margin:22px 0 8px; color:var(--ink2)}
+  p{margin:10px 0}
+  a{color:var(--blue); text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,kbd{font-family:"Cascadia Code","Consolas","SFMono-Regular",Menlo,monospace; font-size:.9em}
+  :not(pre)>code{background:var(--code-bg); padding:1px 5px; border-radius:4px; color:#b3261e}
+  pre{background:#1e1e1e; color:#e8e8e8; padding:14px 16px; border-radius:8px; overflow-x:auto;
+      font-size:.86rem; line-height:1.6; margin:14px 0}
+  pre code{background:none; color:inherit; padding:0}
+  .muted{color:var(--muted)}
+  .small{font-size:.88rem}
+  ul,ol{margin:10px 0; padding-left:1.5em}
+  li{margin:5px 0}
+
+  /* ---------- cover ---------- */
+  .cover{padding:44px 0 26px; border-bottom:3px solid var(--ink)}
+  .kicker{font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .subtitle{font-size:1.05rem; color:var(--ink2); margin:8px 0 16px}
+  .meta-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px 22px;
+             font-size:.9rem; color:var(--ink2); margin-top:16px; overflow-wrap:anywhere}
+  .meta-grid b{color:var(--muted); font-weight:600; display:block; font-size:.76rem; letter-spacing:.06em}
+
+  /* ---------- boxes ---------- */
+  .box{border:1px solid var(--line); border-left:4px solid var(--blue); background:var(--blue-soft);
+       padding:14px 18px; border-radius:6px; margin:16px 0}
+  .box.red{border-left-color:var(--accent); background:var(--accent-soft)}
+  .box.green{border-left-color:var(--teal); background:var(--teal-soft)}
+  .box.amber{border-left-color:var(--amber); background:var(--amber-soft)}
+  .box h4{margin-top:0}
+  .box p:last-child{margin-bottom:0}
+  .tldr{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin:18px 0}
+  .stat{border:1px solid var(--line); border-radius:10px; padding:14px 16px; background:#fff}
+  .stat .v{font-size:1.7rem; font-weight:750; color:var(--fh); line-height:1.2}
+  .stat .l{font-size:.86rem; color:var(--muted); margin-top:4px}
+
+  /* ---------- toc ---------- */
+  .toc{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 24px; margin:26px 0}
+  .toc ol{columns:2; column-gap:36px; margin:8px 0 0; padding-left:1.4em}
+  .toc li{margin:4px 0; break-inside:avoid}
+  @media(max-width:720px){.toc ol{columns:1}}
+
+  /* ---------- tables ---------- */
+  .tblwrap{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:8px}
+  table{border-collapse:collapse; width:100%; font-size:.86rem; line-height:1.5}
+  th,td{padding:7px 10px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+  thead th{background:var(--panel); font-weight:700; white-space:nowrap}
+  tbody tr:nth-child(even){background:#fafbfc}
+  tbody tr:hover{background:#eef4fc}
+  tr.fh td{background:var(--accent-soft) !important; font-weight:700}
+  tr.grp td{background:#eceff3 !important; font-weight:700; font-size:.82rem; letter-spacing:.04em}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+  td.c,th.c{text-align:center}
+  caption{caption-side:bottom; text-align:left; padding:9px 12px; font-size:.82rem; color:var(--muted); background:var(--panel)}
+
+  /* ---------- figures ---------- */
+  figure{margin:22px 0; text-align:center}
+  figure img{max-width:100%; height:auto; border:1px solid var(--line); border-radius:8px;
+             box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  figcaption{font-size:.86rem; color:var(--muted); text-align:left; margin-top:9px; line-height:1.6}
+  figcaption b{color:var(--ink2)}
+
+  /* ---------- flow ---------- */
+  .flow{background:#101418; color:#d7e3ef; border-radius:10px; padding:18px 20px; overflow-x:auto; white-space:pre;
+        font-family:"Cascadia Code",Consolas,monospace; font-size:.83rem; line-height:1.65; margin:18px 0}
+  .flow.wrap{white-space:pre-wrap}
+  .flow .hl{color:#ff9d8f; font-weight:700}
+  .flow .dim{color:#7f8fa3}
+
+  /* ---------- tags ---------- */
+  .tag{display:inline-block; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:20px;
+       letter-spacing:.03em; vertical-align:middle}
+  .tag.paper{background:var(--blue-soft); color:var(--blue)}
+  .tag.code{background:var(--teal-soft); color:var(--teal)}
+  .tag.mine{background:var(--amber-soft); color:var(--amber)}
+  .tag.web{background:#f3eafd; color:var(--purple)}
+  .src{font-size:.82rem; color:var(--muted)}
+
+  /* ---------- station header ---------- */
+  .station{display:flex; align-items:baseline; gap:12px; margin:56px 0 6px}
+  .station .no{font-size:2.4rem; font-weight:800; color:var(--accent); line-height:1}
+  .station h2{margin:0; border:none; padding:0; flex:1}
+  .goal{font-size:.92rem; color:var(--muted); border-left:3px solid var(--line); padding-left:12px; margin:6px 0 18px}
+
+  hr{border:none; border-top:1px solid var(--line); margin:40px 0}
+  footer{border-top:2px solid var(--ink); margin-top:60px; padding-top:20px; font-size:.86rem; color:var(--muted)}
+
+  @media print{
+    body{font-size:11pt}
+    .toc{break-inside:avoid}
+    h2,.station{break-after:avoid}
+    figure,.tblwrap,.box{break-inside:avoid}
+    thead th{position:static}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= COVER ================= -->
+<header class="cover">
+  <div class="kicker">完整阅读报告 · arXiv 2612.02442v1</div>
+  <h1>Freehand: The Bitter Lesson Comes to Agent Harnesses</h1>
+  <p class="subtitle">微软「 bitter lesson 降临 agent harness」——一个只有 bash、可编辑记忆和一块表的通用 harness，如何在 frontier 模型上同时做到更好、更便宜、更快</p>
+  <div class="meta-grid">
+    <div><b>机构</b>Microsoft Research + 西安交通大学 / 浙江大学 / 复旦大学（10 位作者）</div>
+    <div><b>时间 / 载体</b>2026-12-01 · arXiv 预印本 · 31 页 7 图 15 表 · cs.AI / cs.CL / cs.SE</div>
+    <div><b>开源</b>代码 MIT：<a href="https://github.com/microsoft/FreeHand">github.com/microsoft/FreeHand</a>（PyPI <code>freehand-ai</code>）· 无权重、无新数据</div>
+    <div><b>项目页</b><a href="https://microsoft.github.io/FreeHand/">microsoft.github.io/FreeHand</a></div>
+    <div><b>报告生成</b>2026-12-08 · 图片以相对路径 <code>figures/*.png</code> 内嵌</div>
+    <div><b>原文翻译版本</b><a href="Freehand/全文翻译.html">FreeHand全文翻译.html</a></div>
+  </div>
+</header>
+
+<div class="box amber">
+  <h4>阅读说明：这篇论文没有训练环节，两站做了改编</h4>
+  <p>这是一篇 <b>agent systems 实证论文</b>，不训练任何模型。沿用六站框架时：</p>
+  <ul>
+    <li><b>第 ③ 站「训练」→ 改讲「设计原理与 crutch-to-cage 论证」</b>：论文没有损失函数，它的「训练目标」是把三类决定连同杠杆一起交还给模型，其核心论证是 preset 净收益随模型变强翻负。</li>
+    <li><b>第 ④ 站「数据」→ 改讲「实验设置与评测基准」</b>：没有训练样本，改讲 5 个 benchmark、11 个 model–benchmark setting、统一价格记账与运行时归一化。</li>
+    <li>第 ⑤ 站的信息流是<b>一轮 agent loop 的张量/数据流</b>，而非模型 forward。</li>
+    <li>第 ⑥ 站用论文自带的两个真实案例走轨迹，并对照开源代码逐行核对。</li>
+  </ul>
+</div>
+
+<!--速读卡-->
+<h2 id="tldr">0. 速读卡（先看这一页）</h2>
+<p><b>一句话：</b>主流 harness 在模型见到任务之前，替它决定「怎么推进（prompt 规则）、怎么行动（工具 + 超时）、记什么（阈值压缩）」；Freehand 把这三类决定连同「自设超时、可编辑 transcript、成本 meter」三根杠杆一起交还模型，结果在 11 个 frontier setting 上<b>分数全胜、成本全胜、平均最快</b>——但换成弱模型，first-party harness 又赢回来。</p>
+
+<div class="tldr">
+  <div class="stat"><div class="v">+5.1 pp</div><div class="l">vs 各模型 first-party harness（Codex / Claude Code / Gemini CLI）的 11-setting 平均分差，95% CI [+3.3, +7.0]，p&lt;0.001</div></div>
+  <div class="stat"><div class="v">−49%</div><div class="l">平均每任务成本（$3.73 vs $7.34；10 个 Astra/Opus setting 上 $3.23 vs $6.70），p&lt;0.001</div></div>
+  <div class="stat"><div class="v">1.00×</div><div class="l">同机同 API 5 路 lockstep 平均净运行 6.25 min 最快；其余 harness 慢 17%–62%</div></div>
+  <div class="stat"><div class="v">1 个工具</div><div class="l"><code>bash(command, timeout_s?)</code>，timeout 自设 1–86400 s；prompt 仅 202 词</div></div>
+  <div class="stat"><div class="v">crutch → cage</div><div class="l">低 tier 模型上 first-party 领先 5.1–6.7 pp；frontier 反转 +2.5~+7.6 pp；DiD 合并反转 +11.0 pp（p&lt;0.001）</div></div>
+  <div class="stat"><div class="v">11 / 11</div><div class="l">Freehand 在每个 frontier setting 都同时拿到最高分与最低成本（精确二项检验 p=0.00098）</div></div>
+</div>
+
+<div class="box">
+  <h4>四个站下来你要能回答的四个问题</h4>
+  <ol>
+    <li><b>动机</b>：harness 的 preset 为什么从 crutch 变成 cage？（§1，图 1/2）</li>
+    <li><b>架构</b>：Freehand 的三件套各自吃什么、吐什么？（§2–3，表 1，附录 B）</li>
+    <li><b>机制</b>：+5.1 pp 和 −49% 成本分别从哪来？（§5，图 4/6/7，表 6/8）</li>
+    <li><b>边界</b>：这套设计什么时候<b>不</b>该用？（§5.2，图 5，表 7/13，及本报告批判节）</li>
+  </ol>
+</div>
+
+<!--TOC-->
+<nav class="toc" id="toc">
+  <b>目录</b>
+  <ol>
+    <li><a href="#tldr">速读卡</a></li>
+    <li><a href="#basic">基本情况</a></li>
+    <li><a href="#s1">① 动机</a></li>
+    <li><a href="#s2">② 架构：审计 + Freehand 三件套</a></li>
+    <li><a href="#s3">③ 设计原理与 crutch-to-cage 论证</a></li>
+    <li><a href="#s4">④ 实验设置与评测基准</a></li>
+    <li><a href="#s5">⑤ 一轮的信息流</a></li>
+    <li><a href="#s6">⑥ 例子走一遍（对照代码）</a></li>
+    <li><a href="#s7">⑦ 实验、消融与这篇现在的地位</a></li>
+    <li><a href="#numbers">数字速查表</a></li>
+    <li><a href="#code-map">代码 ↔ 论文对照</a></li>
+    <li><a href="#critique">批判性评价与威胁效度</a></li>
+    <li><a href="#appendix">附录要点导读</a></li>
+    <li><a href="#links">延伸阅读与链接</a></li>
+  </ol>
+</nav>
+
+<!-- ================= BASIC ================= -->
+<h2 id="basic">基本情况</h2>
+<ul>
+  <li><b>谁做的、何时、发在哪：</b>Microsoft Research 主导，西安交通大学、浙江大学、复旦大学参与（PDF 首页作者栏；通讯作者朱继华@西交、杨一凡）。2026-12-01 发 arXiv v1，预印本，暂无会议/期刊信息。<span class="src">（meta.json；paper.tex L11–14）</span></li>
+  <li><b>它让模型能做什么：</b>输入「一个任务 + 一个 frontier 模型 API」→ 输出「模型自己决定怎么推进、怎么等待、记忆里留什么的完整 agent 轨迹」；harness 只提供 <code>bash</code>、可编辑的 <code>transcript.json</code>、每轮一行资源 meter。</li>
+  <li><b>开源情况：</b>代码 MIT 已开（仓库 2026-11-17 建立，截至 2026-12-08 已 7,266 stars / 502 forks，持续更新）；<b>无模型权重、无新数据集</b>（评测全部用公开 benchmark）。</li>
+  <li><b>一句话定位：</b>不是新模型、不是新算法，而是把 agent loop 里「谁做决定」这个变量拧到最小干预端，然后用 191 轮评测证明它在 frontier 模型上同时赢在分数、成本、速度三条轴。</li>
+  <li><b>和你的方向的关系：</b>与 LLM agent 的记忆 / 上下文管理直接相关——Freehand 用「模型自己编辑 transcript 文件」替换了主流 harness 的 threshold auto-compaction；而且被评测的对手里就包含 Pi 本身。</li>
+</ul>
+
+<!-- ================= ① MOTIVATION ================= -->
+<div class="station" id="s1"><div class="no">①</div><h2>动机：preset 是「见任务之前替模型做的决定」</h2></div>
+<p class="goal">讲完你能一句话说出：<b>要解决什么问题、以前的做法卡在哪、作者押注的关键想法。</b></p>
+
+<h3>1.1 任务是什么</h3>
+<p>让一个 LLM agent 在隔离容器 / 虚拟机里独立完成工作：修系统安全漏洞、跑数小时的科学模拟、在 Ubuntu 桌面上订火车票、批量处理企业工作流。这些任务的共同点是<b>任务进行中会不断产生新证据</b>——报错信息、测试结果、一次编译要跑几分钟的估计。</p>
+
+<h3>1.2 以前怎么做、卡在哪</h3>
+<p>所有单 agent harness 底层都是同一个 ReAct 式 observe–reason–act loop。差别在 loop 外面包了多厚。作者审计了 9 个 harness，主流做法在三个轴上都替模型做了决定：</p>
+<ul>
+  <li><b>A1 策略：</b>Codex 用 ~3.3K 词 prompt 规定 rg 优先、并行批处理、测试规则；Gemini CLI 强制 Research → Strategy → Execution lifecycle；Claude Code 在工具输出旁注入周期性 <code>&lt;system-reminder&gt;</code>（每任务 38–199 条）；连轻量的 Pi 也明文规定 read/edit/write 各自何时用。</li>
+  <li><b>A2 执行：</b>文件读写、结构化 patch、搜索、网页抓取、子 agent 被包装成 10–34 个专用工具；每条命令还有固定超时。</li>
+  <li><b>A3 记忆：</b>历史是 append-only 日志，到固定阈值（窗口的 80% / 90%）由 harness 触发自动摘要，模型无权提前修剪。</li>
+</ul>
+
+<div class="box red">
+  <h4>一个具体的失败样子：固定超时把「等待」变成「轮询」</h4>
+  <p>Terminal-Bench 4 的 <code>ctr-optimization</code> 是个需要连续优化数十分钟的任务。mini-swe-agent 的 bash 超时硬编码为 <b>30 秒</b>：命令被 kill → 模型 <code>sleep 29; check</code> → 再被 kill……单轮 <b>334 次轮询、403 次工具调用、60.32M 输入 token、$70.77</b>。Freehand 里同一个模型自己设 <code>timeout_s: 1440</code>，<b>一次调用等 24 分钟</b>，42 次调用、0.72M token、<b>$2.28</b>。<br>
+  论文的点在于：<b>预算相同，不同的是「这条命令值得等多久」由谁决定。</b> <span class="src">（§5.4；图 7c；附录 F）</span></p>
+</div>
+
+<h3>1.3 作者押注的关键想法</h3>
+<div class="box">
+<p><b>押注：</b>这些 preset 不是设计失误，它们编码了「当年模型还不会长程规划、不会自己造工具、管不好上下文」时的经验。只要「preset 阻止的错误」&gt;「preset 挡掉的正确调整」，preset 就净赚。但 preset 在任务开始前就固定了，而模型是在任务进行中、拿着新证据做决定的——<b>模型越会用任务内证据，这笔账越容易翻负</b>；与此同时 preset 的固定 overhead（静态前缀 token、额外 turns）每一步照收不误。这正是 Sutton bitter lesson 的翻版：内置的人类知识先帮忙，最终被通用方法（这里是模型自己的运行时判断）超越。</p>
+</div>
+<p>由此提出论文的核心假设（§1 逐字）：</p>
+<div class="flow wrap"><span class="hl">HYPOTHESIS</span> 对 frontier 模型而言，harness 预先固定下来的决定——如何推进任务、如何行动、记什么——cost more than they save；
+把这三个决定交还模型，同时改善 performance <span class="dim">和</span> cost。</div>
+
+<h3>1.4 一个例子把问题讲实</h3>
+<p>场景：任务要求把 100 份 10-K 财报 PDF 里的某个财务表抽出来打分（ALE <code>sec_10k_financial_parsing</code>）。OpenCode 的 prompt 要求「优先用专用 <code>read</code> 工具」。专用工具只能把<b>整个 78 页 PDF 塞进上下文</b>，于是在第 3 次调用时上下文冲到 260K token，之后每次调用都要把这 138K token 再付一遍钱——44 次调用、<b>9.09M 输入 token、$13.09</b>。Freehand 里模型自己用 <code>pdftotext</code> 转成文本存在磁盘上，再用 <code>grep</code>/<code>sed</code> 只把目标行拉进上下文——27 次调用、<b>1.16M token、$2.66</b>，分数几乎一样（0.915 vs 0.914）。<span class="src">（§5.4 case 1；图 7b）</span></p>
+
+<h3>1.5 图 1：teaser——分数最高且成本最低</h3>
+<figure>
+  <img src="figures/fig-01.png" alt="Figure 1: five-benchmark mean score vs per-task cost for mainstream harnesses and Freehand">
+  <figcaption><b>图 1（论文 Figure 1）。</b>横轴是五个 benchmark 平均的每任务成本（log 刻度），纵轴是平均分；越靠左上越好（灰色「better」箭头）。左图 GPT-6-astra：Freehand <b>62.8% / $3.45</b>，对手 Pi 60.1%/$4.85、OpenCode 58.9%/$6.45、Codex 57.9%/$7.83、DeepSeek Harness 55.0%/$20.25。右图 Claude Opus 5.5：Freehand <b>63.6% / $3.00</b>，对手 Pi 58.5%/$4.14、DeepSeek Harness 59.9%/$5.27、Claude Code 58.8%/$5.56、OpenCode 54.8%/$3.86。红色虚线从 Freehand 点向两侧延伸，所有 baseline 都落在右下阴影区（更贵且更低分）。<span class="src">（Figure 1；caption；正文 L36）</span></figcaption>
+</figure>
+
+<div class="box green">
+  <b>一句话回顾：</b>harness 的每个 preset 都是「模型见到任务之前替它做的决定」；弱模型靠它兜底，frontier 模型被它拖累——作者赌的是，把决定连同杠杆一起交还，分数和成本会同时变好。<br>
+  <b>下一站 ② 架构</b>：先看表 1 把九个 harness 的三轴机制审计清楚，再对着图 2 拆 Freehand 的三件套。
+</div>
+
+<!-- ================= ② ARCHITECTURE ================= -->
+<div class="station" id="s2"><div class="no">②</div><h2>架构：九 harness 机制审计 + Freehand 三件套</h2></div>
+<p class="goal">讲完你能对着图 2 指出：<b>主流 harness 包了什么、Freehand 留了什么、每个部件吃什么吐什么。</b></p>
+
+<h3>2.1 先看图 2：一张图对比两种架构</h3>
+<figure>
+  <img src="figures/fig-02.png" alt="Figure 2: architecture comparison between mainstream harnesses and Freehand">
+  <figcaption><b>图 2（论文 Figure 2）。</b>左右两栏以竖直虚线分隔，各自都按 <b>A1 strategy → A2 execution → A3 memory</b> 三条泳道画，中间是同一个模型机器人，最右是同一个 environment——强调<b> loop 本身没变，变的是谁做决定</b>。<br>
+  · <b>左栏「Mainstream harnesses」</b>（Codex / Claude Code / Gemini CLI / DeepSeek Harness / OpenCode / Pi）：A1 是一叠「detailed instructions（rules · workflows）」文档喂给模型；A2 是 2×5 网格的「20+ preset tools」盒子，旁边还挂着一个铃铛 pill「runtime reminders」；A3 是一排灰色方块（历史），最右有一条标着 <b>90%</b> 的红色竖线，越线触发红色的「auto-compaction — history is summarized at a fixed threshold」。<br>
+  · <b>右栏「Freehand」</b>（粉蓝剪刀标）：A1 只有一张黄色便签「runtime description — ~200 words · no rules」；A2 只有一个带时钟角标的蓝色终端「one tool: bash — model-set timeouts」，<b>没有 reminders</b>；A3 是一个虚线容器里彩色的记忆方块，其中几个画了 <b>×</b>（被模型剪掉），一把蓝色剪刀从上方剪入，标注「runtime context self-management — the model prunes its own history, via bash」。<br>
+  · 两栏的箭头拓扑完全一致：描述/规则 → 模型 → 工具 → 环境 → 记忆 → 模型。Freehand 的差异全在「每个位置放了什么」。<span class="src">（Figure 2；§1 L65；§3 L120）</span></figcaption>
+</figure>
+
+<h3>2.2 表 1：三个轴上，各 harness 到底预设了什么</h3>
+<p>审计方法：开源仓库（Codex、Gemini CLI、DeepSeek Harness、OpenCode、Pi、Aider、mini-swe-agent）从 CLI 初始化一路追 prompt 拼装、工具注册、执行调度、输出截断、压缩触发；专有发行版（Claude Code、Copilot CLI）看官方 release 并抓取隔离的出站 API payload。<b>「static prefix」= 默认指令 + 已启用内置工具 schema 的 token 总和。</b><span class="src">（表 1 caption；附录 A L352–398）</span></p>
+
+<figure>
+  <img src="figures/tab-01.png" alt="Table 1: audited task-execution mechanisms across representative agent harnesses">
+  <figcaption><b>表 1 原图。</b>同表的可复制 HTML 版见下。</figcaption>
+</figure>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Harness</th><th class="num">静态前缀 (tokens)</th><th>A1 代表性规则（例）</th><th class="c">A2 默认工具</th><th>A3 默认上下文管理</th></tr></thead>
+  <tbody>
+    <tr><td>Codex CLI</td><td class="num">~15.1K</td><td>并行批处理、<code>rg</code> 搜索、测试规则等</td><td class="c">23</td><td>90% 窗口触发自动摘要</td></tr>
+    <tr><td>Gemini CLI</td><td class="num">~9.5K</td><td>Research → Strategy → Execution &amp; validation</td><td class="c">16</td><td>阈值压缩 + 输出 masking</td></tr>
+    <tr><td>Claude Code</td><td class="num">~8.5K</td><td>read-before-edit、工具优先级 &amp; reminders</td><td class="c">22</td><td>自动摘要 + 输出清理</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">~6.5K</td><td>并发子 agent、read-before-edit &amp; reminders</td><td class="c">34</td><td>8,192 字符输出裁剪 + 80% 自动摘要</td></tr>
+    <tr><td>OpenCode</td><td class="num">~5.2K</td><td>专用工具优先、批读 &amp; 检查</td><td class="c">10</td><td>overflow 摘要 + 保留近期 tail</td></tr>
+    <tr><td>Pi</td><td class="num">~1.2K</td><td>显式 <code>read</code>/<code>edit</code>/<code>write</code> 工具规则</td><td class="c">4</td><td>接近窗口上限时自动摘要</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">~0.35K</td><td>无预设规则</td><td class="c">1（bash）</td><td>模型侧直接自管理上下文</td></tr>
+  </tbody>
+  <caption>表 1 · 来源：论文 Table 1（§2，paper.tex L82–113）。Freehand 静态前缀 ~0.35K ≈ 202 词 prompt + bash schema。</caption>
+</table>
+</div>
+
+<h3>2.3 Freehand 的模型可见表面：只有三样东西</h3>
+
+<h4>(1) ~200 词描述性 prompt（A1）</h4>
+<p>论文附录 B 给出<b>逐字全文</b>，所有模型、所有 benchmark 用同一份（仅 <code>{transcript_path}</code> 与 <code>{image_part}</code> 两个占位符因 provider 而异）。我在开源仓库里核对：<code>src/freehand/prompt.md</code> 实测 <b>202 个英文词</b>，与论文一致。<span class="tag code">代码核对</span></p>
+<pre><code>You are a coding agent. You run inside a minimal framework: one loop that sends this
+conversation to you, executes the tools you call, and appends their results.
+<span style="color:#ffb4a8">Nothing else is decided for you. How you approach the task, how you use your context,
+and so on are all yours to manage.</span> We do not restrict how you complete the task;
+your goal is to complete it as efficiently and accurately as possible, giving it your
+best effort.
+
+Tool: bash.
+
+Your editable context is stored in {transcript_path}. The framework writes it after
+every turn. You can edit it to remove, shorten or reorganize anything; if the file
+changes, your version is what gets sent next. Good context management should reduce
+overhead and remove irrelevant information from the context so you can stay more
+focused and do better work. To view an image, add it as {image_part} to
+{transcript_path}; you will see it on the next turn.
+
+After each turn the framework appends one line with the turn number, the current
+context size, tokens and cost so far, and elapsed time. When the task is done, reply
+without calling a tool: that reply ends the task, so say what was produced and where.</code></pre>
+<p class="src">来源：论文附录 B「Verbatim system prompt」（paper.tex L404–416）；仓库 <code>src/freehand/prompt.md</code>（202 词）。</p>
+<p>注意它<b>只描述运行时怎么运转</b>：有哪个工具、记忆文件在哪、meter 会给什么、怎么结束。没有 workflow、没有编码规范、没有工具偏好、没有任何 mid-run reminder。</p>
+
+<h4>(2) 单个 bash 原语（A2）</h4>
+<p>工具 schema 只有一个函数：</p>
+<pre><code>bash(command: string, timeout_s?: integer)
+  # 经 bash -lc 在 workdir 执行；返回合并的 stdout+stderr 和退出码
+  # timeout_s 省略时用 config.json 的 bash_timeout_s（默认 120 s）
+  # 模型可自设 1–86400 s 之间的任意值（如 timeout_s: 1800 跑长仿真）
+  # 不调用工具而直接回复 = 任务结束，交给 verifier</code></pre>
+<p>为什么这比 20+ 个专用工具强？因为 bash 是 <b>图灵完备的通用执行原语</b>，模型可以用它在<b>问题自然的抽象粒度</b>上操作：需要 100 次点击就写一个 <code>pyautogui</code> 脚本一次跑完；需要读 78 页 PDF 就 <code>pdftotext</code> 到磁盘再 <code>grep</code>；需要等 24 分钟就把 timeout 设成 1440。<b>专用工具把动作空间收窄换单步可预测，但也把模型锁进固定交互模式。</b></p>
+
+<h4>(3) 可编辑记忆 + meter（A3）</h4>
+<ul>
+  <li><b>记忆是一个文件。</b>每轮结束后 harness 把当前对话消息数组按 <b>provider 原生 schema</b> 序列化到 <code>$FREEHAND_SESSION/transcript.json</code>（仓库实现里包了一层 <code>{"items": [...]}</code>）。下一轮调用前若发现文件 hash 变了，就采纳模型的版本；格式坏了或被 API 拒绝，则回滚到 <code>.state/transcript.last_good.json</code> 并把错误贴回上下文。</li>
+  <li><b>记忆操作 = 用同一个 bash 做的一次普通动作</b>：剪掉过期日志、把已完成子任务压缩成几行、把结果 checkpoint 到磁盘。</li>
+  <li><b>原生格式带来一个意外红利：看图不需要 vision 工具。</b>模型用 bash 把截图 <code>base64</code> 编码，插入 transcript 的原生 image block，<b>下一轮就能看见</b>；看完再用同样方式删掉。这就是 OSWorld 上 78–92% 任务会编辑 transcript 的原因（其中大量是贴图+删图）。</li>
+  <li><b>meter 是一行 status footer</b>，每轮追加，格式与附录 B 完全一致：</li>
+</ul>
+<pre><code>[harness] turn 12 | context 48,712 tokens | total in 3,204,118 (cached 1,902,440) out 188,004 | $8.60 | 63.4 min elapsed</code></pre>
+<p>它只报告 <b>context 大小、累计 token、成本、已用时间</b>，<b>从不说「你该压缩了」</b>。这正是「meter instead of rules」的字面含义。</p>
+
+<h3>2.4 模块表：Freehand vs 主流 harness</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>模块</th><th>主流 harness 怎么做</th><th>Freehand 怎么做</th><th>作用 / 为什么</th></tr></thead>
+  <tbody>
+    <tr><td>系统 prompt（A1）</td><td>1.2K–15.1K token 的行为规范 + 周期 reminder</td><td>202 词运行时描述，无规则</td><td>省掉每轮固定前缀；把「怎么推进」交还模型</td></tr>
+    <tr><td>工具集（A2）</td><td>10–34 个专用工具 + schema</td><td>1 个 <code>bash(command, timeout_s?)</code></td><td>模型可写脚本、自设粒度与等待时长</td></tr>
+    <tr><td>历史（A3）</td><td>append-only + 80%/90% 阈值自动摘要</td><td>可编辑 <code>transcript.json</code>，模型主动剪枝</td><td>在 subtask 边界精准瘦身，短任务零开销</td></tr>
+    <tr><td>反馈</td><td>隐式（无成本/时间可见性或仅 UI 展示）</td><td>每轮一行 meter 进上下文</td><td>让模型能基于「花了多少」做决定</td></tr>
+    <tr><td>运行时提醒</td><td>Claude Code 38–199 条/任务；DeepSeek 在第 3/5/8 次重复工具调用时提醒</td><td>无</td><td>不占用 turn、不干扰模型自己的节奏</td></tr>
+    <tr><td>循环本身</td><td>observe–reason–act</td><td>observe–reason–act（完全相同）</td><td>论文明确说「不给 agent loop 加任何新组件」</td></tr>
+  </tbody>
+  <caption>Freehand 列内容来自 §3 与附录 B；主流列来自表 1 与附录 A。</caption>
+</table>
+</div>
+
+<div class="box green">
+  <b>一句话回顾：</b>Freehand 的模型可见表面 = 202 词描述 + 1 个带自设超时的 bash + 一个可编辑的原生格式 transcript + 每轮一行 meter；loop 拓扑不变，变的是三类决定的归属。<br>
+  <b>下一站 ③ 设计原理</b>：为什么「删掉 preset」不够？为什么连 mini-swe-agent（同样只有 bash）也赢不了？——这里给出论文的 crutch-to-cage 论证链。
+</div>
+
+<!-- ================= ③ DESIGN RATIONALE ================= -->
+<div class="station" id="s3"><div class="no">③</div><h2>设计原理与 crutch-to-cage 论证（代替「训练」站）</h2></div>
+<p class="goal">讲完你知道：<b>作者为什么这样设计、核心论证链是什么、为什么「只给 bash」不算数。</b><br><span class="muted small">（本篇无训练；本节对应原框架的「损失函数在逼模型学什么」——这里没有损失，只有设计规则与其论证。）</span></p>
+
+<h3>3.1 一个循环里的三个决定，就是全部变量</h3>
+<p>作者把 harness 对任务执行的干预归纳为三个轴，每个轴对应 agent loop 每轮必须回答的一个问题：</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>轴</th><th>每轮要回答的问题</th><th>主流 harness 的答案（预先固定）</th><th>Freehand 的答案</th><th>交还的「杠杆」</th></tr></thead>
+  <tbody>
+    <tr><td><b>A1</b> strategy</td><td>下一步怎么推进？</td><td>预设 workflow、操作约定、周期 reminder</td><td>模型自己定</td><td>（prompt 只描述运行时，不规定做法）</td></tr>
+    <tr><td><b>A2</b> execution</td><td>怎么作用于环境？等多久？</td><td>固定工具词表 + 固定命令超时</td><td>模型自己定</td><td><code>timeout_s</code> 自设 1–86400 s；bash 通用执行</td></tr>
+    <tr><td><b>A3</b> memory</td><td>哪些证据带进下一轮？</td><td>阈值触发的自动压缩</td><td>模型自己定</td><td>可编辑 <code>transcript.json</code> + 每轮成本/时间 meter</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box red">
+  <h4>关键设计原则：交还决定，必须同时交还杠杆</h4>
+  <p>论文原话（§1）：<i>“Deleting presets is not enough.”</i> 一个只拿到 bash、但仍被固定超时卡住、历史只增不减、也看不到自己花了多少钱的模型，<b>依然无法决定</b>命令该跑多久、该忘什么、什么时候该止损。交还一个决定而不给对应的杠杆，等于让它在没有仪表盘的情况下开车。</p>
+</div>
+
+<h3>3.2 核心论证链：preset 的净收益如何随模型变强翻负</h3>
+<p>论文没有给形式化模型，但论证结构可以写成一笔账（<span class="tag mine">我的形式化整理</span>，忠实于 §1 的表述）：</p>
+<pre><code>一个 preset 的净收益  NB(preset, model)
+    = [它阻止的错误数 × 错误发生率]          ← 随模型变强而下降（模型不再犯这些错）
+    − [它挡掉的正确调整数]                    ← 随模型变强而上升（模型本来会做对）
+    − [固定 overhead：静态前缀 token + reminder turns + 工具调用绕路]  ← 每一步照收，与模型强弱无关
+
+弱模型：  NB &gt; 0   →  crutch（拐杖）
+frontier：NB &lt; 0   →  cage（笼子）</code></pre>
+<p>为什么「用任务内证据做决定」的能力是关键？因为 preset 是在<b>任务开始前</b>定死的，它没有机会看到任务中才出现的证据：一个 <code>grep</code> 报错说明该换搜索策略、一次编译要 20 分钟说明该把 timeout 设长、一个子任务完成了说明该把它的 stdout 从记忆里剪掉。<b>模型越会读这些证据，「被别人提前决定」的代价越大。</b></p>
+
+<h3>3.3 「只给 bash」为什么不够——mini-swe-agent 对照</h3>
+<p>这是论文设计论证里<b>最重要的对照</b>，因为它排除了「简单 = 赢」这个庸俗解释：</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>对比项</th><th>mini-swe-agent v2.4.6</th><th>Freehand</th></tr></thead>
+  <tbody>
+    <tr><td>工具</td><td>1 个 bash</td><td>1 个 bash</td></tr>
+    <tr><td>超时</td><td><b>硬编码 30 s</b>（打断 TB4 的 38/63 = 60% 任务）</td><td>模型自设，1–86400 s</td></tr>
+    <tr><td>工作流</td><td><b>6 步 SWE checklist</b> 模板</td><td>无</td></tr>
+    <tr><td>历史</td><td>无压缩；仅裁剪 &gt;10K 字符的 observation 中段</td><td>模型可编辑 transcript.json</td></tr>
+    <tr class="fh"><td>TB4 (Astra, 5r)</td><td>53.7% ± 5.5 · $4.21</td><td>57.1% ± 3.0 · $3.12</td></tr>
+  </tbody>
+  <caption>TB4 数字来自表 2 与表 6。注意 Freehand 的跨轮 SD 也更小（±3.0 vs ±5.5）——预设模板带来的不确定性。</caption>
+</table>
+</div>
+<p><b>结论：</b>同样的「只有一个 bash」，把控制权也交出去（超时、流程、记忆）才多出 +3.5 pp 且便宜 26%。论文把这叫 <i>“returning control, not mere simplicity”</i>。</p>
+
+<h3>3.4 假设的可证伪性与论文的检验设计</h3>
+<p>假设的强版本是：「对 frontier 模型，预设的净收益为负」。要检验它，需要三类证据，论文各给了一类：</p>
+<ol>
+  <li><b>横截面反转（图 5、表 7）：</b>同一 benchmark（TB4）、同一 first-party harness、只换模型 tier——低 tier first-party 赢 5.1–6.7 pp，frontier Freehand 赢 2.5–7.6 pp。</li>
+  <li><b>配对交互检验（表 13）：</b>在同一批 63 个任务上做 difference-in-differences：<code>δᵢ = (FH−FP)|frontier − (FH−FP)|lower</code>，直接检验「反转」是否显著，而非比较两个独立的 p 值。</li>
+  <li><b>同 harness 代码的跨 tier 行为（§5.2）：</b>DeepSeek Harness 0.2.2rc2 帮 DeepSeek V4.1 Flash +5.1 pp，却在 GPT-6-astra 上输给 Freehand 6.0 pp、在 Opus 上输 4.4 pp——<b>排除「是这个 harness 写得烂」的替代解释</b>。</li>
+</ol>
+<p>此外，消融（图 4）进一步把「提分」和「降本」拆到不同轴上：<b>提分来自 A1+A2（workflow + tools）的移除，降本的大头也来自 A1+A2，A3（自管理记忆）只在长 horizon 任务上进一步降本、对分数无显著影响。</b></p>
+
+<div class="box">
+  <h4>训练 / 推理差异在这里对应什么？</h4>
+  <p>没有训练。但有一个「配置态 vs 运行态」的区别值得记住：<b>config.json 与 prompt.md 只在启动时加载一次</b>，运行中唯一被模型主动改变的 harness 状态是 <code>transcript.json</code>。而主流 harness 的「自动压缩」模块在 Freehand 里<b>代码还在、默认关掉</b>（<code>compaction.py:13</code> <code>enabled: False</code>）——评估中的「w/o Self-Management」消融就是把它以 90% 阈值重新打开。<span class="tag code">代码核对</span></p>
+</div>
+
+<div class="box green">
+  <b>一句话回顾：</b>Freehand 的设计 = 三类决定（strategy / execution / memory）连同三根杠杆（自设超时、可编辑 transcript、成本 meter）一起交还；mini-swe-agent 证明「只有 bash」不够，DiD 证明「crutch→cage」翻转是真的。<br>
+  <b>下一站 ④ 实验设置</b>：11 个 setting、191 轮、统一价格与归一化时钟——先搞清楚这些数字是怎么来的，才能信后面的表。
+</div>
+
+<!-- ================= ④ EXPERIMENTAL SETUP ================= -->
+<div class="station" id="s4"><div class="no">④</div><h2>实验设置与评测基准（代替「数据」站）</h2></div>
+<p class="goal">讲完你脑子里有一张清楚的实验地图：<b>测了谁 × 在哪测 × 跑几遍 × 分数/成本/时间分别怎么算。</b></p>
+
+<h3>4.1 五个 benchmark = 五个域</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Benchmark</th><th class="c">任务数</th><th class="c">轮数</th><th>域 / 任务样子</th><th>分数类型</th></tr></thead>
+  <tbody>
+    <tr><td><b>Terminal-Bench 4</b></td><td class="c">63</td><td class="c">5</td><td>系统 / 安全（容器内的漏洞利用、优化、手术式修复）</td><td>二值 pass</td></tr>
+    <tr><td><b>Terminal-Bench Science</b></td><td class="c">70</td><td class="c">3</td><td>科学计算（模拟、统计建模、生信），单任务可达数小时</td><td>二值 pass</td></tr>
+    <tr><td><b>Agents' Last Exam (ALE)</b></td><td class="c">105</td><td class="c">3</td><td>科研 / 工程（物理、生命、量化、软件科学），native-shell runner</td><td>连续 partial credit</td></tr>
+    <tr><td><b>OSWorld 2.1</b></td><td class="c">108</td><td class="c">3</td><td>Ubuntu 桌面 GUI（LibreOffice / Chrome / GIMP / VS Code…），官方 post-state 评测</td><td>连续 partial credit</td></tr>
+    <tr><td><b>AutomationBench</b></td><td class="c">600</td><td class="c">2</td><td>企业工作流（Harbor 0.22.0），短 horizon（~14 turns）</td><td>二值 + 官方断言级 partial_credit</td></tr>
+  </tbody>
+  <caption>表 4（§C，paper.tex L428–453）；175 主表轮 + 16 新增消融轮 = <b>191 frontier 评估轮</b>（另有 30 轮低 tier 评估单列）。</caption>
+</table>
+</div>
+
+<h3>4.2 模型与对手</h3>
+<ul>
+  <li><b>三个 frontier 模型家族，全部 <code>reasoning_effort=high</code>：</b><code>gpt-6-astra</code>（五 benchmark 全跑）、<code>claude-opus-5-5</code>（五 benchmark 全跑）、<code>gemini-4-carbon</code>（仅 TB4）→ 共 <b>11 个 model–benchmark setting</b>。</li>
+  <li><b>对手：</b>各模型的 first-party harness（<b>Codex / Claude Code / Gemini CLI</b>）；第三方 <b>OpenCode、Pi、DeepSeek Harness</b>（10 个 Astra/Opus setting 全跑）；TB4 上另加 <b>mini-swe-agent v2.4.6</b>。→ 共 <b>42 个 Freehand-vs-baseline 配对比较</b>。</li>
+  <li><b>版本钉死</b>（表 4，例）：TB4: Codex 0.156.1 / Claude Code 2.1.299 / Gemini CLI 0.66.0 / OpenCode 1.19.0 / Pi 0.87.1 / DeepSeek Harness 0.2.2rc2 / mini-swe-agent 2.4.6；不同 benchmark 因发布时间不同各有自己的 pin。</li>
+  <li><b>Freehand 零调参：</b>同一 prompt、同一接口、同一配置跑遍所有模型与 benchmark，无任何 model/domain-specific tuning。</li>
+</ul>
+
+<h3>4.3 三个指标分别怎么算</h3>
+
+<h4>① 分数：官方 verifier 原样</h4>
+<p>直接用各 benchmark 官方评分器；多轮取均值 ± SD。Freehand 跨轮 score SD 为 0.2–4.0 pp。AutomationBench 除二值全任务通过率外，还报告官方断言级 <code>partial_credit</code>（Freehand 同样全胜：Astra 82.4% vs Pi 81.3% 最高对手；Opus 86.4% vs Pi 86.1%）。<span class="src">（§4.1；附录 D L457）</span></p>
+
+<h4>② 成本：统一 list price 记账</h4>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>模型</th><th class="num">uncached input / 1M</th><th class="num">cached input / 1M</th><th class="num">cache write / 1M</th><th class="num">output（含 reasoning/thinking）/ 1M</th></tr></thead>
+  <tbody>
+    <tr><td>GPT-6-astra</td><td class="num">$10.00</td><td class="num">$1.00</td><td class="num">—（按 uncached）</td><td class="num">$50.00</td></tr>
+    <tr><td>Claude Opus 5.5</td><td class="num">$4.00</td><td class="num">$0.20</td><td class="num">$5.00</td><td class="num">$20.00</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td class="num">$4.00</td><td class="num">$0.20</td><td class="num">—（按 uncached）</td><td class="num">$20.00</td></tr>
+  </tbody>
+  <caption>附录 C「Unified cost ... at official list prices」。所有 harness 用同一条记账管线；部分 baseline（Gemini CLI、少量 Codex/CC trial）usage 记录不全 → 其成本是下界 → 对 Freehand 的降本结论是<b>保守</b>的。<span class="src">（附录 G.1「Accounting note」）</span></caption>
+</table>
+</div>
+
+<h4>③ 时间：净时间 + 两步归一化 + 独立 lockstep 复核</h4>
+<p>因为 191 轮跨越多天、多代主机、不同并发与 API 速度，原始 wall-clock 不能直接比。做法（附录 H.1）：</p>
+<ol>
+  <li><b>分解：</b>净时间（剔除上游 429/5xx 退避）= 模型等待 <code>T_llm</code>（并发 API 调用取时间区间的<b>并集</b>，不重复计）+ 本地执行 <code>T_exec</code>。</li>
+  <li><b>双因子校准：</b>用受控 probe 测各模型 API 速度 <code>ρ_api</code>（线性拟合 R²=0.89–0.996），用标准 microbenchmark 测 8 档主机 × 并发的本地减速 <code>ρ_exec</code>，统一折算到参考主机（32 核 Zen 3，C=4），API 项再锚回该模型历史中位速度：</li>
+</ol>
+<pre><code>T_aligned = ( T_llm / ρ_api ) × ρ̄_api^(m)  +  T_exec / ρ_exec</code></pre>
+<p>自洽性检查：同 harness 版本相隔一个月重跑，归一化前 runtime 差 25%–56%，归一化后收敛到 0.6%–5.2%；本就同期同机的比较（Gemini Carbon、Sonnet 5.5、GPT-6 Sol）相对比值变化 &lt;1%。</p>
+<p><b>独立复核（附录 H.2）：</b>全新 5 路 lockstep——每任务五个 harness <b>同时</b>在同机/同构硬件、同 API endpoint、同一时间窗启动；报告双方都正常完成的 <b>44 个公共任务（440 trials）</b>。这是全文最硬的运行时证据，结果见第 ⑦ 站。</p>
+
+<h3>4.4 OSWorld 的一个关键配置差异（务必记住）</h3>
+<div class="box amber">
+<p>在 OSWorld 2.1 上，<b>Codex / Claude Code / OpenCode / Pi / DeepSeek Harness 都连接官方默认桌面 GUI MCP server</b>（外加 shell）；<b>Freehand 故意不挂任何 domain-specific MCP，只用 bash</b>，以保持它在五个 benchmark 上的统一配置。<span class="src">（附录 C L425–426）</span></p>
+<p>这个设定是双刃剑，直接影响如何解读「OSWorld +7.9/+5.2 pp」：详见<a href="#critique">批判性评价</a>第 1 条。</p>
+</div>
+
+<div class="box green">
+  <b>一句话回顾：</b>实验 = 5 benchmark × 3 frontier 家族 = 11 settings、191 轮、42 个配对比较；分数用官方 verifier，成本用统一 list price，时间先归一化再用同机 5 路 lockstep 独立验证。<br>
+  <b>下一站 ⑤ 信息流</b>：把一轮 loop 里数据怎么流动、什么时候读编辑、什么时候丢东西画出来。
+</div>
+
+<!-- ================= ⑤ INFO FLOW ================= -->
+<div class="station" id="s5"><div class="no">⑤</div><h2>一轮的信息流：从 transcript 到动作再回到 transcript</h2></div>
+<p class="goal">讲完你能从输入一路跟到输出，每一步知道<b>手里是什么、做了什么、变成了什么、谁在循环。</b><br><span class="muted small">（没有训练/推理两套流；但有 headless 评估模式与 interactive 产品模式的差别。）</span></p>
+
+<h3>5.1 会话目录：harness 的全部状态</h3>
+<p>来自开源代码 docstring（<code>runtime/agent.py:1–20</code>，<span class="tag code">代码</span>），运行目录 <code>$FREEHAND_SESSION</code>（默认 <code>/freehand</code>）：</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>文件</th><th>谁写</th><th>何时读</th><th>模型能改吗</th></tr></thead>
+  <tbody>
+    <tr><td><code>prompt.md</code></td><td>harness 启动时从仓库加载</td><td>启动一次</td><td>否（运行中不重载）</td></tr>
+    <tr><td><code>config.json</code></td><td>部署者</td><td>启动一次</td><td>否</td></tr>
+    <tr><td><code>task.md</code></td><td>runner</td><td>启动时作为第一条 user 消息</td><td>否</td></tr>
+    <tr><td><code>transcript.json</code></td><td>harness 每轮写；<b>模型经 bash 编辑</b></td><td>每轮调用 API 前 + 每轮工具跑完后</td><td><b>是（唯一的运行时可写状态）</b></td></tr>
+    <tr><td><code>log/outputs/tNNN_CK.txt</code></td><td>harness</td><td>模型可自行 cat（全文工具输出）</td><td>可读</td></tr>
+    <tr><td><code>.state/meta.json</code> 等</td><td>harness</td><td>harness 内部（计数器、hash、last_good）</td><td>不建议（在模型视野外）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>5.2 主流程图：一轮（run_turn）</h3>
+<div class="flow">
+task.md ──▶ items = [ user(task) ]            <span class="dim">启动时一次</span>
+│
+├─ 每轮 t ────────────────────────────────────────────────────────────
+│   <span class="hl">1. load_transcript_if_edited()</span>   <span class="dim">比对 sha；变了 → items = 编辑版 + 本回合 tail</span>
+│   <span class="hl">2. turn += 1</span>                      <span class="dim">max_turns / max_cost 检查在前</span>
+│   <span class="hl">3. compact_context()</span>             <span class="dim">enabled=False → 直接返回（Freehand 默认）</span>
+│   <span class="hl">4. POST {api_base}/responses</span>      <span class="dim">native schema · stream · prompt_cache_key</span>
+│        │
+│        ├─ <span class="dim">digest(resp)</span> → new_items + <span class="hl">calls[]</span> + reply
+│        ├─ 有 refusal → 停（stopped_refusal）
+│        └─ 空回复 ×3 → error
+│   <span class="hl">5. items.extend(new_items)</span>
+│   <span class="hl">6. for call in calls:</span>              <span class="dim">顺序执行</span>
+│        │ journal(tool_call)
+│        ├─ <span class="hl">tool_bash(args, k)</span>:
+│        │     bash -lc cmd  (cwd=workdir, new session)
+│        │     p.wait(timeout = timeout_s or 120)
+│        │     超时 → killpg(SIGKILL)
+│        │     return truncate_middle(output) + "[exit rc, X.Xs]"
+│        └─ items.append( tool_result(call_id, result) )
+│   <span class="hl">7. load_transcript_if_edited("mid-turn")</span>  <span class="dim">bash 中途的编辑也采纳</span>
+│   <span class="hl">8. append status_line (meter)</span>     <span class="dim">以 note 形式进 items</span>
+│   <span class="hl">9. save_transcript() + save_meta()</span>
+│   <span class="hl">10. 无 calls 且非 incomplete → 结束</span>
+└──────────────────────────────────────────────────────────────────────
+</div>
+<p class="src">来源：开源 <code>runtime/agent.py:1690–1870</code>（<code>run_turn</code>）与 <code>1491–1566</code>（<code>tool_bash</code>），与论文附录 B 的时序描述一致。</p>
+
+<h3>5.3 三类节奏：只算一次 / 每轮一次 / 轮内循环</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>节奏</th><th>内容</th><th>注意</th></tr></thead>
+  <tbody>
+    <tr><td><b>启动一次</b></td><td>prompt / config / provider / 任务首消息</td><td>改 prompt.md 不生效（docstring 明说）</td></tr>
+    <tr><td><b>每轮一次</b></td><td>读编辑 → API 调用 → meter → 存盘</td><td>hash 比对是「是否采纳编辑」的唯一开关</td></tr>
+    <tr><td><b>轮内 ×N</b></td><td>每个 tool call 顺序执行；mid-turn 再读一次编辑</td><td>模型一轮可发多个并行 tool call，harness 按序跑</td></tr>
+    <tr><td><b>跨轮循环</b></td><td>context 逐轮增长，除非模型主动剪</td><td>编辑发生时本回合新增的 items 强制保留在尾部（防止模型误删刚拿到的工具结果）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>5.4 什么东西会被丢掉</h3>
+<ul>
+  <li><b>被模型编辑掉的 transcript items</b>（hash 变化即采纳；被删的内容不再进入后续请求，但 calltrace 留档在模型不看的目录）。</li>
+  <li><b>工具输出中段</b>：超过 <code>tool_output_max_chars</code> 的部分被中间截断（仓库默认 40,000 字符；全文另存 <code>log/outputs/</code>，模型可自己去读）——<b>注意这是 harness 侧唯一的内容裁剪，与是否自管理无关</b>。</li>
+  <li><b>超过 4MB 的 bash 原始输出</b>：返回时只保留头尾各 2MB。</li>
+  <li><b>被 API 拒绝的图像 / 早先的 reasoning items</b>：自动剥离并在上下文里留一条 harness 说明（防止单个坏附件毒化后续所有请求）。</li>
+</ul>
+
+<h3>5.5 headless vs interactive 的差别</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th></th><th>headless（论文评估 / Harbor）</th><th>interactive（发布的 CLI / 桌面产品）</th></tr></thead>
+  <tbody>
+    <tr><td>入口</td><td><code>run()</code>：读 task.md → <code>run_turn(interactive=False)</code> → <code>finish()</code></td><td><code>submit(text, images)</code>：人插话 → <code>run_turn(interactive=True)</code></td></tr>
+    <tr><td>结束语义</td><td>「done」→ 交给 benchmark verifier</td><td>「replied」→ 显示给人，可继续</td></tr>
+    <tr><td>progress reminder</td><td>关（<code>progress_updates</code> 默认对 headless 为 false）</td><td>默认开（bounded silence 提醒）</td></tr>
+    <tr><td>bash 的 description 字段</td><td>评估 schema 仅 <code>command</code> + <code>timeout_s</code></td><td>发布版 <code>tool_specs()</code> 追加必填 <code>description</code>（供人读的审批/日志 UX）</td></tr>
+    <tr><td>缓存策略</td><td>Harbor adapter：<b>非流式、无 prompt_cache_key</b>（保证可比）</td><td>开 <code>prompt_cache_key</code> = session ID，路由到同一 prompt cache</td></tr>
+  </tbody>
+  <caption>来源：<code>agent.py</code>、<code>docs/benchmarks.md</code>。这条差异意味着<b>不能把发布版 CLI 的行为与论文数字一一对应</b>——论文评的是 headless runtime + Harbor adapter。</caption>
+</table>
+</div>
+
+<div class="box green">
+  <b>一句话回顾：</b>一轮 = 读编辑 →（默认跳过压缩）→ 调 API → 顺序跑 bash → 再读中途编辑 → 追加 meter → 存盘；唯一模型可写的运行时状态是 transcript.json，超时 kill 与输出截断是 harness 保留的两条硬边界。<br>
+  <b>下一站 ⑥ 例子走一遍</b>：拿 <code>ctr-optimization</code> 从 t=0 一步步走完，再看 <code>microarch-modeling</code> 的记忆锯齿——这一站最长。
+</div>
+
+<!-- ================= ⑥ WALKTHROUGH ================= -->
+<div class="station" id="s6"><div class="no">⑥</div><h2>例子走一遍：两个真实轨迹，对照代码</h2></div>
+<p class="goal">讲完你能把前面所有站串成一条能看见的轨迹：<b>手里有什么 → 做了什么 → 变成什么 → 下一轮多了什么少了什么。</b></p>
+
+<div class="box amber">
+  <h4>场景选择说明</h4>
+  <p>profile 里「喜欢的场景」尚未选定。这篇论文自带多个高质量真实案例，且都是官方 benchmark 上有确切数字的轨迹，因此本报告直接用<b>论文自己的任务</b>（规则：用户中途要求举例时不反问，直接用论文案例）：</p>
+  <ul>
+    <li><b>主场景：</b>Terminal-Bench 4 <code>ctr-optimization</code>（指令：把一个容器化优化任务跑出最优解）——对照 mini-swe-agent 的 30 s 超时轮询；</li>
+    <li><b>第二场景：</b>TB-Science <code>microarch-modeling</code>（指令：为一个微架构建立并校准仿真 surrogate model）——看 transcript 编辑的六次锯齿；</li>
+    <li><b>第三场景（简）：</b>OSWorld 2.1 Task 065（指令：在上海虹桥→北京南订 2 张火车票）——看「写脚本批处理」。</li>
+  </ul>
+</div>
+
+<h3>6.0 先把真实尺寸说清楚</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>量</th><th>真实值</th><th>出处</th></tr></thead>
+  <tbody>
+    <tr><td>一次 API 调用发送</td><td>provider 原生格式的<b>完整活动 transcript</b>（items 数组），非增量</td><td>附录 B；<code>agent.py</code></td></tr>
+    <tr><td>工具</td><td>1 个 <code>bash</code>，参数 <code>command</code> + 可选 <code>timeout_s</code></td><td>附录 B</td></tr>
+    <tr><td>默认超时 / 上限</td><td>120 s / 86400 s（24 h）</td><td><code>agent.py:1495–1502</code></td></tr>
+    <tr><td>轨迹长度</td><td>AutoBench ~14 轮 · ALE ~21 · TB4 30–54 · TB-Science 63–110 · OSWorld ~60</td><td>表 8</td></tr>
+    <tr><td>上下文峰值</td><td>Freehand 锯齿峰值 48.7K（microarch）；Codex 单调 241.6K</td><td>图 6b</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>6.1 主场景：TB4 <code>ctr-optimization</code>——t=0 到结束</h3>
+<p><b>任务一句话：</b>在容器里把某个资源优化问题调到目标指标，验证器检查最终配置。计算是分钟~十分分钟级的连续优化。</p>
+
+<h4>回合 1：模型第一次看见任务</h4>
+<p><b>手里有什么：</b></p>
+<pre><code>items = [
+  {role: user, content: [{type: input_text, text: task.md 的任务陈述}]},
+]</code></pre>
+<p><b>harness 做了什么：</b>检查 <code>transcript.json</code> hash（= 刚写的，未变）→ turn 变 1 → <code>compact_context()</code> 因 <code>enabled=False</code> 直接返回 → 发出第一次请求。</p>
+<p><b>模型回复（示意，结构真实）：</b>一个 <code>bash</code> call，比如先勘察环境：</p>
+<pre><code>bash(command="ls -la &amp;&amp; cat README.md &amp;&amp; head -50 run.sh", timeout_s=30)</code></pre>
+<p><b>变成什么：</b><code>tool_bash</code> 起 <code>bash -lc</code> 子进程（新 session），30 s 内结束，返回：</p>
+<pre><code>... stdout/stdout 合并文本 ...
+[exit 0, 0.4s]</code></pre>
+<p>这条 result 作为 <code>tool_result</code> 追加进 items，<code>transcript.json</code> 写盘，meter 追加：<code>[harness] turn 1 | context ~1,200 tokens | total in 1,240 (cached 0) out 380 | $0.02 | 0.1 min elapsed</code>。</p>
+
+<h4>回合 2–3：判断规模，决定等待策略</h4>
+<p>模型读到 run.sh 里是一个要反复迭代的优化器，单轮迭代估计要几分钟。此刻它面临本场景<b>唯一真正重要的决定</b>：</p>
+<div class="box red">
+<p><b>这一刻发生了什么，用大白话说：</b><br>
+模型知道接下来这个命令会跑很久。如果 harness 替它定死 30 秒（mini-swe-agent 就是这样），命令会被杀掉，它只能把任务挂后台，然后一遍遍 <code>sleep 29; tail log</code>——<b>每轮轮询都要付一次完整的 context token 钱</b>，334 次下来 $70.77。<br>
+但在 Freehand 里，<code>timeout_s</code> 是<b>它自己的参数</b>。它看了一眼任务规模，决定：</p>
+<pre><code>bash(command="./run.sh --config best.yaml &amp;&amp; python verify.py",
+     timeout_s=1440)        # 24 分钟，一次调用</code></pre>
+<p><b>等待本身不是问题；被别人替你决定「等多久」才是问题。</b>这一次调用在 harness 里就是一次 <code>p.wait(timeout=1440)</code>，期间模型不产生任何 token 消耗；24 分钟后一次性拿到全部输出。<span class="tag paper">论文</span> <span class="tag code">代码: agent.py:1520–1547</span></p>
+</div>
+
+<p>实际单轮轨迹（论文 Figure 7c）：</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th></th><th>mini-swe-agent（30 s 固定超时）</th><th>Freehand（模型自设）</th></tr></thead>
+  <tbody>
+    <tr><td>行为模式</td><td>等待 → 被 kill → <code>sleep 29</code> → 查日志 → 重复 <b>334 次轮询</b></td><td>单次调用 <code>timeout_s=1440</code> 等 24 分钟 → 检查</td></tr>
+    <tr><td>工具调用数</td><td>403</td><td>42</td></tr>
+    <tr><td>输入 token</td><td>60.32M</td><td>0.72M</td></tr>
+    <tr class="fh"><td>单轮成本</td><td>$70.77</td><td>$2.28</td></tr>
+    <tr><td>5 轮均值成本</td><td>$45.99</td><td>$3.92（<b>12×</b>）</td></tr>
+    <tr><td>Codex（早期返回的交互式终端）同任务 5 轮均值</td><td colspan="2" class="c">$58.68（也是 15× 于 Freehand）</td></tr>
+  </tbody>
+  <caption>§5.4 case 2；图 7c；附录 F。</caption>
+</table>
+</div>
+
+<h4>之后的稳态循环（每轮都一样）</h4>
+<p>t=2,3,…：模型每次都会<b>重新判断</b>下一条命令该等多久（短命令 30 s，长命令上千秒）；每次拿到结果后在 transcript 里追加；到接近任务尾声，它可能编辑 transcript 把中间日志压缩成结论，然后不带工具地回复——loop 结束，结果交给 verifier。</p>
+
+<h4>同一任务的「反事实」消融补充</h4>
+<p><code>kv-live-surgery</code>（同为 TB4 长任务）：mini-swe-agent 的 6 步模板导致<b>过早退出或修完又回归</b>，<b>2/5 通过</b>；Freehand <b>5/5 通过</b>——固定流程在需要「修完再验证、验证不过再修」的往复任务上直接限制了策略。</p>
+
+<hr>
+
+<h3>6.2 第二场景：<code>microarch-modeling</code>——记忆的六次锯齿</h3>
+<p><b>任务一句话：</b>跑微架构仿真 → 拟合一个 surrogate model → 用新实验校准 → 迭代到指标达标。这是一个<b>天然有 subtask 边界</b>的任务：每完成一轮「实验—拟合」，上一轮的巨型仿真 stdout 就没用了。</p>
+
+<h4>t=0…20：和 Codex 没区别</h4>
+<p>双方 context 都在涨。差别从第一个 subtask 结束才出现。</p>
+
+<h4>第一个 subtask 边界（约 t=16）：Freehand 的第一次编辑</h4>
+<p><b>手里有什么：</b>items 里躺着几条巨大的 <code>tool_result</code>（仿真器 stdout，几万 token）。</p>
+<p><b>模型做的：</b>一轮 bash call 里用 <code>python</code>/<code>jq</code> 改写 <code>$FREEHAND_SESSION/transcript.json</code>：把那几条 stdout 换成 3 行摘要，并把 surrogate 模型的参数与当前进度写到磁盘文件（<b>checkpoint out of context</b>）。</p>
+<p><b>harness 做了什么（代码）：</b></p>
+<pre><code># agent.py:1007  load_transcript_if_edited()
+raw = p.read_bytes()
+if sha(raw) == self.transcript_sha: return        # 没改就什么都不做
+tail = self.items[self.saved_len:]                # 本回合新增（刚拿到的工具结果）
+items = edited_array                              # 模型改过的部分
+self.items = items + tail                         # 编辑版在前，本回合尾部强制保留
+self.notes.append(f"[harness] loaded your edited transcript.json "
+                  f"({before} -&gt; {len(items)} items{kept}).")</code></pre>
+<p><b>变</b>成什么：context 从峰值 <b>48.7K 掉回 ~6.9K</b>；meter 显示 total in 不再陡增；下一轮 API 请求变小，部分 prompt cache 因前缀变化需要重建——<b>这是一笔一次性的 cache 重建成本，换之后每轮永久变小的 context</b>，在多小时任务上净赚。</p>
+
+<h4>t=35, 54, 68, 85, 99：同样的事再发生 5 次</h4>
+<figure>
+  <img src="figures/fig-06.png" alt="Figure 6: context self-management distribution and per-turn memory trajectories">
+  <figcaption><b>图 6（论文 Figure 6）。</b>左 (a) 是五个 benchmark 上「编辑过 transcript 的任务占比」柱状图：AutoBench 0.2%（~14 turns，双方都几乎不编辑）→ ALE 23%/7% → TB4 40%/29% → TB-Science 64%/59%（multi-hour）→ OSWorld 92%/78%（GUI+图，每编辑任务平均 ×28/×30 次编辑）。<b>没有 prompt 告诉模型何时该剪，但编辑率随 horizon 单调上升</b>——这本身是「模型自己判断何时管理记忆」的证据。右 (b) 是本场景：蓝线 Codex 单调爬升到 <b>241.6K</b>（114 turns，$25.13）；红线 Freehand 六个空心红圈 = 六次编辑，锯齿峰值 <b>48.7K</b>、回落至 6.9K（104 turns，$8.60）。<span class="src">（Figure 6；§5.3）</span></figcaption>
+</figure>
+<p>双方都通过了任务（matched-pass），所以这是<b>纯效率对比</b>：峰值 context 低 5.0×，成本 −66%。</p>
+
+<hr>
+
+<h3>6.3 第三场景（简）：OSWorld Task 065——脚本批处理</h3>
+<p><b>指令：</b>「订 2 张上海虹桥 → 北京南的火车票」。</p>
+<ul>
+  <li><b>Codex（20+ GUI 工具）：</b>每个动作都要拆成「操作 / 截屏 / 看图」三次工具调用（9 calls 做 3 actions），全程 430 calls、76 min、50.7M token、<b>$57.45，失败</b>。</li>
+  <li><b>Freehand（只有 bash）：</b>第 40 次调用时写了一个 <code>pyautogui</code> 脚本，把「点击 → 截图 → 点击 → 输入姓名…」10 个动作打包进一次 bash 调用，<b>同一个脚本顺手把过期截图从 transcript 里删掉</b>；139 calls 完成 316 个 GUI 动作（单次最多 14 个），21 min、2.86M token、<b>$9.95，通过</b>。</li>
+</ul>
+<p>这个例子把「bash + 可编辑记忆」的协同讲透了：<b>工具选择（A2）和记忆管理（A3）用的是同一根杠杆</b>——一个脚本既能批量行动，也能批量清理行动留下的截图。OSWorld 编辑率 91.7%（Astra）/77.8%（Opus）里，很大一部分就是这种贴图看图 + 删图的组合。<span class="src">（§5.4 case 1；图 7a；表 8）</span></p>
+
+<h3>6.4 整条链串起来</h3>
+<div class="flow">
+采样(任务首消息) → 读编辑(hash) → <span class="hl">API 调用</span>(全量 transcript) → digest 出 calls
+   → <span class="hl">bash</span>(timeout_s 自设, 超时 killpg) → tool_result 回填
+   → <span class="hl">mid-turn 再读编辑</span>(剪日志/贴截图/checkpoint) → <span class="hl">meter 追加</span> → 存盘
+   → 有 calls? 是 → 下一轮 ┃ 否 → 结束 → verifier
+   └─ 每一轮模型重新决定：怎么推进 · 等多久 · 留什么</div>
+
+<div class="box green">
+  <b>一句话回顾：</b>三个真实轨迹走完——长计算用自设超时把 334 次轮询换成 1 次等待（−97% 成本），长 horizon 用六次 transcript 编辑把 241.6K 的单调爬升换成 48.7K 的锯齿（−66%），GUI 用一个自写脚本把 430 次工具调用换成 139 次（通过且 1/6 成本）。<br>
+  <b>下一站 ⑦ 实验与地位</b>：主表、消融、DiD、统计检验、lockstep，以及发布一周后的反响。
+</div>
+
+<!-- ================= ⑦ EXPERIMENTS ================= -->
+<div class="station" id="s7"><div class="no">⑦</div><h2>实验、消融与这篇现在的地位</h2></div>
+<p class="goal">讲完你知道：<b>最关键的 2–3 个结果、增益从哪来、结论的统计强度、边界在哪、现在社区怎么看。</b></p>
+
+<h3>7.1 图 3：三个轴上的平均（先看总览）</h3>
+<figure>
+  <img src="figures/fig-03.png" alt="Figure 3: average performance across the ten GPT-6-astra and Claude Opus 5.5 settings">
+  <figcaption><b>图 3（论文 Figure 3）。</b>10 个 Astra/Opus setting（5 benchmark × 2 模型）的等权平均，三张柱状图从左到右：分数（↑）、每任务成本（$，↓）、归一化净运行时（min，↓）。Freehand（珊瑚红）分别是 <b>63.2% / $3.23 / 31.7 min</b>，三个轴全部第一。对照：first-party（蓝）58.4 / $6.70 / 33.0；Pi（橙）59.3 / $4.49 / 36.5；DeepSeek Harness（紫）57.4 / $12.76 / 35.1；OpenCode（青）56.8 / $5.16 / 32.0。<b>分数轴从 50 起画（注意轴断点）。</b><span class="src">（Figure 3；§4.2）</span></figcaption>
+</figure>
+
+<h3>7.2 表 2：全部 11 个 setting 的主结果</h3>
+<p>规则：每个 setting 内 Freehand 的分数最高且成本最低（11/11 双胜）；运行时是<b>平均</b>最快——少数 setting 上对手更快（见表中加粗）。</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Benchmark</th><th>Model</th><th>Harness</th><th class="num">Score % ↑</th><th class="num">Cost $ ↓</th><th class="num">Time min ↓</th></tr></thead>
+  <tbody>
+    <tr class="grp"><td colspan="6">Terminal-Bench 4（63 任务，5 轮）</td></tr>
+    <tr><td rowspan="6">Terminal-Bench 4</td><td rowspan="6">GPT-6-astra</td><td>Codex †</td><td class="num">54.6</td><td class="num">5.88</td><td class="num">19.0</td></tr>
+    <tr><td>OpenCode</td><td class="num">54.3</td><td class="num">5.33</td><td class="num">21.2</td></tr>
+    <tr><td>mini-swe-agent</td><td class="num">53.7</td><td class="num">4.21</td><td class="num">19.2</td></tr>
+    <tr><td>Pi</td><td class="num">51.1</td><td class="num">3.89</td><td class="num">19.6</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">51.1</td><td class="num">16.24</td><td class="num">33.2</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">57.1</td><td class="num">3.12</td><td class="num">18.7</td></tr>
+    <tr><td rowspan="5">Terminal-Bench 4</td><td rowspan="5">Claude Opus 5.5</td><td>Claude Code †</td><td class="num">54.9</td><td class="num">4.91</td><td class="num">43.6</td></tr>
+    <tr><td>OpenCode</td><td class="num">48.9</td><td class="num">4.38</td><td class="num">43.1</td></tr>
+    <tr><td>Pi</td><td class="num">57.1</td><td class="num">5.23</td><td class="num">47.4</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">57.5</td><td class="num">4.10</td><td class="num">35.3</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">61.9</td><td class="num">3.38</td><td class="num">39.3</td></tr>
+    <tr><td>Terminal-Bench 4</td><td>Gemini 4 Carbon</td><td>Gemini CLI †</td><td class="num">49.5</td><td class="num">13.72</td><td class="num">108.1</td></tr>
+    <tr class="fh"><td>Terminal-Bench 4</td><td>Gemini 4 Carbon</td><td>Freehand（本文）</td><td class="num">57.1</td><td class="num">8.76</td><td class="num">107.9</td></tr>
+
+    <tr class="grp"><td colspan="6">Terminal-Bench Science（70 任务，3 轮）</td></tr>
+    <tr><td rowspan="5">TB-Science</td><td rowspan="5">GPT-6-astra</td><td>Codex †</td><td class="num">58.1</td><td class="num">12.99</td><td class="num"><b>35.3</b></td></tr>
+    <tr><td>OpenCode</td><td class="num">61.0</td><td class="num">9.96</td><td class="num">47.7</td></tr>
+    <tr><td>Pi</td><td class="num">62.9</td><td class="num">8.96</td><td class="num">47.4</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">52.9</td><td class="num">56.56</td><td class="num">68.2</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">63.8</td><td class="num">7.71</td><td class="num">58.9</td></tr>
+    <tr><td rowspan="5">TB-Science</td><td rowspan="5">Claude Opus 5.5</td><td>Claude Code †</td><td class="num">54.3</td><td class="num">12.86</td><td class="num">132.9</td></tr>
+    <tr><td>OpenCode</td><td class="num">39.5</td><td class="num">9.36</td><td class="num">115.6</td></tr>
+    <tr><td>Pi</td><td class="num">47.1</td><td class="num">11.02</td><td class="num">164.1</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">49.5</td><td class="num">12.23</td><td class="num"><b>110.3</b></td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">55.2</td><td class="num">8.16</td><td class="num">129.7</td></tr>
+
+    <tr class="grp"><td colspan="6">Agents' Last Exam（105 任务，3 轮）</td></tr>
+    <tr><td rowspan="5">ALE</td><td rowspan="5">GPT-6-astra</td><td>Codex †</td><td class="num">63.6</td><td class="num">4.45</td><td class="num"><b>13.4</b></td></tr>
+    <tr><td>OpenCode</td><td class="num">63.6</td><td class="num">3.73</td><td class="num">17.9</td></tr>
+    <tr><td>Pi</td><td class="num">66.5</td><td class="num">2.62</td><td class="num">14.8</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">60.3</td><td class="num">7.86</td><td class="num">17.6</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">67.5</td><td class="num">1.92</td><td class="num">14.3</td></tr>
+    <tr><td rowspan="5">ALE</td><td rowspan="5">Claude Opus 5.5</td><td>Claude Code †</td><td class="num">62.2</td><td class="num">2.29</td><td class="num">31.2</td></tr>
+    <tr><td>OpenCode</td><td class="num">63.7</td><td class="num">2.64</td><td class="num">27.9</td></tr>
+    <tr><td>Pi</td><td class="num">62.1</td><td class="num">1.46</td><td class="num">27.0</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">63.9</td><td class="num">2.26</td><td class="num">28.5</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">66.5</td><td class="num">1.16</td><td class="num"><b>25.6</b></td></tr>
+
+    <tr class="grp"><td colspan="6">OSWorld 2.1（108 任务，3 轮）</td></tr>
+    <tr><td rowspan="5">OSWorld 2.1</td><td rowspan="5">GPT-6-astra</td><td>Codex †</td><td class="num">68.3</td><td class="num">14.94</td><td class="num">23.2</td></tr>
+    <tr><td>OpenCode</td><td class="num">70.9</td><td class="num">12.34</td><td class="num">25.3</td></tr>
+    <tr><td>Pi</td><td class="num">72.0</td><td class="num">8.17</td><td class="num">20.1</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">66.8</td><td class="num">19.58</td><td class="num">27.4</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">76.2</td><td class="num">3.96</td><td class="num"><b>12.0</b></td></tr>
+    <tr><td rowspan="5">OSWorld 2.1</td><td rowspan="5">Claude Opus 5.5</td><td>Claude Code †</td><td class="num">74.9</td><td class="num">7.49</td><td class="num">28.2</td></tr>
+    <tr><td>OpenCode</td><td class="num">70.9</td><td class="num">2.72</td><td class="num">17.2</td></tr>
+    <tr><td>Pi</td><td class="num">72.9</td><td class="num">2.77</td><td class="num">21.7</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">77.8</td><td class="num">7.52</td><td class="num">26.0</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">80.1</td><td class="num">2.09</td><td class="num"><b>15.5</b></td></tr>
+
+    <tr class="grp"><td colspan="6">AutomationBench（600 任务，2 轮）</td></tr>
+    <tr><td rowspan="5">AutomationBench</td><td rowspan="5">GPT-6-astra</td><td>Codex †</td><td class="num">44.8</td><td class="num">0.89</td><td class="num">2.2</td></tr>
+    <tr><td>OpenCode</td><td class="num">44.5</td><td class="num">0.90</td><td class="num">2.6</td></tr>
+    <tr><td>Pi</td><td class="num">47.8</td><td class="num">0.59</td><td class="num"><b>2.0</b></td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">43.8</td><td class="num">1.00</td><td class="num">3.6</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">49.5</td><td class="num">0.56</td><td class="num"><b>2.0</b></td></tr>
+    <tr><td rowspan="5">AutomationBench</td><td rowspan="5">Claude Opus 5.5</td><td>Claude Code †</td><td class="num">47.9</td><td class="num">0.27</td><td class="num">1.0</td></tr>
+    <tr><td>OpenCode</td><td class="num">51.0</td><td class="num">0.22</td><td class="num">1.1</td></tr>
+    <tr><td>Pi</td><td class="num">53.3</td><td class="num">0.20</td><td class="num"><b>0.9</b></td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">50.8</td><td class="num">0.24</td><td class="num">1.3</td></tr>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">54.4</td><td class="num">0.19</td><td class="num"><b>0.9</b></td></tr>
+  </tbody>
+  <caption>表 2 全文转录（§4.2，paper.tex L153–241）。† = 该模型的 first-party harness。加粗时间 = 该 setting 内最快（Freehand 仅在 OSWorld 与 AutomationBench 上逐 setting 最快；「最快」是跨 setting 平均结论）。</caption>
+</table>
+</div>
+
+<h3>7.3 消融：分数和钱分别是谁贡献的</h3>
+<figure>
+  <img src="figures/fig-04.png" alt="Figure 4: controlled factor ablations inside the Freehand loop">
+  <figcaption><b>图 4（论文 Figure 4）。</b>在同一 Freehand loop 内做单变量消融，横轴成本、纵轴分数（越高越左越好）。<br>
+  · <b>(a) ALE（3 轮）：</b>Freehand 红星 67.5%·$1.92；去掉自管理 → 橙圈 67.7%·$2.28（<b>分数持平，成本 +19%</b>）；加回 Codex prompt+tools → 绿菱形 63.7%·$3.23（<b>−3.8 pp，+68%</b>）；原生 Codex 蓝方块 63.6%·$4.45。<br>
+  · <b>(b) TB4（5 轮）：</b>Freehand 57.1%·$3.12；w/o 自管理 56.8%·$3.35（+7%）；mini-swe-agent 紫三角 53.7%·$4.21；+Codex prompt+tools 54.6%·$4.78（+53%）；Codex 54.6%·$5.88。<span class="src">（Figure 4；§5.2；表 6）</span></figcaption>
+</figure>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Benchmark</th><th>Variant</th><th class="num">Score %</th><th class="num">Cost $</th><th class="num">Time min</th><th class="num">In Tok (M)</th></tr></thead>
+  <tbody>
+    <tr class="grp"><td colspan="6">TB4（63，5 轮，GPT-6-astra）</td></tr>
+    <tr class="fh"><td rowspan="5">TB4</td><td>Freehand</td><td class="num">57.1 ± 3.0</td><td class="num">3.12</td><td class="num">18.7</td><td class="num">0.99</td></tr>
+    <tr><td>Freehand (w/o Self-Management) <span class="small muted">= 90% 阈值自动摘要</span></td><td class="num">56.8 ± 2.1</td><td class="num">3.35</td><td class="num">21.1</td><td class="num">1.40</td></tr>
+    <tr><td>Freehand (+Codex Prompt+Tools)</td><td class="num">54.6 ± 2.9</td><td class="num">4.78</td><td class="num">18.3</td><td class="num">2.11</td></tr>
+    <tr><td>mini-swe-agent</td><td class="num">53.7 ± 5.5</td><td class="num">4.21</td><td class="num">19.2</td><td class="num">1.79</td></tr>
+    <tr><td>Codex（原生）</td><td class="num">54.6 ± 1.8</td><td class="num">5.88</td><td class="num">19.0</td><td class="num">3.32</td></tr>
+    <tr class="grp"><td colspan="6">ALE（105，3 轮，GPT-6-astra）</td></tr>
+    <tr class="fh"><td rowspan="4">ALE</td><td>Freehand</td><td class="num">67.5 ± 0.4</td><td class="num">1.92</td><td class="num">14.3</td><td class="num">0.59</td></tr>
+    <tr><td>Freehand (w/o Self-Management)</td><td class="num">67.7 ± 1.0</td><td class="num">2.28</td><td class="num">14.8</td><td class="num">0.92</td></tr>
+    <tr><td>Freehand (+Codex Prompt+Tools)</td><td class="num">63.7 ± 1.0</td><td class="num">3.23</td><td class="num">13.8</td><td class="num">1.33</td></tr>
+    <tr><td>Codex（原生）</td><td class="num">63.6 ± 1.9</td><td class="num">4.45</td><td class="num">13.4</td><td class="num">2.70</td></tr>
+  </tbody>
+  <caption>表 6（附录 E）。消融臂实现细节见 <a href="#appendix">附录导读</a>。</caption>
+</table>
+</div>
+
+<p><b>统计强度（附录 G.4）：</b>去自管理：分数差 −0.3 pp（TB4, p=1.00）/ +0.3 pp（ALE, p=0.820）；ALE 的 90% TOST 区间 [−2.0, +2.6] 落在 ±3 pp 内 → <b>正式确认等价</b>；成本比 1.19×（ALE, p&lt;0.001）、1.07×（TB4, p=0.058 边缘）。加回 Codex prompt+tools：成本 1.54×/1.68×（均 p&lt;0.001）；ALE 分数 −3.8 pp（CI [−7.6,−0.5], p=0.016；4 检验 Holm 后 0.064）；TB4 −2.5 pp（p=0.428，<b>N=63 检验力不足</b>）。</p>
+
+<h3>7.4 crutch → cage：翻转及其统计确认</h3>
+<figure>
+  <img src="figures/fig-05.png" alt="Figure 5: from crutch to cage on Terminal-Bench 4">
+  <figcaption><b>图 5（论文 Figure 5）。</b>TB4 上各模型与自家 first-party harness 配对。左半「Lower-tier · crutch」：DeepSeek V4.1 Flash（DeepSeek Harness）28.9 vs 23.8（<b>−5.1 pp</b>）、GPT-6 Sol（Codex）34.9 vs 29.2（<b>−5.7</b>）、Claude Sonnet 5.5（Claude Code）41.6 vs 34.9（<b>−6.7</b>）——first-party 全胜。右半「Frontier · cage」：Gemini 4 Carbon（Gemini CLI）49.5 vs 57.1（<b>+7.6</b>）、GPT-6-astra（Codex）54.6 vs 57.1（<b>+2.5</b>）、Claude Opus 5.5（Claude Code）54.9 vs 61.9（<b>+7.0</b>）——完全反转。Δ = Freehand − first-party。底部箭头标「更强模型能力」。<span class="src">（Figure 5；§5.2；表 7）</span></figcaption>
+</figure>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Model</th><th>Harness</th><th class="num">Score %</th><th class="num">Cost $</th><th class="num">Time min</th><th class="num">In Tok (M)</th></tr></thead>
+  <tbody>
+    <tr class="grp"><td colspan="6">低 tier（TB4，63 任务，5 轮）</td></tr>
+    <tr><td>GPT-6 Sol</td><td>Codex</td><td class="num"><b>34.9 ± 1.9</b></td><td class="num">2.42</td><td class="num">19.3</td><td class="num">8.55</td></tr>
+    <tr><td>GPT-6 Sol</td><td>Freehand</td><td class="num">29.2 ± 5.2</td><td class="num"><b>0.97</b></td><td class="num"><b>16.3</b></td><td class="num"><b>2.30</b></td></tr>
+    <tr><td>Claude Sonnet 5.5</td><td>Claude Code</td><td class="num"><b>41.6 ± 6.3</b></td><td class="num"><b>1.70</b></td><td class="num">27.4</td><td class="num">7.14</td></tr>
+    <tr><td>Claude Sonnet 5.5</td><td>Freehand</td><td class="num">34.9 ± 3.2</td><td class="num">1.75</td><td class="num"><b>26.2</b></td><td class="num"><b>4.46</b></td></tr>
+    <tr><td>DeepSeek V4.1 Flash<br><span class="small muted">自托管，无 list price</span></td><td>DeepSeek Harness</td><td class="num"><b>28.9 ± 7.3</b></td><td class="num">—</td><td class="num">192.2</td><td class="num">24.72</td></tr>
+    <tr><td>DeepSeek V4.1 Flash</td><td>Freehand</td><td class="num">23.8 ± 6.3</td><td class="num">—</td><td class="num"><b>191.9</b></td><td class="num"><b>18.46</b></td></tr>
+  </tbody>
+  <caption>表 7（附录 E）。这 30 轮低 tier 评估与 191 轮 frontier 评估<b>分开统计</b>。</caption>
+</table>
+</div>
+
+<p><b>直接的交互检验（表 13，差中差 DiD）：</b>在同一批 63 个 TB4 任务上检验 δᵢ = (FH−FP)|frontier − (FH−FP)|lower：</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Model family（first-party harness）</th><th class="num">Lower Δ</th><th class="num">Frontier Δ</th><th class="num">Reversal (DiD)</th><th class="num">95% CI</th><th class="num">p<sub>perm</sub></th><th class="num">p<sub>t</sub></th></tr></thead>
+  <tbody>
+    <tr><td>Claude 家族（Sonnet 5.5 → Opus 5.5；Claude Code）</td><td class="num">−6.7</td><td class="num">+7.0</td><td class="num"><b>+13.7</b></td><td class="num">[+4.1, +23.5]</td><td class="num"><b>&lt;0.001</b></td><td class="num"><b>&lt;0.001</b></td></tr>
+    <tr><td>GPT-6 家族（Sol → astra；Codex）</td><td class="num">−5.7</td><td class="num">+2.5</td><td class="num"><b>+8.3</b></td><td class="num">[−1.6, +18.1]</td><td class="num">0.052</td><td class="num">0.044</td></tr>
+    <tr class="fh"><td>合并两家族（63 任务 × 5 轮）</td><td class="num">−6.2</td><td class="num">+4.8</td><td class="num"><b>+11.0</b></td><td class="num">[+3.7, +18.6]</td><td class="num"><b>&lt;0.001</b></td><td class="num"><b>&lt;0.001</b></td></tr>
+  </tbody>
+  <caption>表 13（附录 G.4）。GPT-6 家族在 63 个二值任务上恰好压在 5% 边界（Wilcoxon p=0.055）——论文如实报告。第三家族 DeepSeek 的独立翻转（+5.1 crutch → −6.0/−4.4 cage）为定性旁证。</caption>
+</table>
+</div>
+
+<h3>7.5 行为证据：模型拿到控制权后做了什么</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>行为变化</th><th>数字</th><th>出处</th></tr></thead>
+  <tbody>
+    <tr><td>用多阶段 pipeline / 自写脚本执行（ALE Astra）</td><td><b>85.1%</b> 的 Freehand bash 调用 vs <b>51.5%</b> 的 Codex 调用</td><td>§5.3</td></tr>
+    <tr><td>PTY 轮询（ALE，每任务均值）</td><td>Codex <b>11.6</b> 次 <code>write_stdin</code> poll vs Freehand <b>0</b></td><td>§5.3</td></tr>
+    <tr><td>运行时 reminder 注入（每任务）</td><td>Claude Code <b>38–199</b> 条，约使 turn 数翻倍（命令数相同）</td><td>§5.3</td></tr>
+    <tr><td>transcript 编辑率（随 horizon 单调）</td><td>0.2%（AutoBench ~14 turns）→ 6.0–22.9%（ALE）→ 28.6–39.7%（TB4）→ 58.6–64.3%（TB-Sci 多小时）→ <b>77.8–91.7%</b>（OSWorld GUI，28–30 次/编辑任务）</td><td>表 8；图 6a</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Benchmark</th><th>Model</th><th class="num">Tasks</th><th class="num">Mean turns</th><th class="num">Tasks edited</th><th class="num">Edits (all)</th><th class="num">Edits (if edited)</th></tr></thead>
+  <tbody>
+    <tr><td>AutomationBench</td><td>Astra / Opus</td><td class="num">600 / 600</td><td class="num">16.4 / 11.2</td><td class="num">0.2% / 0.2%</td><td class="num">&lt;0.01</td><td class="num">1.00</td></tr>
+    <tr><td>ALE</td><td>Opus 5.5</td><td class="num">105</td><td class="num">20.8</td><td class="num">6.7%</td><td class="num">0.47</td><td class="num">7.00</td></tr>
+    <tr><td>ALE</td><td>GPT-6-astra</td><td class="num">105</td><td class="num">21.8</td><td class="num">22.9%</td><td class="num">0.62</td><td class="num">2.71</td></tr>
+    <tr><td>Terminal-Bench 4</td><td>Opus 5.5</td><td class="num">63</td><td class="num">54.0</td><td class="num">28.6%</td><td class="num">0.37</td><td class="num">1.28</td></tr>
+    <tr><td>Terminal-Bench 4</td><td>GPT-6-astra</td><td class="num">63</td><td class="num">30.2</td><td class="num">39.7%</td><td class="num">0.97</td><td class="num">2.44</td></tr>
+    <tr><td>TB-Science</td><td>Opus 5.5</td><td class="num">70</td><td class="num">109.6</td><td class="num">58.6%</td><td class="num">7.56</td><td class="num">12.90</td></tr>
+    <tr><td>TB-Science</td><td>GPT-6-astra</td><td class="num">70</td><td class="num">63.4</td><td class="num">64.3%</td><td class="num">5.03</td><td class="num">7.82</td></tr>
+    <tr><td>OSWorld 2.1 (GUI)</td><td>Opus 5.5</td><td class="num">108</td><td class="num">60.3</td><td class="num">77.8%</td><td class="num">22.97</td><td class="num">29.54</td></tr>
+    <tr><td>OSWorld 2.1 (GUI)</td><td>GPT-6-astra</td><td class="num">108</td><td class="num">59.2</td><td class="num"><b>91.7%</b></td><td class="num">25.49</td><td class="num">27.81</td></tr>
+  </tbody>
+  <caption>表 8（附录 F）。每 setting 取一个完整评估轮测量。OSWorld 的编辑含贴裁剪图 + 删图。</caption>
+</table>
+</div>
+
+<h3>7.6 图 7：四类 preset 瓶颈的轨迹解剖</h3>
+<figure>
+  <img src="figures/fig-07.png" alt="Figure 7: trajectory case studies of three harness-preset bottlenecks">
+  <figcaption><b>图 7（论文 Figure 7）。</b>四格信息图，红/粉 = 失败的 baseline，蓝/青 = Freehand，金币堆按比例画。<br>
+  · <b>(a) OSWorld Task 065：</b>上排 Codex 20+ GUI 工具，9 次调用做 3 个动作（act / capture / view 每个一 call），全程 430 calls、76 min、50.7M token、$57.45 失败；下排 Freehand 第 40 次调用时写出一个含 10 个动作的脚本（还顺手删旧截图），139 calls 完成 316 个 GUI 动作，21 min、2.86M token、$9.95 通过。<br>
+  · <b>(b) ALE sec_10k_financial_parsing：</b>左 OpenCode <code>read</code> 工具把 78 页 PDF 整个塞进 context（+138K token），后续每次调用都重复付费，折线在第 3 次调用冲到 260K，44 calls、9.09M token、$13.09；右 Freehand 把 100 份 PDF 转文本存盘、只 <code>grep</code> 匹配行进 context，27 calls、1.16M token、$2.66；分数 0.915 vs 0.914 持平。<br>
+  · <b>(c) TB4 ctr-optimization：</b>左 mini-swe-agent 30 s 固定上限 → 「sleep 29 / check」循环 <b>×334</b>，403 calls、60.32M token、$70.77；右 Freehand 单次调用「等 24 分钟再查」，42 calls、0.72M token、$2.28。<br>
+  · <b>(d) ALE zdock：</b>同一良性任务（对公开 PDB 结构 1HVR 的 10 个 docking 位姿打分排序）。上排仅把 Codex 的 3,000+ 词 prompt 换进 Freehand loop（prompt 里<b>零生安条款</b>）→ 模型第 1 轮即假拒绝，<b>10/10 次全拒</b>；下排 Freehand 原生 ~200 词 prompt → 5 次模型调用完成排序，<b>10/10 通过</b>。<span class="src">（Figure 7；§5.4）</span></figcaption>
+</figure>
+
+<h3>7.7 统计显著性：结论的强度与边界</h3>
+<p>论文附录 G 用<b>任务级配对</b>做全套检验（以 task 为独立单位，绝不把 task×round 当独立样本；CI 用两层 paired cluster bootstrap 20,000 次；p 值用 50,000 次 sign-flip permutation；42 比较族与 11 个 first-party 主族分别做 Holm–Bonferroni；另用 Wilcoxon 与 t 检验做敏感性分析）。</p>
+
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Freehand vs</th><th class="c">Settings</th><th class="num">Macro Δ (pp)</th><th class="num">95% CI</th><th class="num">p</th><th class="num">Micro Δ (p)</th><th class="num">Cost red.</th><th class="num">95% CI</th><th class="num">p<sub>cost</sub></th><th class="num">Macro Δt (p)</th></tr></thead>
+  <tbody>
+    <tr><td>First-party harness</td><td class="c">11</td><td class="num"><b>+5.1</b></td><td class="num">[+3.3, +7.0]</td><td class="num"><b>&lt;0.001</b></td><td class="num">+5.4 (&lt;0.001)</td><td class="num"><b>49.2%</b></td><td class="num">[41.5, 54.9]</td><td class="num"><b>&lt;0.001</b></td><td class="num">−1.2 (0.380)</td></tr>
+    <tr><td>First-party（仅 Astra &amp; Opus）</td><td class="c">10</td><td class="num">+4.9</td><td class="num">[+3.0, +6.8]</td><td class="num">&lt;0.001</td><td class="num">+5.3 (&lt;0.001)</td><td class="num">51.9%</td><td class="num">[42.8, 58.3]</td><td class="num">&lt;0.001</td><td class="num">−1.3 (0.302)</td></tr>
+    <tr><td>OpenCode</td><td class="c">10</td><td class="num">+6.4</td><td class="num">[+4.5, +8.3]</td><td class="num">&lt;0.001</td><td class="num">+5.1 (&lt;0.001)</td><td class="num">37.5%</td><td class="num">[26.9, 45.2]</td><td class="num">&lt;0.001</td><td class="num">−0.3 (0.840)</td></tr>
+    <tr><td>Pi</td><td class="c">10</td><td class="num">+3.9</td><td class="num">[+2.1, +5.8]</td><td class="num">&lt;0.001</td><td class="num">+2.5 (&lt;0.001)</td><td class="num">28.2%</td><td class="num">[17.4, 36.0]</td><td class="num">&lt;0.001</td><td class="num">−4.8 (&lt;0.001)</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="c">10</td><td class="num">+5.8</td><td class="num">[+3.7, +7.9]</td><td class="num">&lt;0.001</td><td class="num">+5.1 (&lt;0.001)</td><td class="num">74.7%</td><td class="num">[70.1, 78.5]</td><td class="num">&lt;0.001</td><td class="num">−3.5*</td></tr>
+    <tr class="fh"><td>每 setting 对抗性最强 baseline</td><td class="c">11</td><td class="num">+2.7</td><td class="num">[+0.9, +4.5]</td><td class="num">&lt;0.001</td><td class="num">+1.9 (&lt;0.001)</td><td class="num">38.6%</td><td class="num">[29.2, 46.7]</td><td class="num">&lt;0.001</td><td class="num">−0.9*</td></tr>
+  </tbody>
+  <caption>表 9（附录 G.2；源在 paper.tex L679–698，PDF 抽图时未自动裁出，此处从 LaTeX 转录）。Macro = 每 setting 等权；Micro = 按任务数 N 加权。* 含 cell-level aligned 数值。</caption>
+</table>
+</div>
+
+<p><b>稳健性：</b>leave-one-benchmark-out（表 10）——任一 benchmark 整个剔除后，宏平均分差仍在 <b>+4.80 ~ +5.52 pp</b>、成本降幅 <b>40.0%–54.2%</b>，全部 p&lt;0.001。11/11 双胜的精确二项检验 p=0.00098。</p>
+<p><b>诚实的边界：</b>42 个单 setting 比较中，分数方向 42/42 全胜，但只有 <b>25/42</b> 未校正 p&lt;0.05、<b>9/42</b> 能扛住 42 检验 Holm；first-party 11 族里 <b>7/11</b> 未校正显著、<b>4/11</b> 过 Holm。原因论文讲得很清楚：<b>检验力 ∝ 任务数</b>——CI 半宽从 TB-Science（N=70）的 9.1 pp 降到 AutomationBench（N=600）的 2.5 pp。所以「单个 setting 上 +2.5 pp 是否显著」在 63 个任务上<b>本来就答不了</b>，跨 benchmark 分层聚合才是正确读法。<b>成本侧则压倒性显著：</b>33/42 过 42-test Holm，41/42 在 Wilcoxon 下过 Holm。</p>
+
+<h3>7.8 运行时：归一化 + lockstep 双保险</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>Harness</th><th class="num">Mean Time (min) ↓</th><th class="num">Mean Rel. Time ↓</th><th class="num">Mean Score % ↑</th></tr></thead>
+  <tbody>
+    <tr class="fh"><td>Freehand（本文）</td><td class="num">6.25</td><td class="num">1.00×</td><td class="num">69.1</td></tr>
+    <tr><td>Pi</td><td class="num">7.24</td><td class="num">1.17×</td><td class="num">59.3</td></tr>
+    <tr><td>Codex / Claude Code</td><td class="num">7.18</td><td class="num">1.22×</td><td class="num">59.3</td></tr>
+    <tr><td>DeepSeek Harness</td><td class="num">6.89</td><td class="num">1.28×</td><td class="num">61.2</td></tr>
+    <tr><td>OpenCode</td><td class="num">8.70</td><td class="num">1.62×</td><td class="num">68.6</td></tr>
+  </tbody>
+  <caption>表 14（附录 H.2）。条件：五 harness 同时启动、同机/同构硬件、同 API endpoint、同一时间窗；44 个公共任务 × 10 benchmark–model cells = <b>440 trials</b>；等权宏平均。</caption>
+</table>
+</div>
+<figure>
+  <img src="figures/tab-05.png" alt="Table 5: per-round official scores, costs, runtimes and input tokens">
+  <figcaption><b>表 5 原图（附录 D）</b>：主表 175 轮的逐轮分数、成本、归一化时间与输入 token。几个值得注意的单元：TB-Science Astra DeepSeek Harness 输入 token <b>33.19M</b>（Freehand 2.22M）；OSWorld Astra Codex <b>12.66M</b> → Freehand <b>1.11M（−91%）</b>；TB-Science Opus Claude Code 24.54M → Freehand 8.92M（−64%，靠自管理）。</figcaption>
+</figure>
+
+<h3>7.9 局限（作者承认的 + 我看出来的）</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>局限</th><th>来源</th><th>影响</th></tr></thead>
+  <tbody>
+    <tr><td>小 N 二值 benchmark 单 setting 检验力不足（63/70 任务）</td><td>作者承认（§G.3、§G.5）</td><td>单 setting +2–6 pp 的显著性无法单独确立，须靠跨 benchmark 聚合</td></tr>
+    <tr><td>成本用 list price，部分 baseline usage 记录不全</td><td>作者承认并论证保守性（§G.1）</td><td>实际企业折扣/批处理价下绝对美元会变，但相对排序方向不变</td></tr>
+    <tr><td>OSWorld 上对手有 GUI MCP、Freehand 没有</td><td>作者明示（附录 C）</td><td>见批判节第 1 条：既可能是 Freehand 的额外压力测试，也可能使 +7.9 pp 部分来自「对手被迫用不合适的工具集」</td></tr>
+    <tr><td>crutch→cage 的「交叉点」未画出</td><td>结论里列为 open problem</td><td>无法回答「我的模型到底需要多少 harness」；只有两个 tier 的三点比较</td></tr>
+    <tr><td>收益依赖模型后训练分布（模型主要在 first-party 工具 schema 上 post-train）</td><td>作者在 Conclusion 承认</td><td>未来若模型改为原生 shell 训练，差距可能进一步拉大；反之若模型退化，结论可能漂移</td></tr>
+    <tr><td>5/5 benchmark 都是 agent 系统自家风格的「完成任务」型评测，无人类协作/交互式场景</td><td><span class="tag mine">我的观察</span></td><td>interactive 产品模式（人随时插话）的表现未评估；发布版 CLI 行为与评估版有差异</td></tr>
+    <tr><td>无独立第三方大规模复现</td><td><span class="tag web">检索 2026-12-08</span></td><td>数字均为作者自报（社区拆解文也明确说「我没有重现」）</td></tr>
+    <tr><td>安全性完全外包给容器/VM</td><td>作者明示（Impact Statement；README Alpha 警告「no sandbox」）</td><td>prompt-level 安全规则被移除后，perimeter 安全成为唯一防线——这是设计选择也是风险</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>7.10 现在的地位（检索于 2026-12-08）</h3>
+<ul>
+  <li><b>发布节奏：</b>仓库 2026-11-17 建立，论文 2026-12-01 上 arXiv，PyPI <code>freehand-ai</code> 同步发布；截至检索日仓库 <b>7,266 stars / 502 forks</b>，MIT，近一周仍在持续提交（最近 commit 2026-12-08）。<span class="tag web">GitHub API</span></li>
+  <li><b>社区讨论：</b>Hacker News 2026-12-03 帖（提交者 tosh，7 points）唯一评论建议「让 Freehand agent spawn 带低 tier 模型 + task-specific harness 的子 agent」；2026-12-05 另一帖高票问题是「crutch→cage 的 break-even 在哪个模型档位？」，回复指向论文的 Sonnet/Sol 结果，并有人认为这个问题「shelf life 太短不值得研究」。<span class="tag web">news.ycombinator.com/item?id=50770612 / 50777533</span></li>
+  <li><b>第三方解读已出现但多为机制拆解：</b>日文 Zenn《Freehand はなぜ単一の bash で動くのか》、繁中博客《Freehand 0.1 讓模型自己改磁碟上的 transcript.json 來管上下文》、DVNC《Microsoft Freehand review: one tool, cost and limits》——这些文章均<b>未跑评测、明确声明数字是作者自述</b>。<span class="tag web">检索结果</span></li>
+  <li><b>系列定位：</b>Freehand 被纳入微软 AgentOpt 系列（SkillLens / SkillOpt / Resource2Skill / EnvOpt / EvalOpt / Freehand），即「agent 系统每个部件各做一次优化研究」中负责 harness 层的那一环。</li>
+  <li><b>一句话地位判断：</b>它是一篇<b>「提出并压力测试一个设计范式」的 systems 论文</b>，而非刷榜论文；其长期价值取决于两件事——(a) 交叉点能否被后续工作精确刻画，(b) 是否有独立团队复现出「frontier 上轻 harness 全面占优」。目前两者都还没发生，但一周 7k stars 说明它已经击中了社区对「harness 越做越重」的普遍疲劳感。<span class="tag mine">我的判断</span></li>
+</ul>
+
+<div class="box green">
+  <b>一句话回顾：</b>主表 11/11 双胜（+5.1 pp / −49%）经分层聚合、LOBO、DiD、lockstep 四重检验成立；消融定位到「workflow+tools」提分降本、「self-management」只在长 horizon 进一步降本；低 tier 反转经 DiD 确认——但单 setting 小样本显著性不足、OSWorld 工具配置不对称、交叉点未知是三个真实缺口。
+</div>
+
+<!-- ================= NUMBERS ================= -->
+<h2 id="numbers">数字速查表</h2>
+<p class="muted">所有数字标注出处；「论文」= paper.tex/图表，「代码」= 开源仓库，「检索」= 2026-12-08 网络检索。</p>
+
+<h3>核心结论</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>指标</th><th class="num">数值</th><th>对比对象</th><th>出处</th></tr></thead>
+  <tbody>
+    <tr><td>平均分差（vs first-party，11 settings）</td><td class="num"><b>+5.1 pp</b>（CI [+3.3,+7.0]）</td><td>Codex / Claude Code / Gemini CLI</td><td>论文 §4.2；表 9</td></tr>
+    <tr><td>平均成本降幅（vs first-party，11 settings）</td><td class="num"><b>−49.2%</b>（CI [41.5,54.9]）</td><td>$3.73 vs $7.34</td><td>论文 §4.2；表 9</td></tr>
+    <tr><td>10-setting 均值：分数 / 成本 / 时间</td><td class="num">63.2% / $3.23 / 31.7 min</td><td>first-party 58.4 / $6.70 / 33.0</td><td>论文 图 3；§4.2</td></tr>
+    <tr><td>双胜 setting 数</td><td class="num"><b>11 / 11</b></td><td>精确二项检验 p=0.00098</td><td>论文 §G.2</td></tr>
+    <tr><td>对抗性最强 baseline 仍领先</td><td class="num">+2.7 pp，−38.6% 成本</td><td>每 setting 选最高分对手</td><td>论文 表 9</td></tr>
+    <tr><td>5 路 lockstep 平均时间</td><td class="num"><b>6.25 min（1.00×）</b></td><td>Pi 1.17× / Codex-CC 1.22× / DeepSeek 1.28× / OpenCode 1.62×</td><td>论文 表 14</td></tr>
+    <tr><td>prompt 词数</td><td class="num">~200 词（实测 202）</td><td>Codex ~3.3K 词 / Gemini ~3.9K 词</td><td>论文 附录 B；代码 prompt.md</td></tr>
+    <tr><td>工具数 / 静态前缀</td><td class="num">1 / ~0.35K tokens</td><td>Codex 23/~15.1K；DeepSeek 34/~6.5K</td><td>论文 表 1</td></tr>
+    <tr><td>评估规模</td><td class="num">191 轮 frontier（+30 轮低 tier）</td><td>175 主表 + 16 新增消融</td><td>论文 §4.1；附录 D</td></tr>
+    <tr><td>Freehand 跨轮 score SD</td><td class="num">0.2–4.0 pp</td><td>mini-swe-agent TB4 ±5.5</td><td>论文 §4.1；表 6</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>成本来源（A1/A2/A3）</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>现象</th><th class="num">数值</th><th>出处</th></tr></thead>
+  <tbody>
+    <tr><td>输入 token 降幅范围（vs first-party，11 settings）</td><td class="num">−44% ~ −91%</td><td>论文 §5.1</td></tr>
+    <tr><td>OSWorld 2.1 Astra 输入 token</td><td class="num">12.66M → 1.11M（−91%）</td><td>论文 §5.1；表 5</td></tr>
+    <tr><td>OSWorld 2.1 Opus 输入 token</td><td class="num">8.44M → 2.15M（−75%）</td><td>论文 §5.1</td></tr>
+    <tr><td>ALE Astra 输入 token</td><td class="num">2.70M → 0.59M（−78%）</td><td>论文 §5.1</td></tr>
+    <tr><td>TB-Science Opus 输入 token（含自管理）</td><td class="num">24.54M → 8.92M（−64%）</td><td>论文 §5.1</td></tr>
+    <tr><td>短 horizon 不编辑 transcript</td><td class="num">99.8% 的 AutoBench 任务零编辑</td><td>论文 §5.1；表 8</td></tr>
+    <tr><td>编辑率 vs horizon</td><td class="num">0.2% → 91.7%（单调）</td><td>论文 图 6a；表 8</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>行为与案例</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>案例 / 行为</th><th class="num">数值</th><th>出处</th></tr></thead>
+  <tbody>
+    <tr><td>ALE Astra：多阶段 pipeline / 自写脚本占比</td><td class="num">Freehand 85.1% vs Codex 51.5%</td><td>论文 §5.3</td></tr>
+    <tr><td>PTY 轮询（ALE / 任务）</td><td class="num">Codex 11.6 vs Freehand 0</td><td>论文 §5.3</td></tr>
+    <tr><td>Claude Code reminder（每任务）</td><td class="num">38–199 条</td><td>论文 §5.3</td></tr>
+    <tr><td>mini-swe-agent 30 s 超时打断率（TB4）</td><td class="num">38/63 = 60%</td><td>论文 §5.4；附录 F</td></tr>
+    <tr><td><code>ctr-optimization</code> 单轮</td><td class="num">mini: 334 polls / $70.77 · FH: $2.28</td><td>论文 图 7c</td></tr>
+    <tr><td><code>ctr-optimization</code> 5 轮均值</td><td class="num">$45.99 vs $3.92（12×）· Codex $58.68</td><td>论文 附录 F</td></tr>
+    <tr><td><code>microarch-modeling</code>（matched-pass）</td><td class="num">峰值 48.7K vs 241.6K；$8.60 vs $25.13；6 次编辑</td><td>论文 图 6b</td></tr>
+    <tr><td>OSWorld Task 065</td><td class="num">$9.95 pass / 21 min vs $57.45 fail / 76 min</td><td>论文 图 7a</td></tr>
+    <tr><td>OSWorld Task 029 / 038</td><td class="num">FH 0.96（25 turns $2.00）/ 1.00（36 turns $1.52）vs Codex 0.00（202 turns $19.53）/ 0.00（545 turns $72.68）</td><td>论文 §5.4</td></tr>
+    <tr><td><code>sec_10k_financial_parsing</code></td><td class="num">FH $2.66 / 1.16M tok vs OpenCode $13.09 / 9.09M tok（分数 0.915 vs 0.914）</td><td>论文 图 7b</td></tr>
+    <tr><td><code>html-js-filter</code></td><td class="num">Claude Code 0/5（84 line-patch turns）vs FH 5/5</td><td>论文 附录 F</td></tr>
+    <tr><td><code>ambient-rna-correction</code> 代表轮</td><td class="num">Codex 104 polls/$9.13、CC 127 reminders/298 turns/$8.83 均 0.00；FH 3/3</td><td>论文 §5.4</td></tr>
+    <tr><td><code>zdock</code> 假拒绝</td><td class="num">Codex 0/3 拒绝；仅换 prompt 臂 10/10 拒绝 vs FH 10/10 通过</td><td>论文 §5.4；图 7d</td></tr>
+    <tr><td><code>ff5_public_reconstruction</code></td><td class="num">Codex 0/3 turn-1 halt；FH 3/3，均分 0.96</td><td>论文 §5.4</td></tr>
+    <tr><td><code>kv-live-surgery</code></td><td class="num">mini 2/5 vs FH 5/5</td><td>论文 附录 F</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>统计检验</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>检验</th><th class="num">结果</th><th>出处</th></tr></thead>
+  <tbody>
+    <tr><td>42 比较分数方向胜场</td><td class="num">42 / 42</td><td>论文 §G.3</td></tr>
+    <tr><td>分数显著性：未校正 / CI 排零 / 42-Holm</td><td class="num">25 / 18 / 9（of 42）</td><td>论文 §G.3</td></tr>
+    <tr><td>first-party 11 族：未校正 / 11-Holm</td><td class="num">7 / 4（of 11）</td><td>论文 §G.3</td></tr>
+    <tr><td>成本显著性：未校正 / 42-Holm / Wilcoxon-Holm</td><td class="num">38 / 33 / 41（of 42）</td><td>论文 §G.3</td></tr>
+    <tr><td>CI 半宽（TB-Sci / TB4 / OSW / ALE / AutoBench）</td><td class="num">9.1 / 7.3 / 5.1 / 3.9 / 2.5 pp</td><td>论文 §G.3</td></tr>
+    <tr><td>LOBO 分数优势范围</td><td class="num">+4.80 ~ +5.52 pp（全 p&lt;0.001）</td><td>论文 表 10</td></tr>
+    <tr><td>LOBO 成本降幅范围</td><td class="num">40.0% ~ 54.2%</td><td>论文 表 10</td></tr>
+    <tr><td>DiD：Claude / GPT-6 / 合并反转</td><td class="num">+13.7（p&lt;0.001）/ +8.3（p=0.052）/ <b>+11.0（p&lt;0.001）</b></td><td>论文 表 13</td></tr>
+    <tr><td>去自管理 TOST（ALE，±3 pp margin）</td><td class="num">90% CI [−2.0, +2.6] → 等价成立</td><td>论文 §G.4</td></tr>
+    <tr><td>bootstrap / permutation 规模</td><td class="num">20,000 次 CI / 50,000 次 p（seed 20261201）</td><td>论文 §G.1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>环境与社区（检索 2026-12-08）</h3>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>项</th><th class="num">值</th><th>出处</th></tr></thead>
+  <tbody>
+    <tr><td>GitHub stars / forks</td><td class="num">7,266 / 502</td><td>检索 GitHub API</td></tr>
+    <tr><td>仓库建立 / 最近提交</td><td class="num">2026-11-17 / 2026-12-08</td><td>检索 GitHub API</td></tr>
+    <tr><td>许可证 / 语言要求</td><td class="num">MIT / Python 3.10+（runtime 兼容 3.9）</td><td>代码 README / docstring</td></tr>
+    <tr><td>论文发布</td><td class="num">2026-12-01（v1）</td><td>arXiv</td></tr>
+  </tbody>
+</table>
+</div>
+
+<!-- ================= CODE MAP ================= -->
+<h2 id="code-map">代码 ↔ 论文对照</h2>
+<p>论文与开源代码一致性总体很高。下表标出所有我核对过的位置与<b>不对齐之处</b>。</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>论文里的说法</th><th>代码位置</th><th>核对结果</th></tr></thead>
+  <tbody>
+    <tr><td>~200 词 prompt，逐字见附录 B</td><td><code>src/freehand/prompt.md</code>；加载 <code>agent.py:918–920</code></td><td><b>一致</b>：实测 202 词，正文与占位符一致</td></tr>
+    <tr><td>单工具 <code>bash(command, timeout_s?)</code></td><td><code>agent.py:296–318</code>（<code>_tool_specs</code>）</td><td><b>基本一致</b>：发布版 <code>tool_specs()</code>（<code>agent.py:272–295</code>）额外追加必填 <code>description</code> 字段——这是交互产品的审批/日志 UX，评估 schema 不含它</td></tr>
+    <tr><td>默认 120 s，可设 1–86400 s</td><td><code>agent.py:1495–1502</code>；默认值定义 <code>agent.py:211</code></td><td><b>一致</b></td></tr>
+    <tr><td>超时杀进程</td><td><code>agent.py:1520–1547</code>：<code>start_new_session=True</code> + <code>os.killpg(pid, SIGKILL)</code></td><td><b>一致</b>，且比论文更细：杀的是整个进程组，防止子进程残留</td></tr>
+    <tr><td>transcript.json 可编辑，损坏则回滚</td><td>写盘 <code>agent.py:996–1005</code>；采纳 <code>1007–1047</code>；API 拒绝回滚 <code>1747–1758</code></td><td><b>一致</b>，两处细节论文未写：文件实际包一层 <code>{"items": [...]}</code>；本回合新增 items 强制保留在尾部</td></tr>
+    <tr><td>编辑在下一次调用时生效</td><td><code>agent.py:1716</code>（轮首）与 <code>1843</code>（mid-turn）各读一次</td><td><b>论文说得更简</b>：实际每轮读两次，bash 中途的编辑也会被采纳</td></tr>
+    <tr><td>无 threshold auto-compaction</td><td><code>runtime/compaction.py:13</code> <code>enabled: False</code></td><td><b>一致</b>；代码保留完整摘要模块，消融臂即用它以 90% 阈值开启</td></tr>
+    <tr><td>一行 status footer（附录 B 格式）</td><td><code>agent.py:1592–1597</code> <code>status_line()</code></td><td><b>一致</b>；benchmark 模式不显示 <code>/ &lt;window&gt;</code>（<code>docs/benchmarks.md</code>）</td></tr>
+    <tr><td>贴图看图不需要 vision 工具</td><td><code>agent.py:359–365</code> <code>image_part()</code>；prompt 指导</td><td><b>一致</b>；provider 差异（input_image / image block / image_url）由 prompt 占位符处理</td></tr>
+    <tr><td>不给 loop 加新组件</td><td><code>agent.py:1690–1870</code> <code>run_turn</code></td><td><b>一致</b>：主循环确实只有 call → digest → run tools → save；compaction/refusal/retry 都是异常分支</td></tr>
+    <tr><td>五 benchmark 评估</td><td><code>integrations/harbor.py</code>；<code>docs/benchmarks.md</code></td><td><b>一致</b>：adapter 固定非流式、无 prompt_cache_key、flat 价格、无 context window 显示</td></tr>
+    <tr><td>（隐含）评估版 == 发布版</td><td>—</td><td><b>不对齐</b>：发布版是完整交互产品（TUI / 桌面 / workbench / MCP / ACP / gitflow，<code>ui.py</code> 3,290 行），论文评估的是 <code>runtime/agent.py</code> 这个 headless 内核 + Harbor adapter；交互模式的 progress reminder、bash description、prompt_cache 均与评估不同</td></tr>
+  </tbody>
+  <caption>仓库版本：clone 自 main，HEAD <code>67dfee3</code>（2026-12-08），runtime <code>VERSION = "0.1.3"</code>。</caption>
+</table>
+</div>
+
+<!-- ================= CRITIQUE ================= -->
+<h2 id="critique">批判性评价与威胁效度</h2>
+<p>以下是我读完后认为评审者或后续工作应当追问的点。<span class="tag mine">我的分析</span> 除非另行标注。</p>
+
+<h3>1. OSWorld 的工具不对称：是压力测试还是不公平比较？</h3>
+<p>论文设定：五个 baseline 挂官方 GUI MCP + shell；Freehand 只有 bash。作者的辩护是「保持五 benchmark 统一配置」。两种解读都成立：</p>
+<ul>
+  <li><b>对 Freehand 不利的解读：</b>baseline 拿到了为 OSWorld 专门设计的结构化 GUI 接口（元素级 accessibility 信息、精确 click），这本该是它们的主场；Freehand 只能靠截图像素 + <code>pyautogui</code> 盲操，<b>即便如此还赢了 +7.9/+5.2 pp</b>——若给 Freehand 同样的 MCP 信息（通过 bash 读 accessibility tree），差距可能更大。</li>
+  <li><b>对 baseline 不利的解读：</b>第 ⑥ 站的轨迹显示，这些专用 GUI 工具恰恰把模型「锚定」在数百轮截图-点击循环里（Task 029/038 的 202/545 turns 失败）。<b>挂上 MCP 对这些模型可能是净负担</b>——也就是说 baseline 并非「多拿了好处」，而是「被多给了一件不合手的工具」。这正是论文论点本身，但把它当作实验事实时需要意识到：<b>「Freehand vs GUI-equipped harness」这个对比，测的是「bash 自主选择」与「预设 GUI 工具集」的差异，不是「无 MCP vs 有 MCP」的干净因果。</b></li>
+</ul>
+<p><b>干净的做法</b>（论文未做）：补一组 Freehand + 同款 GUI MCP 的 arm。如果 Freehand+MCP 仍赢 → 结论强化；如果输了 → 说明增益部分来自「卸掉不合手的工具」而非「交还决定」本身。</p>
+
+<h3>2. 交叉点未刻画，导致结论无法直接落地</h3>
+<p>低 tier 三模型 + frontier 三模型 = 6 个点，中间是空白。「我的模型（某 70B 开源 / 某中档 API 模型）该用哪个 harness」这个问题，论文答不了。而实践中大多数用户跑的不是 Opus 5.5 / GPT-6-astra。论文把这列为 future work 是诚实的，但也意味着<b>摘要级口号「the best harness is the one that decides the least」目前只在「最强档」被证实</b>。</p>
+
+<h3>3. 统计上：聚合显著 vs 单点不显著的张力</h3>
+<p>论文的跨 benchmark 分层检验很规范，但要清醒看到：<b>+5.1 pp 的 p&lt;0.001 主要由 AutomationBench（N=600, 2 轮）与 OSWorld/ALE（N≥105）贡献</b>；在真正「难且二值」的 TB4/TB-Science 上，多数单点比较并不显著（如 TB4 Astra vs Codex p=0.414）。换句话说：<b>「在小而难的 benchmark 上 Freehand 是否真的更强」这一最贴近直觉的问题，当前数据是「方向一致但证据不足」。</b>作者用 LOBO 和对抗性最强 baseline 检验缓解了这一点，但没有消除。</p>
+
+<h3>4. 成本记账的现实折扣与 cache 行为</h3>
+<p>统一 list price 保证了可比性，但两点值得注意：</p>
+<ul>
+  <li>Freehand 的 transcript 编辑会<b>破坏 prompt cache 前缀</b>，代价在编辑当轮以 cache miss 形式支付。论文用「后续每轮永久更小」论证净赚，并在 TB-Science Opus 上给了实证（−64% 输入 token）——但在<b>中等 horizon</b>（TB4, ALE）编辑率 23–40% 且编辑收益不明显时，这笔交换未必总是划算；消融显示 TB4 上 w/o 自管理成本 +7%（p=0.058 边缘）正是这个量级。</li>
+  <li>企业批处理价、cached token 占比、以及「工具输出全文存盘 + 模型按需重读」这种<b>把 token 成本换成磁盘 IO 与额外轮次</b>的策略，在不同定价模型下排名可能变化。论文用 flat list price 无法覆盖这种 sensitivity。</li>
+</ul>
+
+<h3>5. 提示词诱发假拒绝：一个被低估的发现</h3>
+<p>图 7d 是全文<b>最有冲击力的单点证据</b>：仅仅把 Codex 的 3,000+ 词 prompt 换进 Freehand 的 loop（无任何生安条款、接口完全不变），良性任务的首轮拒绝率从 0/10 变成 <b>10/10</b>。这说明 prompt 的「产品化护栏措辞」本身在制造 false positive——这不仅支持本文论点，也对所有「用长 prompt 做安全」的实践发出了警告。但它<b>只在 1 个任务上做了 10+10 次受控实验</b>；是否在更多 benign/borderline 任务上系统成立，尚无数据。</p>
+
+<h3>6. 安全模型的边界被推到容器层</h3>
+<p>移除 prompt-level 安全规则后，sandbox / 权限 / 凭证 scope 成为唯一防线。论文 Impact Statement 明确这是设计选择，README 也以 Alpha 警告「Freehand has no sandbox」。对研究评测（官方容器）这是干净的；对真实部署，<b>「harness 决定最少」与「环境强制最严」必须成对出现</b>——任何只学了前者的产品都是危险的。社区讨论（HN 评论「the only thing we should obsess with now is how to appropriately sandbox」）也聚焦于此。</p>
+
+<h3>7. 外部效度：评估版 ≠ 你安装的版本</h3>
+<p>如代码对照表末行所示，论文评的是 headless runtime 内核；PyPI 装到的是带 TUI/桌面/workbench 的完整产品，且交互模式默认开启 progress reminders、bash 带必填 description、开 prompt cache。用户若把「论文里 Freehand 更好」直接外推到「我用 freehand CLI 写代码更好」，中间隔着一整层未评估的产品行为。<b>建议</b>：后续工作应在 interactive 协议下重测，或由官方给出「评估配置 = 哪些 --ak」的完整清单（目前 <code>docs/benchmarks.md</code> 只给了 adapter 层的三条固定项）。</p>
+
+<div class="box">
+  <h4>总体评价</h4>
+  <p><b>强处：</b>问题定义干净（三轴决定论）、对照设计有层次（first-party / third-party / bash-only / 同 loop 消融 / 跨 tier）、统计方法规范且诚实报告了检验力边界、代码与论文一致度高、trajectory 级证据具体到调用数与美元。<br>
+  <b>弱处：</b>因果链在「A1+A2 为何提分」上主要靠消融 + 案例而非机制实验；OSWorld 工具不对称；交叉点空白；评估版与产品版 gap；单篇、单团队、未复现。<br>
+  <b>一句话：</b>这是一篇<b>范式主张（paradigm claim）配上扎实但非决定性的支持证据</b>的论文——它足以让你重新审视自家 harness 的每一行 preset，但不足以让你明天就把它们全删掉（除非你的模型确实在 frontier 档且跑在容器里）。</p>
+</div>
+
+<!-- ================= APPENDIX ================= -->
+<h2 id="appendix">附录要点导读</h2>
+<p>31 页里有 14 页是附录，按需读：</p>
+<div class="tblwrap">
+<table>
+  <thead><tr><th>附录</th><th>行号</th><th>讲什么</th><th>什么时候读</th></tr></thead>
+  <tbody>
+    <tr><td><b>A</b> Nine-Harness Mechanism Audit</td><td>L352–398</td><td>九个 harness 的 release、工具清单（含 Claude Code 22 个与 Codex 23 个入口的逐名列表）、A4（运行时执行控制）/A5（多 agent 编排）两个额外轴</td><td>想知道「审计怎么做的」「工具数怎么数出来的」</td></tr>
+    <tr><td><b>B</b> Freehand Specification</td><td>L399–421</td><td>prompt 逐字全文、bash schema 与执行语义、transcript 编辑协议（含 mid-turn、cache 权衡、回滚）</td><td><b>想复现 Freehand 必读</b></td></tr>
+    <tr><td><b>C</b> Experimental Setup</td><td>L422–454</td><td>钉死的版本号（表 4）、container/VM 与 Harbor 0.22.0、统一价格表、净时间定义</td><td>想核对基线版本是否过时</td></tr>
+    <tr><td><b>D</b> Complete Per-Round Results</td><td>L455–539</td><td>表 5：175 轮逐轮分数/成本/时间/输入 token；AutomationBench partial credit</td><td>想看方差、找异常轮</td></tr>
+    <tr><td><b>E</b> Controlled Ablations &amp; Scale</td><td>L540–601</td><td>消融臂的精确实现（w/o 自管理怎么改 prompt、+Codex 怎么换工具）、表 6/7</td><td><b>想做同类消融必读</b></td></tr>
+    <tr><td><b>F</b> Trajectory Statistics</td><td>L602–641</td><td>表 8（编辑率全表）+ 三个失败机制的归纳</td><td>想写 behavior analysis</td></tr>
+    <tr><td><b>G</b> Statistical Significance（7 个小节）</td><td>L642–875</td><td>配对设计、两层 bootstrap、sign-flip permutation、Holm、TOST、DiD；表 9–13</td><td><b>评审/复现必读</b>；也是本报告统计数字的全部来源</td></tr>
+    <tr><td><b>H</b> Runtime Accounting &amp; Lockstep</td><td>L876–962</td><td>归一化公式与自洽性检查；5 路 lockstep 设计与表 14/15</td><td>质疑「跑得快」时读</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>A4 / A5：审计中另外两个轴（论文未消融）</h3>
+<p>附录 A 指出，即使 prompt 与工具 schema 固定，harness 还会在两个轴上干预：<b>A4 运行时执行控制</b>（格式错误重试、loop 检测、stop hook、turn/成本上限——如 Gemini CLI 从第 30 轮起的自适应 LLM loop checker）与 <b>A5 多 agent 编排</b>（子 agent 生命周期、隔离历史、Aider 的 architect→editor 双模型）。Freehand 保留了 A4 的<b>预算上限</b>（max_turns / max_cost 可配）但没有 loop 检测/提醒；A5 在评估版中不存在（协作工具是 Codex prompt+tools 消融臂的一部分）。<b>这两个轴没有被独立消融</b>——即「Freehand 的优势里有多少来自『没有 loop detector / 没有子 agent』」是未知的。</p>
+
+<h3>三个消融臂的精确配方（附录 E）</h3>
+<ul>
+  <li><b>Freehand (w/o Self-Management)</b>：从 prompt 删掉 transcript 段与 status footer（剩 80 词非指令 prompt + bash），加一个最小 <code>view_image</code> helper 以保住多模态检查能力，开启 Codex 式 90% 窗口 LLM 自动摘要。</li>
+  <li><b>Freehand (+Codex Prompt+Tools)</b>：保留 Freehand 的执行循环与 transcript 自管理（不开阈值压缩），但把 prompt 换成 Codex 完整 GPT-6 system prompt，把工具换成 Codex custom-provider 的 22 入口（<code>apply_patch</code>、有状态 PTY <code>exec_command</code>/<code>write_stdin</code>、goal tracking、<code>view_image</code>、<code>collaboration.*</code> 子 agent——子 agent 用 child Freehand worker 实现，成本并入父任务）。</li>
+  <li><b>mini-swe-agent</b>：独立 runner，仅作外部对照（存在 runner 差异混杂，所以论文另做了同 loop 内的 +Codex 臂来干净归因）。</li>
+</ul>
+
+<!-- ================= LINKS ================= -->
+<h2 id="links">延伸阅读与链接</h2>
+<h3>论文与代码</h3>
+<ul>
+  <li>arXiv：<a href="https://arxiv.org/abs/2612.02442">arxiv.org/abs/2612.02442</a> · HTML：<a href="https://arxiv.org/html/2612.02442">arxiv.org/html/2612.02442</a></li>
+  <li>代码：<a href="https://github.com/microsoft/FreeHand">github.com/microsoft/FreeHand</a>（MIT，PyPI <code>freehand-ai</code>）</li>
+  <li>项目页：<a href="https://microsoft.github.io/FreeHand/">microsoft.github.io/FreeHand</a></li>
+</ul>
+
+<h3>论文中被评测 / 被引用的关键对象</h3>
+<ul>
+  <li>OpenAI Codex CLI：<a href="https://github.com/openai/codex">github.com/openai/codex</a> · Claude Code（官方发行版）· Gemini CLI：<a href="https://github.com/google-gemini/gemini-cli">github.com/google-gemini/gemini-cli</a></li>
+  <li>OpenCode：<a href="https://github.com/anomalyco/opencode">github.com/anomalyco/opencode</a> · DeepSeek Harness：<a href="https://github.com/deepseek-ai/deepseek-harness">github.com/deepseek-ai/deepseek-harness</a> · mini-swe-agent：<a href="https://github.com/SWE-agent/mini-swe-agent">github.com/SWE-agent/mini-swe-agent</a></li>
+  <li>Benchmarks：Terminal-Bench 4 · Terminal-Bench Science（<a href="https://github.com/harbor-framework/terminal-bench-science">harbor-framework/terminal-bench-science</a>）· Agents' Last Exam · OSWorld 2.1 · AutomationBench（均由 Harbor / 官方 runner 驱动）</li>
+  <li>理论锚点：Sutton, <i>The Bitter Lesson</i> (2019)；Yao et al., ReAct (2023)</li>
+</ul>
+
+<h3>检索到的第三方解读（2026-12-08）</h3>
+<ul>
+  <li>Hacker News：<a href="https://news.ycombinator.com/item?id=50770612">item 50770612</a>（2026-12-03）、<a href="https://news.ycombinator.com/item?id=50777533">item 50777533</a>（2026-12-05）</li>
+  <li>日文机制拆解：Zenn《Freehand はなぜ単一の bash で動くのか：Agent の実行制御を分解する》<a href="https://zenn.dev/ai_practitioner/articles/3b44b3a1450250">zenn.dev/.../3b44b3a1450250</a></li>
+  <li>英文评测文：DVNC《Microsoft Freehand review: one bash tool, cost and limits》<a href="https://dvnc.dev/blog/freehand">dvnc.dev/blog/freehand</a></li>
+  <li>中文拆解：检索命中繁中博客《Freehand 0.1 讓模型自己改磁碟上的 transcript.json 來管上下文，沒有 sandbox 也沒有核准提示：只讀文件的拆解》</li>
+</ul>
+
+<footer>
+  <p><b>关于本报告：</b>由精读 skill 六站框架生成（本篇按无训练论文改编 ③④ 两站）。事实来源区分三类并标注：<span class="tag paper">论文</span> paper.tex / 图表原文 · <span class="tag code">代码</span> 开源仓库逐行核对 · <span class="tag web">检索</span> 2026-12-08 网络信息 · <span class="tag mine">我的分析</span> 推测与评价。论文未写的不编；图 7c 的「回合 1–3」中工具调用的具体命令文本为<b>示意</b>（结构与参数真实，出自论文与代码），已在文中标明。</p>
+  <p> Agent Skill: <a href="https://github.com/skJack/kelip-paper-reading">kelip-paper-reading</a></p>
+ 
+</footer>
+
+</div><!-- /.wrap -->
+</body>
+</html>

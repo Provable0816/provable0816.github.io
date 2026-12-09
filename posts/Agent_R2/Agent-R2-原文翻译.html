@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent-R² 原文翻译版 · arXiv:2611.08219</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']],
+    packages: {'[+]': ['ams','bmatrix','cases','color']},
+    processEscapes: true
+  },
+  chtml: { scale: 1.0 },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{
+  --bg:#ffffff;--fg:#16181d;--muted:#5b6472;--card:#f6f8fb;--line:#e2e8f0;
+  --accent:#2563eb;--en:#334155;--zh:#16181d;--mark:#fef3c7;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--card:#1e293b;--line:#334155;
+    --accent:#60a5fa;--en:#cbd5e1;--zh:#f1f5f9;--mark:#78350f;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.9}
+.wrap{max-width:980px;margin:0 auto;padding:24px 20px 80px}
+header.hero{border-bottom:3px solid var(--accent);padding:28px 0 20px;margin-bottom:24px}
+header.hero h1{margin:0 0 6px;font-size:1.8rem;line-height:1.35}
+header.hero .sub{color:var(--muted);margin:0 0 12px;font-size:1rem}
+.notice{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.9rem;margin:0 0 18px}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 0 30px}
+nav.toc h2{margin:0 0 8px;font-size:.95rem;color:var(--accent)}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:.92rem}
+nav.toc li{margin:2px 0;break-inside:avoid}
+nav.toc a{color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--line)}
+nav.toc a:hover{color:var(--accent)}
+section{margin:0 0 40px}
+h2.sec{font-size:1.4rem;margin:0 0 16px;padding:9px 15px;border-left:6px solid var(--accent);
+  background:linear-gradient(90deg,var(--card),transparent);border-radius:0 8px 8px 0}
+h3{font-size:1.12rem;margin:24px 0 10px;color:var(--accent)}
+h4{font-size:1rem;margin:18px 0 8px}
+p{margin:9px 0}
+ul,ol{margin:8px 0 12px;padding-left:24px}
+li{margin:4px 0}
+.pair{margin:14px 0}
+.en{
+  background:var(--card);border-left:4px solid #94a3b8;border-radius:0 8px 8px 0;
+  padding:10px 14px;color:var(--en);font-family:Georgia,"Times New Roman",serif;
+  font-size:.95rem;line-height:1.75;margin:0 0 2px;
+}
+.zh{
+  border-left:4px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:10px 14px;color:var(--zh);margin:0;
+}
+.tag{
+  display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:99px;
+  margin-right:8px;vertical-align:1px;color:#fff;background:#64748b;
+}
+.tag.zh-tag{background:var(--accent)}
+.tag.cap{background:#0f766e}
+.formula-box{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:12px 16px;margin:14px 0;overflow-x:auto;text-align:center}
+.formula-box .lbl{display:block;text-align:left;font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:700}
+figure{margin:20px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center}
+figure img{max-width:100%;height:auto;border-radius:6px;background:#fff}
+figcaption{text-align:left;font-size:.86rem;margin-top:10px;line-height:1.65;border-top:1px dashed var(--line);padding-top:8px}
+figcaption .en-cap{color:var(--en);font-family:Georgia,serif}
+figcaption .zh-cap{color:var(--fg);display:block;margin-top:6px}
+.table-scroll{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:560px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--card);font-weight:700}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+tr:last-child td{border-bottom:none}
+tr.group td{background:var(--card);font-style:italic;font-weight:700;text-align:left}
+tr.ours td{font-weight:700;background:rgba(37,99,235,.07)}
+code{font-family:"Cascadia Code","JetBrains Mono",Consolas,monospace;font-size:.87em;
+  background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.84rem;line-height:1.6}
+pre code{background:none;border:none;padding:0;color:inherit;font-size:1em}
+pre.zh-code{background:#1e3a5f;color:#e0f2fe}
+.small{font-size:.84rem;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){nav.toc ol{columns:1}.two-col{grid-template-columns:1fr}header.hero h1{font-size:1.4rem}}
+footer{margin-top:46px;padding-top:18px;border-top:2px solid var(--line);font-size:.84rem;color:var(--muted);text-align:center}
+@media print{
+  body{font-size:10.5pt}
+  nav.toc{break-after:page}
+  .pair,figure,table{break-inside:avoid}
+  .table-scroll{overflow:visible}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Agent-R² 原文翻译版</h1>
+  <p class="sub">Agent-R²: Scaling Agents for Realistic Productivity Work via Real-Source Data Synthesis · arXiv:2611.08219v1</p>
+  <div class="notice">
+    <b>阅读方式</b>：每段先给英文原文（灰色底、衬线体），紧接着给简体中文翻译（蓝色左边线）。公式统一用 LaTeX（MathJax 渲染），图表保留原图并附中英双语图注。翻译力求忠实原文，不添加原文没有的解读；专业术语保留英文并在首次出现时给出中文。
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#abs">摘要 Abstract</a></li>
+    <li><a href="#s1">1 引言 Introduction</a></li>
+    <li><a href="#s2">2 问题形式化 Problem Formulation</a></li>
+    <li><a href="#s3">3 数据合成 Data Synthesis</a></li>
+    <li><a href="#s4">4 实验 Experiment</a></li>
+    <li><a href="#s5">5 相关工作 Related Work</a></li>
+    <li><a href="#s6">6 结论 Conclusion</a></li>
+    <li><a href="#appA">附录 A 模型配置与训练细节</a></li>
+    <li><a href="#appB">附录 B 附加结果</a></li>
+    <li><a href="#appC">附录 C Shortcut 指标定义</a></li>
+    <li><a href="#appD">附录 D 去污染审计</a></li>
+    <li><a href="#appE">附录 E 数据细节</a></li>
+    <li><a href="#appF">附录 F 提示词</a></li>
+    <li><a href="#appG">附录 G 种子任务示例：律师</a></li>
+    <li><a href="#appH">附录 H 生成示例</a></li>
+  </ol>
+</nav>
+
+<!-- ================= ABSTRACT ================= -->
+<section id="abs">
+  <h2 class="sec">摘要 Abstract</h2>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Large language models have made rapid progress in agentic reasoning and tool use, raising expectations for agents that can take over realistic productivity work from humans. However, current agents still struggle to finish such tasks, where success requires following long-horizon professional workflows, understanding heterogeneous file contexts, and producing usable deliverables under fine-grained requirements. A key bottleneck is the lack of scalable post-training data that reflects real work intent, authentic file environments, and deliverable-level evaluation. To close this gap, we introduce Agent-R<sup>2</sup>, a <b>real</b>-source data synthesis framework that scales training data for <b>realistic</b> productivity work. Instead of relying on manually specified workflows or LLM-generated files, Agent-R<sup>2</sup> grounds synthesis throughout the pipeline in real occupational seeds, corpus-derived workflow evidence, and authentic web-sourced files. From 10k web-corpus candidates, Agent-R<sup>2</sup> distills 4k task instances that pair real multi-format attachments with fine-grained, deliverable-level rubrics. On this data, we train Agent-R<sup>2</sup>-4B via supervised fine-tuning and rubric-based reinforcement learning, improving both end-to-end productivity performance and file-grounded reasoning. Trained on only 4k instances, Agent-R<sup>2</sup>-4B surpasses Qwen3-235B-A22B-Thinking-2507 on both GDPval (51.0% vs. 48.0%) and OfficeQA (14.8% vs. 13.8%). Further analysis shows that Agent-R<sup>2</sup> mitigates <i>shortcut behavior</i>, where agents produce superficially plausible deliverables before sufficiently grounding, constructing, or verifying them, while promoting sustained exploration.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>大语言模型在 agentic reasoning（智能体推理）与 tool use（工具使用）方面进展迅速，人们因此期待智能体能够从人类手中接管真实的生产力工作（realistic productivity work）。然而，当前的智能体仍然难以完成这类任务：要取得成功，必须遵循长周期的专业工作流（long-horizon professional workflows）、理解异构的文件上下文，并在细粒度要求下产出可用的交付物（deliverables）。一个关键瓶颈在于，缺乏可扩展的 post-training（后训练）数据——这类数据需要同时反映真实的工作意图、真实的文件环境以及交付物级别的评测。为弥补这一缺口，我们提出 Agent-R<sup>2</sup>，一个以<b>真实来源（real-source）</b>为基础的数据合成框架，用于扩展面向<b>真实（realistic）</b>生产力工作的训练数据。Agent-R<sup>2</sup> 不依赖人工指定的工作流或由 LLM 生成的文件，而是让整条合成流水线接地于三类真实来源：真实的职业种子（occupational seeds）、由语料推出的 workflow 证据、以及从网络检索到的真实文件。从 1 万条网页语料候选出发，Agent-R<sup>2</sup> 蒸馏出 4 千条任务实例，每条实例都将真实的多格式附件与细粒度、交付物级别的 rubric（评分细则）配对。在该数据上，我们通过 supervised fine-tuning（监督微调，SFT）与 rubric-based reinforcement learning（基于评分细则的强化学习）训练出 Agent-R<sup>2</sup>-4B，同时提升了端到端的生产力表现与文件接地推理（file-grounded reasoning）能力。仅用 4 千条实例训练，Agent-R<sup>2</sup>-4B 在 GDPval（51.0% 对 48.0%）和 OfficeQA（14.8% 对 13.8%）上均超越了 Qwen3-235B-A22B-Thinking-2507。进一步分析表明，Agent-R<sup>2</sup> 能缓解 <i>shortcut behavior</i>（捷径行为，即智能体在充分接地、构建或验证之前就产出表面上合理的交付物），同时促进持续探索（sustained exploration）。</p>
+  </div>
+</section>
+
+<!-- ================= 1 INTRODUCTION ================= -->
+<section id="s1">
+  <h2 class="sec">1 引言 Introduction</h2>
+
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Large language models have made remarkable progress in agentic reasoning and tool use, enabling agents to plan, interact with environments, and solve increasingly open-ended tasks [ReAct, Toolformer, WebArena]. These advances raise the expectation that agents can take over <i>realistic productivity work</i> from humans. Such work is <b>economically valuable but demanding</b>: it involves long-horizon professional workflows, where agents must understand professional contexts, gather and integrate evidence from heterogeneous digital artifacts, invoke the necessary tools, and ultimately deliver usable work products such as analytical reports, spreadsheets, presentations, and structured documents.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>大语言模型在 agentic reasoning 与 tool use 方面取得了显著进展，使智能体能够规划、与环境交互，并解决日益开放式的任务。这些进展让人们期待智能体能够从人类手中接管<i>真实的生产力工作</i>。这类工作<b>具有经济价值但要求苛刻</b>：它涉及长周期的专业工作流，智能体必须理解专业语境、从异构的数字产物中收集并整合证据、调用必要的工具，最终交付可用的工作成果，例如分析报告、电子表格、演示文稿和结构化文档。</p>
+  </div>
+
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>However, current agents still fall short on such work. First, real professional workflows involve interdependent steps, implicit domain conventions, and evolving intermediate states, so models miss critical operations or fail to adapt based on feedback. Second, real file contexts are heterogeneous and messy: models must integrate evidence across artifacts with different formats, layouts, and levels of completeness, and often misread content or overlook cross-file dependencies. Third, real deliverables must satisfy fine-grained requirements over factual consistency, evidence coverage, structure, formatting, and practical usability; producing an output file is not the same as meeting deliverable standards. Mastering all three demands at once is precisely what current training data fails to teach.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>然而，当前的智能体在这类工作上仍然力不从心。第一，真实的专业工作流包含相互依赖的步骤、隐性的领域约定以及不断演化的中间状态，因此模型会遗漏关键操作，或无法根据反馈做出调整。第二，真实的文件上下文异构而杂乱：模型必须跨格式、跨版式、完整程度不一的多个产物整合证据，却常常读错内容或忽略跨文件依赖。第三，真实的交付物必须在事实一致性、证据覆盖、结构、格式和实际可用性上满足细粒度要求；产出一个文件并不等于达到交付标准。而同时掌握这三项要求，恰恰是当前训练数据未能教会模型的。</p>
+  </div>
+
+  <figure>
+    <img src="figures/fig-01.png" alt="Figure 1">
+    <figcaption>
+      <span class="tag cap">图 1 · Figure 1</span>
+      <span class="en-cap">GDPval Pass@1 comparison. Agent-R<sup>2</sup>-4B improves the Qwen3-4B-Thinking base model by 18.6 points and surpasses several larger open-source baselines.</span>
+      <span class="zh-cap"><b>中文</b>：GDPval Pass@1 对比。Agent-R<sup>2</sup>-4B 相比底座模型 Qwen3-4B-Thinking 提升 18.6 个百分点，并超越了若干更大的开源基线。</span>
+    </figcaption>
+  </figure>
+
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Existing training data targets these capabilities only in isolation: instruction following [WizardLM, Recast], multidisciplinary reasoning [DESIGNER], document-grounded question answering [SlideVQA, DocDanceR], or generation of a single deliverable type such as presentations and spreadsheets [PPTAgent, DeepPresenter, SpreadsheetRL]. While effective in their respective settings, these data sources do not provide end-to-end supervision that jointly covers real work objectives, cross-file evidence, professional workflow execution, and deliverable constraints. <b>What is missing, we argue, is not more data but data that reflects real work: real intents, authentic files, and deliverable-level standards.</b></p>
+    <p class="zh"><span class="tag zh-tag">译</span>现有的训练数据只孤立地针对这些能力：指令遵循、多学科推理、基于文档的问答，或单一类型交付物的生成（如演示文稿和电子表格）。这些数据在各自的场景中固然有效，却无法提供端到端的监督，无法同时覆盖真实工作目标、跨文件证据、专业工作流执行与交付物约束。<b>我们认为，缺的不是更多数据，而是反映真实工作的数据：真实的意图、真实的文件、交付物级的标准。</b></p>
+  </div>
+
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Such data is hard to fabricate: manually authored workflows do not scale, and LLM-generated files lack the layouts, gaps, and cross-file references of real documents. To address this data bottleneck, we introduce Agent-R<sup>2</sup>, a <i>real-source</i> data synthesis framework that grounds every stage of synthesis in real sources through a three-stage pipeline. First, rather than relying on manually authored workflows as in recent benchmark construction [GDPval, AgentIFoneDay], Agent-R<sup>2</sup> <b>mines file-oriented workflow blueprints</b> from web corpora using occupational activity seeds, improving both realism and scalability. Second, it <b>searches for and verifies public files</b> that support each workflow, retaining the heterogeneous formats, layouts, incomplete structures, and cross-file dependencies of realistic digital work. Third, it <b>synthesizes user instructions and fine-grained rubrics</b> from the verified workflow-file contexts: the instructions require complex deliverables involving evidence gathering, reasoning, file operations, and artifact construction, while the rubrics specify detailed criteria for evidence grounding, analytical correctness, and deliverable quality. Starting from 10k web-corpus candidates, Agent-R<sup>2</sup> produces <b>4k high-quality training instances</b>.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>这类数据很难凭空伪造：人工撰写的 workflow 无法扩展，而 LLM 生成的文件又缺少真实文档的版式、缺口和跨文件引用。为解决这一数据瓶颈，我们提出 Agent-R<sup>2</sup>——一个<i>真实来源（real-source）</i>的数据合成框架，通过三阶段流水线让合成的每个阶段都接地于真实来源。第一，不同于近期 benchmark 构建中依赖人工编写 workflow 的做法，Agent-R<sup>2</sup> 利用职业活动种子，从网页语料中<b>挖掘面向文件的 workflow 蓝图（file-oriented workflow blueprints）</b>，同时提升了真实性与可扩展性。第二，它<b>搜索并验证支撑每个 workflow 的公开文件</b>，保留真实数字工作中异构的格式、版式、不完整结构和跨文件依赖。第三，它<b>从已验证的 workflow–文件上下文中合成用户指令和细粒度 rubric</b>：指令要求涉及证据收集、推理、文件操作与产物构建的复杂交付物，而 rubric 则为证据接地、分析正确性和交付质量规定详细判据。从 1 万条网页语料候选出发，Agent-R<sup>2</sup> 产出 <b>4 千条高质量训练实例</b>。</p>
+  </div>
+
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We train Agent-R<sup>2</sup>-4B on the synthesized data using supervised fine-tuning followed by rubric-based reinforcement learning. The reinforcement learning stage optimizes the model in the persistent sandbox with outcome rewards: each generated deliverable is evaluated against its fine-grained rubric, which encourages the model to satisfy evidence, reasoning, and artifact-quality requirements rather than merely produce an output file. Trained on only 4k synthesized instances, Agent-R<sup>2</sup>-4B reaches <b>51.0%</b> Pass@1 on the full GDPval set (Figure 1), improving the base model by <b>18.6 points</b> and surpassing Qwen3-235B-A22B-Thinking-2507 (48.0%) and Qwen3-VL-235B-A22B-Thinking (49.7%).</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们在合成数据上先进行监督微调，再进行 rubric-based RL 来训练 Agent-R<sup>2</sup>-4B。RL 阶段在持久化 sandbox（沙盒）中用 outcome reward（结果奖励）优化模型：每个生成的交付物都要对照其细粒度 rubric 接受评测，这促使模型去满足证据、推理与产物质量方面的要求，而不是仅仅产出一个文件。仅用 4 千条合成实例训练，Agent-R<sup>2</sup>-4B 在完整 GDPval 集上取得 <b>51.0%</b> 的 Pass@1（图 1），比底座模型提升 <b>18.6 个百分点</b>，并超越 Qwen3-235B-A22B-Thinking-2507（48.0%）与 Qwen3-VL-235B-A22B-Thinking（49.7%）。</p>
+  </div>
+
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The gains transfer to document-grounded reasoning on OfficeQA: Agent-R<sup>2</sup>-4B improves the base model from 2.2% to 14.8% Pass@1 and again surpasses Qwen3-235B-A22B-Thinking-2507 (13.8%). Behavioral analysis further shows that training on rubric-scored real-source data mitigates <i>shortcut behavior</i>, a general failure mode where agents emit superficially plausible deliverables before sufficiently grounding, constructing, or verifying them, while promoting sustained exploration.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>这一增益可以迁移到 OfficeQA 上的文档接地推理：Agent-R<sup>2</sup>-4B 将底座模型的 Pass@1 从 2.2% 提升到 14.8%，并再次超越 Qwen3-235B-A22B-Thinking-2507（13.8%）。行为分析进一步表明，在经 rubric 评分的真实来源数据上训练能够缓解 <i>shortcut behavior</i>——这是一种普遍的失败模式，即智能体在充分接地、构建或验证之前就输出表面上合理的交付物——同时促进持续探索。</p>
+  </div>
+
+  <h3>贡献 Contributions</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Our contributions are summarized as follows:</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们的贡献总结如下：</p>
+  </div>
+  <ol>
+    <li class="pair"><p class="en">We introduce Agent-R<sup>2</sup>, a data synthesis framework that grounds workflow extraction, file collection, and instruction-rubric synthesis in real sources, scaling training data for realistic productivity work.</p><p class="zh">我们提出 Agent-R<sup>2</sup>，一个将 workflow 提取、文件收集以及指令–rubric 合成全部接地于真实来源的数据合成框架，用以扩展面向真实生产力工作的训练数据。</p></li>
+    <li class="pair"><p class="en">We synthesize <b>4k</b> high-quality productivity-work instances with authentic multi-format attachments and fine-grained rubrics, and train Agent-R<sup>2</sup>-4B with SFT and rubric-based RL.</p><p class="zh">我们合成了 <b>4 千条</b>高质量生产力工作实例，配有真实的多格式附件与细粒度 rubric，并用 SFT 与 rubric-based RL 训练出 Agent-R<sup>2</sup>-4B。</p></li>
+    <li class="pair"><p class="en">Agent-R<sup>2</sup>-4B surpasses Qwen3-235B-A22B-Thinking-2507 on GDPval and OfficeQA; further analysis indicates that the training mitigates <i>shortcut behavior</i> while promoting sustained exploration.</p><p class="zh">Agent-R<sup>2</sup>-4B 在 GDPval 与 OfficeQA 上超越 Qwen3-235B-A22B-Thinking-2507；进一步分析表明，该训练在缓解 <i>shortcut behavior</i> 的同时促进了持续探索。</p></li>
+  </ol>
+</section>
+
+<!-- ================= 2 PROBLEM FORMULATION ================= -->
+<section id="s2">
+  <h2 class="sec">2 问题形式化 Problem Formulation</h2>
+
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We study realistic productivity tasks, in which an agent must carry out long-horizon professional work in a sandbox environment with general tools, heterogeneous input files, and deliverable-level requirements.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们研究真实的生产力任务：智能体必须在一个配备通用工具、异构输入文件和交付物级要求的 sandbox 环境中完成长周期的专业工作。</p>
+  </div>
+
+  <h3>任务 Task</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>A task instance is denoted as</p>
+    <p class="zh"><span class="tag zh-tag">译</span>一个任务实例记为</p>
+  </div>
+  <div class="formula-box"><span class="lbl">式 (1)</span>\[ x=(I,\mathcal{F}_{a},\mathcal{F}_{r},\mathcal{R}), \]</div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>where <i>I</i> is the user instruction, 𝓕<sub>a</sub> is the attachment set available during solving, 𝓕<sub>r</sub> is an optional reference set used only for evaluation, and 𝓡 is the task-specific rubric. When no reference files are provided, 𝓕<sub>r</sub>=∅. The instruction <i>I</i> specifies the required deliverables, which the agent produces as a set of generated files 𝓕<sub>d</sub>.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>其中 <i>I</i> 是用户指令，𝓕<sub>a</sub> 是解题过程中可用的附件集合，𝓕<sub>r</sub> 是可选的、仅供评测使用的参考集合，𝓡 是该任务专属的 rubric。当不提供参考文件时，𝓕<sub>r</sub>=∅。指令 <i>I</i> 指明所要求的交付物，智能体将其作为一组生成文件 𝓕<sub>d</sub> 产出。</p>
+  </div>
+
+  <h3>环境 Environment</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Both solving and evaluation use a persistent sandbox environment</p>
+    <p class="zh"><span class="tag zh-tag">译</span>求解与评测都使用一个持久化的 sandbox 环境</p>
+  </div>
+  <div class="formula-box"><span class="lbl">式 (2)</span>\[ \mathcal{E}=(\mathcal{S},\mathcal{T},\delta,\Omega), \]</div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>where 𝒮 is the state space, 𝒯 is the tool set, δ is the transition function, and Ω is the observation function. The tool set is</p>
+    <p class="zh"><span class="tag zh-tag">译</span>其中 𝒮 是状态空间，𝒯 是工具集，δ 是转移函数，Ω 是观察函数。工具集为</p>
+  </div>
+  <div class="formula-box"><span class="lbl">式 (3)</span>\[ \mathcal{T}=\{\textit{bash},\textit{web\_search},\textit{web\_fetch},\textit{view\_image}\}. \]</div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The <i>bash</i> tool executes shell commands and file operations inside the sandbox. The <i>web_search</i> and <i>web_fetch</i> tools are used to locate relevant webpages and retrieve the content of a specified webpage, respectively. The <i>view_image</i> tool provides visual access to images or rendered file pages, and its return depends on whether the solver has multimodal capability. If so, the visual observation is returned directly; otherwise, the tool requires a textual visual query <i>q</i> and invokes an auxiliary vision policy π<sub>v</sub> to return the result:</p>
+    <p class="zh"><span class="tag zh-tag">译</span><i>bash</i> 工具在 sandbox 内执行 shell 命令与文件操作。<i>web_search</i> 与 <i>web_fetch</i> 工具分别用于定位相关网页和抓取指定网页的内容。<i>view_image</i> 工具提供对图像或已渲染文件页面的视觉访问，其返回内容取决于求解器是否具备多模态能力。若具备，则直接返回视觉观察；否则，该工具需要一个文本化的视觉问题 <i>q</i>，并调用一个辅助视觉策略（auxiliary vision policy）π<sub>v</sub> 来返回结果：</p>
+  </div>
+  <div class="formula-box"><span class="lbl">式 (4)</span>\[ o^{v} = \left\{ \begin{array}{ll} m, &amp; \mbox{with multimodal capability},\\ \pi_{v}(m,q), &amp; \mbox{without multimodal capability}, \end{array} \right. \]</div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>where <i>o<sup>v</sup></i> denotes the tool's return, <i>m</i> is an image, and <i>q</i> is the textual visual query used only when an auxiliary vision policy is needed.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>其中 <i>o<sup>v</sup></i> 表示工具的返回值，<i>m</i> 是图像，<i>q</i> 是仅在需要辅助视觉策略时才使用的文本化视觉问题。</p>
+  </div>
+
+  <h3>求解与评测 Solving and Evaluation</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>During solving, the sandbox is initialized with the attachment files 𝓕<sub>a</sub>. The solver's goal is to generate the deliverable files 𝓕<sub>d</sub> requested by <i>I</i>. At turn <i>t</i>, the solver receives an observation, produces an action conditioned on the instruction and the interaction history, and the environment transitions accordingly:</p>
+    <p class="zh"><span class="tag zh-tag">译</span>在求解过程中，sandbox 用附件文件 𝓕<sub>a</sub> 初始化。求解器的目标是生成 <i>I</i> 所要求的交付物文件 𝓕<sub>d</sub>。在第 <i>t</i> 轮，求解器接收一个观察，基于指令与交互历史产生一个动作，环境随之发生转移：</p>
+  </div>
+  <div class="formula-box"><span class="lbl">式 (5)</span>\[ o_t=\Omega(s_t), \quad a_t\sim\pi_s(\cdot\mid I, o_{\le t}, a_{\lt t}), \quad s_{t+1}=\delta(s_t,a_t). \]</div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Evaluation uses a separate sandbox initialized with the generated deliverable files 𝓕<sub>d</sub> and, when available, the reference files 𝓕<sub>r</sub>. The evaluator policy π<sub>e</sub> interacts with 𝓔 to judge the deliverables under the rubric 𝓡 and outputs the final score.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>评测使用另一个独立的 sandbox，用生成的交付物文件 𝓕<sub>d</sub> 以及（若存在）参考文件 𝓕<sub>r</sub> 初始化。评测策略（evaluator policy）π<sub>e</sub> 与 𝓔 交互，在 rubric 𝓡 下评判交付物，并输出最终分数。</p>
+  </div>
+</section>
+
+<!-- ================= 3 DATA SYNTHESIS ================= -->
+<section id="s3">
+  <h2 class="sec">3 数据合成 Data Synthesis</h2>
+
+  <h3>3.1 流水线 Pipeline</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>In this section, we detail the data synthesis pipeline of Agent-R<sup>2</sup>. The overall pipeline is illustrated in Figure 2. The prompts used in each stage are provided in the supplementary material.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>本节详细介绍 Agent-R<sup>2</sup> 的数据合成流水线。整体流水线如图 2 所示。各阶段所用的提示词（prompts）在补充材料中给出。</p>
+  </div>
+
+  <figure>
+    <img src="figures/fig-02.png" alt="Figure 2">
+    <figcaption>
+      <span class="tag cap">图 2 · Figure 2</span>
+      <span class="en-cap">Agent-R<sup>2</sup> data synthesis pipeline. The framework extracts file-oriented workflow blueprints from real web-corpus evidence, retrieves and verifies public attachments, and synthesizes instructions, rubrics, and references in sandbox.</span>
+      <span class="zh-cap"><b>中文</b>：Agent-R<sup>2</sup> 数据合成流水线。该框架从真实的网页语料证据中提取面向文件的 workflow 蓝图，检索并验证公开附件，然后在 sandbox 中合成指令、rubric 与参考文件。</span>
+    </figcaption>
+  </figure>
+
+  <h4>Workflow 提取 Workflow Extraction</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Prior work observes that raw web text can encode implicit tool-use workflows. Inspired by this observation, we further treat web corpora as a natural source of workflow evidence for realistic productivity work and focus on file-oriented workflows, where completing the work requires locating, reading, editing, or producing file artifacts. By leveraging broad web corpora, Agent-R<sup>2</sup> enables scalable workflow construction and avoids the limited scalability of manually curated workflows. We begin with a web corpus 𝒞 and occupational activity seeds 𝒢. These seeds can be drawn from different occupational resources; in this work, we use seeds from O*NET. For the web corpus, we use samples from the DLR-Web dataset used by DESIGNER, which are filtered from FineFineWeb. Each segment has corpus-provided discipline metadata, which we map to an occupational category to select the corresponding seeds from 𝒢. For each segment, we perform workflow extraction under two filtering criteria: workflow filtering and file-oriented filtering. A segment that satisfies both criteria is converted into a workflow blueprint, information dependencies, required file types, and expected outputs, where the extraction is performed by Qwen3.6-Plus as the synthesis model π<sub>syn</sub>:</p>
+    <p class="zh"><span class="tag zh-tag">译</span>已有工作观察到，原始网页文本中可以隐含地编码工具使用流程（tool-use workflows）。受此启发，我们进一步把网页语料视为真实生产力工作中 workflow 证据的天然来源，并聚焦于“面向文件的 workflow”——即完成工作需要定位、阅读、编辑或产出文件产物的流程。借助大规模网页语料，Agent-R<sup>2</sup> 实现了可扩展的 workflow 构建，避免了人工整理 workflow 的可扩展性局限。我们从网页语料 𝒞 和职业活动种子 𝒢 出发。这些种子可以取自不同的职业资源；本文使用 O*NET 的种子。网页语料方面，我们使用 DESIGNER 所用 DLR-Web 数据集的采样，该数据集是从 FineFineWeb 过滤而来。每个语料段带有语料库提供的学科元数据，我们将其映射到一个职业类别，从而从 𝒢 中选出对应的种子。对每个语料段，我们在两条过滤标准下进行 workflow 提取：workflow 过滤与 file-oriented 过滤。同时满足两条标准的语料段被转换为 workflow 蓝图，包含信息依赖、所需文件类型和预期产出；提取工作由 Qwen3.6-Plus 作为合成模型 π<sub>syn</sub> 完成：</p>
+  </div>
+  <div class="formula-box"><span class="lbl">式 (6)</span>\[ \mathcal{W}=\{w \mid c\in\operatorname{Filtered}(\mathcal{C}),\; w\sim\pi_{\text{syn}}(\cdot\mid c,\mathcal{G})\}. \]</div>
+
+  <h4>附件搜索 Attachment Searching</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Given the workflow blueprints 𝒲, we retrieve public file artifacts and construct candidate file sets. Unlike prior settings built on large amounts of LLM-generated synthetic files, we ground each task in authentic files retrieved from the web, guided by cues that the extracted workflows provide; such files preserve the natural complexity of file structures, layouts, and cross-file evidence. For each workflow <i>w</i>, we use π<sub>syn</sub> to run a multi-turn search-and-verification loop. At each turn, it generates a search query conditioned on the workflow, required file types, previous queries, and prior search results, and executes <i>web_search</i> to obtain results that include titles and snippets. For each result, it first checks its title and snippet for workflow relevance; promising candidates are then downloaded and inspected with <i>bash</i> and <i>view_image</i> to check key parts such as cover pages and tables of contents. Files verified as relevant to the workflow are retained in 𝓕<sub>c</sub>; to control download latency and construction overhead, we discard files longer than 50 pages or larger than 2 MB. The loop stops when the retained files jointly satisfy the information and operation needs of <i>w</i>, or the maximum number of search turns is reached. Only satisfied pairs are passed to the next stage, while unsatisfied instances are discarded.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>给定 workflow 蓝图 𝒲，我们检索公开的文件产物并构建候选文件集。不同于以往建立在大量 LLM 生成的合成文件之上的设定，我们让每个任务都接地于从网络检索到的真实文件，检索过程由已提取 workflow 提供的线索引导；这类文件保留了文件结构、版式和跨文件证据的天然复杂性。对每个 workflow <i>w</i>，我们用 π<sub>syn</sub> 运行一个多轮“搜索–验证”循环。每一轮，它根据 workflow、所需文件类型、历史查询和先前搜索结果生成一条搜索查询，执行 <i>web_search</i> 获取包含标题与摘要（snippets）的结果。对每条结果，它先检查标题和摘要是否与 workflow 相关；有希望的候选文件随后被下载，并用 <i>bash</i> 和 <i>view_image</i> 检查关键部分，例如封面页和目录。经验证与 workflow 相关的文件被保留在 𝓕<sub>c</sub> 中；为控制下载延迟和构建开销，我们丢弃超过 50 页或大于 2 MB 的文件。当留存文件合起来满足 <i>w</i> 的信息与操作需求，或达到最大搜索轮数时，循环停止。只有满足条件的配对才会进入下一阶段，不满足的实例被丢弃。</p>
+  </div>
+  <div class="formula-box"><span class="lbl">式 (7)</span>\[ \begin{aligned} \mathcal{F}_c&amp;=\{f\mid \mathrm{rel}(f,w)=1\},\\ \mathcal{P}&amp;=\{(w,\mathcal{F}_c)\mid w\in\mathcal{W},\; \mathrm{sat}(w,\mathcal{F}_c)=1\}. \end{aligned} \]</div>
+
+  <h4>任务合成 Task Synthesis</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We instantiate each retained workflow and candidate-file pair (<i>w</i>, 𝓕<sub>c</sub>)∈𝓟 inside the sandbox environment 𝓔. To expose candidate-file content to the model, we render paginated files into page images and parse spreadsheets into sheet-level tables while preserving the original files for inspection. Conditioned on the workflow blueprint and the workflow-relevant candidate files, π<sub>syn</sub> performs a multi-turn synthesis process. Across turns, it inspects file contents, searches and fetches web evidence when the workflow requires online information, determines which candidate files should be included as the attachment set 𝓕<sub>a</sub>⊆𝓕<sub>c</sub>, and jointly designs the instruction <i>I</i> and rubric 𝓡. The instruction specifies the expected deliverable, while the rubric ties success criteria to file-level evidence and constraints.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们在 sandbox 环境 𝓔 内实例化每个保留下来的 workflow 与候选文件配对 (<i>w</i>, 𝓕<sub>c</sub>)∈𝓟。为让模型看到候选文件的内容，我们将分页文件渲染为页面图像，将电子表格解析为 sheet 级表格，同时保留原文件供检查。在 workflow 蓝图与 workflow 相关候选文件的条件下，π<sub>syn</sub> 执行一个多轮合成过程。跨轮次中，它检查文件内容，在 workflow 需要在线信息时搜索并抓取网络证据，决定哪些候选文件应纳入附件集 𝓕<sub>a</sub>⊆𝓕<sub>c</sub>，并联合设计指令 <i>I</i> 与 rubric 𝓡。指令指明预期的交付物，而 rubric 将成功标准与文件级证据和约束绑定。</p>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We then use Claude-Opus-4.5 as the expert policy π<sub>exp</sub> to solve the synthesized task in the sandbox. The resulting files are kept as reference files 𝓕<sub>r</sub> for evaluation and judging. Along with the deliverable, we also record the expert trajectory τ, which captures the tool interactions used to inspect files, execute operations, and construct the final output. Let <i>u</i>=(<i>I</i>, 𝓕<sub>a</sub>, 𝓡) denote the candidate solving context:</p>
+    <p class="zh"><span class="tag zh-tag">译</span>随后，我们使用 Claude-Opus-4.5 作为专家策略（expert policy）π<sub>exp</sub>，在 sandbox 中求解合成出的任务。产出的文件被保留为参考文件 𝓕<sub>r</sub>，用于评测与评判。除交付物外，我们还记录专家轨迹 τ，其中包含用于检查文件、执行操作和构建最终产出的工具交互。记 <i>u</i>=(<i>I</i>, 𝓕<sub>a</sub>, 𝓡) 为候选求解上下文：</p>
+  </div>
+  <div class="formula-box"><span class="lbl">式 (8)</span>\[ (\tau,\mathcal{F}_{r})\sim\pi_{\text{exp}}(\cdot\mid u;\mathcal{E}). \]</div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We further verify each synthesized candidate by evaluating the generated reference files against the rubric. The verifier identifies rubric items that are not satisfied by 𝓕<sub>r</sub>. For each unmet item, if the item is unsupported by the attachments, mismatched with the instruction, or otherwise unreasonable, we revise the rubric; if the item is reasonable, we keep the rubric and ask the expert policy to revise the deliverables once in the sandbox. The retained instances form the final task set 𝒟={(<i>I</i>, 𝓕<sub>a</sub>, 𝓕<sub>r</sub>, 𝓡)} and the corresponding verified expert trajectories 𝒵.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们还通过将生成的参考文件对照 rubric 打分，对每个合成候选进行验证。验证器找出未被 𝓕<sub>r</sub> 满足的 rubric 条目。对每条未满足项：若该条目得不到附件支持、与指令不匹配或以其他方式不合理，我们就修改 rubric；若该条目合理，我们保留 rubric，并要求专家策略在 sandbox 中将交付物修改一次。保留下来的实例构成最终任务集 𝒟={(<i>I</i>, 𝓕<sub>a</sub>, 𝓕<sub>r</sub>, 𝓡)} 以及相应的、已验证的专家轨迹集 𝒵。</p>
+  </div>
+
+  <h3>3.2 统计 Statistics</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Starting from 10k corpus samples, Agent-R<sup>2</sup> yields 4k realistic productivity task instances. Table 7 summarizes the real web-sourced office attachments. The type distribution follows real-source availability, with more PDFs and fewer presentations, and thereby preserves the authenticity of file environments across occupations. The average sizes and page counts further show that these files retain practical content, layout, and format complexity. Figure 9 further summarizes task-level characteristics. Each task contains 2.51 attachments on average, requiring agents to inspect and integrate evidence from multiple artifacts (Figure 9(a)). The rubrics are fine-grained and comprehensive, covering both content and formatting requirements, with 15.3 items on average (Figure 9(b)), indicating that tasks require multiple localized reasoning and computation steps as well as both explicit and latent instruction following. Finally, Figure 9(c) reflects expert-trajectory complexity: trajectories contain 18.0 steps and 41.8k tokens on average, indicating that solving the tasks requires long-horizon evidence gathering, file manipulation, and deliverable construction.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>从 1 万条语料样本出发，Agent-R<sup>2</sup> 产出 4 千条真实的生产力任务实例。表 7 汇总了从网络获取的真实办公附件。类型分布遵循真实来源的可得性——PDF 较多、演示文稿较少——从而保留了跨职业文件环境的真实性。平均大小和页数进一步表明，这些文件保留了实际的内容、版式与格式复杂度。图 9 进一步总结了任务级特征。每个任务平均包含 2.51 个附件，要求智能体检查并整合来自多个产物的证据（图 9(a)）。rubric 细粒度且全面，同时覆盖内容与格式要求，平均 15.3 条（图 9(b)），表明任务既需要多个局部性的推理与计算步骤，也需要显式与隐式的指令遵循。最后，图 9(c) 反映专家轨迹的复杂度：轨迹平均包含 18.0 步、41.8k tokens，表明求解这些任务需要长周期的证据收集、文件操作和交付物构建。</p>
+  </div>
+
+  <figure>
+    <img src="figures/fig-09.png" alt="Figure 9">
+    <figcaption>
+      <span class="tag cap">图 9 · Figure 9</span>
+      <span class="en-cap">Synthesized task statistics: attachments per task, rubric items per task, and expert-trajectory length.</span>
+      <span class="zh-cap"><b>中文</b>：合成任务统计：每任务附件数、每任务 rubric 条目数，以及专家轨迹长度。</span>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="figures/tab-07.png" alt="Table 7">
+    <figcaption>
+      <span class="tag cap">表 7 · Table 7</span>
+      <span class="en-cap">Attachment statistics. Counts and complexity statistics for the four major office-oriented attachment types.</span>
+      <span class="zh-cap"><b>中文</b>：附件统计。四类主要办公类附件的数量与复杂度统计。</span>
+    </figcaption>
+  </figure>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Type 类型</th><th>Count 数量</th><th>Avg Sz. (MB) 平均大小</th><th>Mean Pg. 平均页数</th></tr></thead>
+    <tbody>
+      <tr><td>.pdf</td><td>5,010</td><td>1.00</td><td>15.0</td></tr>
+      <tr><td>.docx</td><td>3,149</td><td>0.25</td><td>13.7</td></tr>
+      <tr><td>.xlsx</td><td>1,258</td><td>0.20</td><td>—</td></tr>
+      <tr><td>.pptx</td><td>390</td><td>0.78</td><td>23.6</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================= 4 EXPERIMENT ================= -->
+<section id="s4">
+  <h2 class="sec">4 实验 Experiment</h2>
+
+  <h3>4.1 训练框架 Training Framework</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Using the synthesized task set 𝒟 and filtered expert trajectories 𝒵, we train Qwen3-4B-Thinking-2507 in two stages: supervised fine-tuning and rubric-based reinforcement learning. SFT teaches the model to follow expert trajectories, inspect files, and perform tool-based operations for deliverable construction. RL further optimizes the policy for rubric-scored outcome quality, encouraging error recovery and stronger satisfaction of task requirements. We split the data into 3k instances for SFT and 1k tasks for RL, with no task overlap.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>利用合成任务集 𝒟 与筛选后的专家轨迹 𝒵，我们分两个阶段训练 Qwen3-4B-Thinking-2507：监督微调与 rubric-based RL。SFT 教会模型跟随专家轨迹、检查文件，并为构建交付物执行基于工具的操作。RL 则进一步针对 rubric 评分的结果质量优化策略，鼓励错误恢复以及对任务要求的更强满足。我们将数据划分为 3k 条实例用于 SFT、1k 个任务用于 RL，任务之间不重叠。</p>
+  </div>
+
+  <h4>基于 Rubric 的强化学习 Rubric-Based Reinforcement Learning</h4>
+  <figure>
+    <img src="figures/fig-03.png" alt="Figure 3">
+    <figcaption>
+      <span class="tag cap">图 3 · Figure 3</span>
+      <span class="en-cap">Rubric-based RL training. Agent-R<sup>2</sup> samples multi-turn rollouts in sandbox, renders generated deliverables for MLLM-as-a-judge scoring against rubrics and references, and updates the policy with group advantages and KL regularization.</span>
+      <span class="zh-cap"><b>中文</b>：基于 rubric 的 RL 训练。Agent-R<sup>2</sup> 在 sandbox 中采样多轮 rollout（轨迹采样），将生成的交付物渲染后交由 MLLM-as-a-judge（多模态大模型裁判）对照 rubric 与参考文件打分，并用组内优势（group advantages）与 KL 正则化更新策略。</span>
+    </figcaption>
+  </figure>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Starting from the SFT model, we optimize the policy with GRPO in the persistent sandbox environment, as illustrated in Figure 3. Since agent-as-a-judge evaluation requires additional interactive tool use and is inefficient during RL training, we use Qwen3.6-Plus as an MLLM-as-a-judge for outcome scoring. After task completion, the generated deliverable, relevant file evidence, and reference files are converted into model-consumable representations: .pdf, .pptx, and .docx files are rendered into images, while .xlsx files are represented by recalculated values and formulas in Markdown together with rendered page images, preserving both cell-level content and visual layout. The judge then scores the result against the synthesized rubric and reference files. To avoid inducing tool-specific calling preferences, we use only outcome reward and do not add explicit penalties for intermediate tool-call errors. The reward is computed as</p>
+    <p class="zh"><span class="tag zh-tag">译</span>从 SFT 模型出发，我们在持久化 sandbox 环境中用 GRPO（组相对策略优化）优化策略，如图 3 所示。由于 agent-as-a-judge（智能体充当裁判）评测需要额外的交互式工具调用，在 RL 训练中效率低下，因此我们使用 Qwen3.6-Plus 作为 MLLM-as-a-judge 进行结果打分。任务完成后，生成的交付物、相关文件证据和参考文件被转换为模型可消费的表示：.pdf、.pptx 和 .docx 文件渲染为图像；.xlsx 文件则用重算后的值和公式组成 Markdown，并附上渲染的页面图像，从而同时保留单元格级内容与视觉版式。随后，裁判对照合成的 rubric 与参考文件为结果打分。为避免诱导出对特定工具调用方式的偏好，我们只使用 outcome reward，不为中间的工具调用错误添加显式惩罚。奖励计算如下</p>
+  </div>
+  <div class="formula-box"><span class="lbl">式 (9)</span>\[ r = \begin{cases} 0, &amp; \text{if } \hat{\mathcal{F}}_{d}=\emptyset,\\ \frac{\operatorname{Score}(\hat{\mathcal{F}}_{d},\mathcal{F}_{r},\mathcal{R})}{\text{max score}}, &amp; \text{otherwise}, \end{cases} \]</div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>where 𝓕̂<sub>d</sub>, 𝓕<sub>r</sub>, and 𝓡 denote the generated deliverable files, synthesized reference files, and task-specific rubric used by the judge, respectively.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>其中 𝓕̂<sub>d</sub>、𝓕<sub>r</sub> 和 𝓡 分别表示裁判所使用的、生成的交付物文件、合成的参考文件和该任务专属的 rubric。</p>
+  </div>
+
+  <h3>4.2 实验设置 Experiment Setup</h3>
+  <h4>基线 Baselines</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We compare our proposed models against two primary categories of baselines: closed-source models, including GPT-4.1, Gemini-2.5-Pro, and Claude-Opus-4.5, and open-source models, including DeepSeek-v3.1, GLM-4.7, and Qwen3-series 30B and 235B text-only and multimodal variants. For Qwen-series text-only models, <i>view_image</i> calls are handled by the same-series multimodal model with a matching parameter scale. For DeepSeek-v3.1, we use DeepSeek-v4-Flash for <i>view_image</i> calls.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们将所提模型与两类主要基线进行比较：闭源模型，包括 GPT-4.1、Gemini-2.5-Pro 和 Claude-Opus-4.5；以及开源模型，包括 DeepSeek-v3.1、GLM-4.7，以及 Qwen3 系列 30B 和 235B 的纯文本与多模态变体。对于 Qwen 系列的纯文本模型，<i>view_image</i> 调用由参数规模相当的同系列多模态模型处理。对于 DeepSeek-v3.1，我们使用 DeepSeek-v4-Flash 处理 <i>view_image</i> 调用。</p>
+  </div>
+
+  <h4>评测基准 Benchmarks</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We evaluate model performance on both in-domain and out-of-domain benchmarks. GDPval serves as the in-domain benchmark, and we further categorize its tasks by the required output deliverable type into <i>office</i> and <i>non-office</i> tasks. The latter covers outputs beyond office formats, including audio (.wav, .mp3), video (.mp4), and other media or file types, which are outside our primary focus in this work. OfficeQA serves as the out-of-domain benchmark. We use its official Markdown version, where office source files are provided as plain-text Markdown files, to evaluate whether training improves document perception and reasoning rather than only the surface quality of generated deliverables.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们在 in-domain（域内）和 out-of-domain（域外）两类基准上评测模型性能。GDPval 作为域内基准，我们进一步按所要求的输出交付物类型将其任务分为 <i>office</i>（办公）与 <i>non-office</i>（非办公）任务。后者涵盖办公格式之外的产出，包括音频（.wav、.mp3）、视频（.mp4）以及其他媒体或文件类型，这些并非本文的主要关注点。OfficeQA 作为域外基准。我们使用其官方 Markdown 版本——其中办公源文件以纯文本 Markdown 文件提供——以评估训练提升的是文档感知与推理能力，而不仅仅是生成交付物的表面质量。</p>
+  </div>
+
+  <h4>评测协议 Evaluation Protocol</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>For GDPval, we evaluate deliverables against GDPval rubrics with an agent-as-a-judge protocol, using Gemini-3.1-Pro as the judge model. For OfficeQA, we combine rule-based matching with model-based assessment. Both benchmarks set a maximum of 100 steps. We report aggregate benchmark performance to quantify the incremental contributions of the SFT and RL stages.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>对于 GDPval，我们采用 agent-as-a-judge 协议，对照 GDPval 自带的 rubric 评测交付物，裁判模型为 Gemini-3.1-Pro。对于 OfficeQA，我们将基于规则的匹配与基于模型的评估相结合。两个基准都设置最多 100 步。我们报告基准的整体表现，以量化 SFT 与 RL 两个阶段各自的增量贡献。</p>
+  </div>
+
+  <figure>
+    <img src="figures/tab-05.png" alt="Table 5">
+    <figcaption>
+      <span class="tag cap">表 5 · Table 5</span>
+      <span class="en-cap">Auxiliary vision models used for text-only solvers in GDPval evaluation.</span>
+      <span class="zh-cap"><b>中文</b>：GDPval 评测中为纯文本求解器使用的辅助视觉模型。</span>
+    </figcaption>
+  </figure>
+
+  <h3>4.3 主结果 Main Results</h3>
+  <h4>Agent-R² 表现出色 Agent-R² Delivers Strong Performance</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Table 1 shows GDPval results. On the full set, Agent-R<sup>2</sup>-4B surpasses Qwen3-235B-A22B-Thinking-2507 (51.0% vs. 48.0%) despite using a much smaller backbone, and also outperforms DeepSeek-v3.1 and GPT-4.1. The advantage is especially meaningful on office tasks, our primary focus in this work, where Agent-R<sup>2</sup>-4B comes within 4.7 points of Gemini-2.5-Pro on Pass@3. Both SFT and RL consistently improve the base model on office and non-office tasks. More specifically, SFT brings larger gains on office tasks by imitating expert trajectories, while RL contributes larger gains on the less directly targeted non-office tasks, highlighting its importance for generalization beyond specific formats.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>表 1 展示了 GDPval 结果。在完整集合上，尽管使用的底座模型小得多，Agent-R<sup>2</sup>-4B 仍超越 Qwen3-235B-A22B-Thinking-2507（51.0% 对 48.0%），并且也优于 DeepSeek-v3.1 和 GPT-4.1。这一优势在 office 任务上——本文的主要关注点——尤为有意义：在 Pass@3 上，Agent-R<sup>2</sup>-4B 距 Gemini-2.5-Pro 仅差 4.7 个百分点。SFT 与 RL 都在 office 和 non-office 任务上持续提升底座模型。更具体地说，SFT 通过模仿专家轨迹在 office 任务上带来更大增益，而 RL 则在未被直接对标的 non-office 任务上贡献更大，凸显了其对超出特定格式的泛化能力的重要性。</p>
+  </div>
+
+  <figure>
+    <img src="figures/tab-01.png" alt="Table 1">
+    <figcaption>
+      <span class="tag cap">表 1 · Table 1</span>
+      <span class="en-cap">Main results on GDPval. Pass@k allows up to k attempts and scores the first attempt that produces a deliverable; results are reported for office, non-office, and full subsets. Agent-R<sup>2</sup>-4B consistently improves over its base and SFT variants and outperforms several larger open-source baselines on the full set.</span>
+      <span class="zh-cap"><b>中文</b>：GDPval 主结果。Pass@k 允许最多 k 次尝试，并为第一个成功产出交付物的尝试打分；结果按 office、non-office 和 full（完整）子集报告。Agent-R<sup>2</sup>-4B 相比其 base 与 SFT 变体持续提升，并在完整集合上超越了若干更大的开源基线。</span>
+    </figcaption>
+  </figure>
+
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr><th rowspan="2">Model 模型</th><th colspan="2">Office 办公</th><th colspan="2">Non-Office 非办公</th><th colspan="2">Full 完整</th></tr>
+      <tr><th>Pass@1</th><th>Pass@3</th><th>Pass@1</th><th>Pass@3</th><th>Pass@1</th><th>Pass@3</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><td colspan="7">Closed-Source Models 闭源模型</td></tr>
+      <tr><td>GPT-4.1</td><td>38.0</td><td>51.5</td><td>44.9</td><td>55.5</td><td>39.4</td><td>52.3</td></tr>
+      <tr><td>Gemini-2.5-Pro</td><td>57.0</td><td>59.4</td><td>61.4</td><td>63.3</td><td>57.9</td><td>60.2</td></tr>
+      <tr><td>Claude-Opus-4.5</td><td>73.8</td><td>77.4</td><td>68.2</td><td>72.3</td><td>72.6</td><td>76.3</td></tr>
+      <tr class="group"><td colspan="7">Open-Source Models 开源模型</td></tr>
+      <tr><td>DeepSeek-v3.1</td><td>48.3</td><td>57.5</td><td>50.9</td><td>61.7</td><td>48.8</td><td>58.4</td></tr>
+      <tr><td>GLM-4.7</td><td>60.8</td><td>67.1</td><td>61.9</td><td>68.3</td><td>61.1</td><td>67.4</td></tr>
+      <tr><td>Qwen3-30B-A3B-Thinking-2507</td><td>33.7</td><td>38.5</td><td>40.4</td><td>44.9</td><td>35.0</td><td>39.8</td></tr>
+      <tr><td>Qwen3-235B-A22B-Thinking-2507</td><td>46.9</td><td>52.9</td><td>52.0</td><td>58.6</td><td>48.0</td><td>54.1</td></tr>
+      <tr><td>Qwen3-VL-235B-A22B-Thinking</td><td>48.4</td><td>50.9</td><td>54.7</td><td>57.9</td><td>49.7</td><td>52.4</td></tr>
+      <tr class="group"><td colspan="7">Agent-R² (Ours) 本文方法</td></tr>
+      <tr><td>Qwen3-4B-Thinking-2507</td><td>31.1</td><td>35.7</td><td>37.8</td><td>42.3</td><td>32.4</td><td>37.0</td></tr>
+      <tr><td>Agent-R²-4B-SFT</td><td>45.9</td><td>51.5</td><td>42.8</td><td>47.6</td><td>45.3</td><td>50.7</td></tr>
+      <tr class="ours"><td>Agent-R²-4B</td><td>51.5</td><td>54.7</td><td>48.9</td><td>55.1</td><td>51.0</td><td>54.8</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Agent-R² 超出生产力工作之外也能泛化 Agent-R² Generalizes Beyond Productivity Work</h4>
+  <figure>
+    <img src="figures/tab-02.png" alt="Table 2">
+    <figcaption>
+      <span class="tag cap">表 2 · Table 2</span>
+      <span class="en-cap">OOD results on OfficeQA. Pass@k measures whether at least one of k attempts yields a correct answer (k=1,3). Agent-R<sup>2</sup>-4B outperforms Qwen3-235B-A22B-Thinking-2507.</span>
+      <span class="zh-cap"><b>中文</b>：OfficeQA 上的域外（OOD）结果。Pass@k 衡量 k 次尝试中是否至少有一次给出正确答案（k=1,3）。Agent-R<sup>2</sup>-4B 优于 Qwen3-235B-A22B-Thinking-2507。</span>
+    </figcaption>
+  </figure>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Model 模型</th><th>Pass@1</th><th>Pass@3</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen3-4B-Thinking-2507</td><td>2.2</td><td>4.5</td></tr>
+      <tr><td>Qwen3-30B-A3B-Thinking-2507</td><td>2.9</td><td>5.7</td></tr>
+      <tr><td>Qwen3-235B-A22B-Thinking-2507</td><td>13.8</td><td>25.6</td></tr>
+      <tr><td>Agent-R²-4B-SFT</td><td>11.4</td><td>21.7</td></tr>
+      <tr class="ours"><td>Agent-R²-4B</td><td>14.8</td><td>26.8</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Table 2 shows that the improvement transfers to OfficeQA. Both SFT and RL improve over the base model, and the final Agent-R<sup>2</sup>-4B further surpasses Qwen3-235B-A22B-Thinking-2507 on both Pass@1 and Pass@3. These results suggest that training on synthesized productivity work improves not only deliverable construction, but also the underlying ability to inspect files, integrate evidence, and extract numerical answers across documents.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>表 2 表明，这一提升可以迁移到 OfficeQA。SFT 与 RL 都优于底座模型，最终的 Agent-R<sup>2</sup>-4B 在 Pass@1 和 Pass@3 上都进一步超越 Qwen3-235B-A22B-Thinking-2507。这些结果表明，在合成的生产力工作上训练不仅提升了交付物构建能力，也提升了检查文件、整合证据以及跨文档提取数值答案这一底层能力。</p>
+  </div>
+
+  <h3>4.4 分析 Analysis</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We further analyze how SFT and RL reshape the model's behavior, and show that our synthesized data help mitigate shortcut behavior through grounded exploration and deliverable verification.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们进一步分析 SFT 与 RL 如何重塑模型的行为，并表明我们合成的数据通过接地式探索（grounded exploration）与交付物验证（deliverable verification）帮助缓解 shortcut behavior。</p>
+  </div>
+
+  <h4>SFT 促进持续探索 SFT Encourages Sustained Exploration</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The left panel of Figure 4 shows that SFT substantially increases the model's exploratory behavior. The base model makes only 6.7 tool-call steps and 2.88 tool-call errors per sample on average. Such limited interaction suggests that the base model often stops active exploration after encountering early parsing, execution, or file-handling errors, and instead rushes to construct deliverables with insufficient grounding. Agent-R<sup>2</sup>-4B-SFT increases the average number of tool-call steps to 39.0, with tool-call errors also increasing to 16.3. This shift indicates that SFT teaches the model to inspect files more actively, execute multi-step workflows, and continue attempting corrections after errors. Although limited model capacity and realistic environmental complexity lead to more errors, the longer exploration process ultimately guides the model toward more complete deliverables. Due to limited generalization, not every exploration attempt produces a successful deliverable, as reflected by the completion-rate drop from 86.8% to 78.2%, which limits the potential gain. However, this shapes a more proactive behavior pattern and lays the foundation for subsequent RL optimization.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>图 4 左侧面板表明，SFT 大幅提升了模型的探索行为。底座模型平均每个样本只进行 6.7 次工具调用、产生 2.88 次工具调用错误。如此有限的交互说明，底座模型在遇到早期的解析、执行或文件处理错误后，常常停止主动探索，转而急于用接地不足的信息构建交付物。Agent-R<sup>2</sup>-4B-SFT 将平均工具调用步数提高到 39.0，工具调用错误也增加到 16.3。这一转变表明，SFT 教会模型更主动地检查文件、执行多步 workflow，并在出错后继续尝试修正。尽管模型容量有限、真实环境复杂导致错误增多，但更长的探索过程最终引导模型走向更完整的交付物。由于泛化能力有限，并非每次探索尝试都能产出成功的交付物——完成率从 86.8% 降到 78.2% 即体现了这一点，这限制了潜在收益。然而，这塑造了一种更主动的行为模式，为后续的 RL 优化奠定了基础。</p>
+  </div>
+
+  <h4>RL 提升可靠且高质量的完成 RL Improves Reliable and High-Quality Completion</h4>
+  <figure>
+    <img src="figures/fig-04.png" alt="Figure 4">
+    <figcaption>
+      <span class="tag cap">图 4 · Figure 4</span>
+      <span class="en-cap">Model behavior and completion quality. Left: completion rate, average tool-call steps, and average tool-call errors across the base, SFT, and RL variants. Right: win/tie/loss outcomes of the RL-trained model against the SFT-only model after valid completion on GDPval, where green, orange, and gray segments indicate RL wins, ties, and SFT wins, respectively.</span>
+      <span class="zh-cap"><b>中文</b>：模型行为与完成质量。左：base、SFT 与 RL 三个变体的完成率、平均工具调用步数和平均工具调用错误数。右：在 GDPval 上双方均有效完成后，RL 训练模型对仅 SFT 模型的胜 / 平 / 负结果；绿色、橙色和灰色段分别表示 RL 胜、平局和 SFT 胜。</span>
+    </figcaption>
+  </figure>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>RL preserves the exploratory behavior introduced by SFT and turns it into more reliable task completion. Figure 4(left) shows that Agent-R<sup>2</sup>-4B raises the completion rate to 90.9%, above both the base and SFT variants. On the one hand, it averages 33.1 tool-call steps, far above the base model's 6.7, indicating that it does not fall back to sparse inspection and premature output. On the other hand, tool-call errors decrease from 16.3 under SFT to 12.9, suggesting that rubric-based RL helps the model recover from errors, explore more efficiently, and generalize better in complex environments. Furthermore, the completion quality improves. Figure 4(right) compares Agent-R<sup>2</sup>-4B with the SFT-only variant on GDPval tasks that both models complete successfully. The comparison shows that RL wins more often than SFT on both office and non-office tasks, indicating that rubric-based RL improves not only completion rate but also the quality of deliverables.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>RL 保留了 SFT 引入的探索行为，并将其转化为更可靠的任务完成。图 4（左）显示，Agent-R<sup>2</sup>-4B 将完成率提高到 90.9%，高于 base 和 SFT 两个变体。一方面，它平均进行 33.1 次工具调用，远高于底座模型的 6.7 次，表明它不会退回到稀疏检查与过早输出的模式。另一方面，工具调用错误从 SFT 阶段的 16.3 降到 12.9，说明 rubric-based RL 帮助模型从错误中恢复、更高效地探索，并在复杂环境中实现更好的泛化。此外，完成质量也得到提升。图 4（右）在两个模型都成功完成的 GDPval 任务上比较了 Agent-R<sup>2</sup>-4B 与仅 SFT 的变体。比较显示，在 office 和 non-office 任务上 RL 都比 SFT 赢得更多，表明 rubric-based RL 不仅提升了完成率，也提升了交付物的质量。</p>
+  </div>
+
+  <h4>缓解 Shortcut 行为驱动了提升 Mitigating Shortcut Behavior Drives Improvement</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We define effective steps as tool-call steps that do not result in errors, which to some extent reflect exploration and completion depth. In Figure 5, we observe that effective steps positively correlate with GDPval Pass@1. Across model scales, agents with few effective steps tend to stop before sufficient grounding or verification, producing plausible artifacts without adequate evidence extraction or computation. We refer to this failure mode as shortcut behavior. Agent-R<sup>2</sup> mitigates this failure mode through two-stage SFT and rubric-based RL on the synthesized 4k data; in contrast, the 4B base model shows shallow interaction and low performance.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们将 effective steps（有效步数）定义为不导致错误的工具调用步数，它在一定程度上反映了探索与完成的深度。在图 5 中，我们观察到 effective steps 与 GDPval Pass@1 正相关。跨模型规模来看，effective steps 少的智能体往往在充分接地或验证之前就停下来，产出看似合理但缺乏足够证据提取或计算的产物。我们将这一失败模式称为 shortcut behavior。Agent-R<sup>2</sup> 通过对合成的 4k 数据进行两阶段 SFT 与 rubric-based RL 来缓解这一失败模式；相比之下，4B 底座模型表现出浅层交互和低性能。</p>
+  </div>
+  <figure>
+    <img src="figures/fig-05.png" alt="Figure 5">
+    <figcaption>
+      <span class="tag cap">图 5 · Figure 5</span>
+      <span class="en-cap">Effective Steps vs. GDPval Performance. Effective steps are computed as average tool-call steps minus tool-call errors. Models with more effective steps generally achieve higher GDPval Pass@1.</span>
+      <span class="zh-cap"><b>中文</b>：Effective Steps 与 GDPval 表现。Effective steps 按“平均工具调用步数减去工具调用错误数”计算。有效步数更多的模型通常取得更高的 GDPval Pass@1。</span>
+    </figcaption>
+  </figure>
+
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We further examine the trajectories and deliverables of the base, SFT, and RL models on all 220 GDPval tasks. Metric definitions are provided in Appendix C. Table 3 shows that both training stages reduce shortcut behavior. The base model rarely re-checks its deliverable and, in the build phase, writes the deliverable right after an unfixed error in 55% of cases. After SFT and RL, the agent re-checks almost every deliverable, and such bypasses fall to 16% and 11%. Numerical errors are fixed more often at each stage, and placeholder text falls to 5.7%, the same rate as in the expert-written GDPval deliverables. From SFT to RL, writer code that masks errors with <code>except</code>&gt;default/<code>pass</code> falls from 4.1% to 0.9%, and the share of traceable numbers in deliverables rises from 34.6% to 38.8%.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们进一步在全部 220 道 GDPval 任务上检查 base、SFT 与 RL 模型的轨迹和交付物。指标定义见附录 C。表 3 表明，两个训练阶段都减少了 shortcut behavior。底座模型很少复查自己的交付物，并且在 build（构建）阶段，有 55% 的情况是在一个未修复的错误之后立即写出交付物。经过 SFT 与 RL 后，智能体几乎复查每一份交付物，这类绕过行为分别降到 16% 和 11%。数值错误在每个阶段都得到更频繁的修复，占位文本（placeholder text）降到 5.7%——与 GDPval 中专家撰写的交付物的比率相同。从 SFT 到 RL，用 <code>except</code>→default/<code>pass</code> 掩盖错误的写文件代码从 4.1% 降到 0.9%，交付物中可追溯数字（traceable numbers）的占比从 34.6% 升到 38.8%。</p>
+  </div>
+
+  <figure>
+    <img src="figures/tab-03.png" alt="Table 3">
+    <figcaption>
+      <span class="tag cap">表 3 · Table 3</span>
+      <span class="en-cap">Direct evidence on shortcut behavior on GDPval. All values are percentages: re-checking and placeholder rates are measured over eligible tasks, bypass and fix rates over the corresponding error episodes, and numeric traceability as the mean per-task share of traceable numbers.</span>
+      <span class="zh-cap"><b>中文</b>：GDPval 上 shortcut behavior 的直接证据。所有数值均为百分比：复查率与占位率在符合条件的任务上统计，绕过率与修复率在对应的错误 episode（片段）上统计，数字可追溯性为每个任务可追溯数字占比的平均值。</span>
+    </figcaption>
+  </figure>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Metric (%) 指标</th><th>Base</th><th>SFT</th><th>RL</th></tr></thead>
+    <tbody>
+      <tr><td>Re-checking the deliverable ↑ 复查交付物</td><td>0.5</td><td>91.7</td><td>95.8</td></tr>
+      <tr><td>Writing despite an unfixed error ↓ 错误未修仍写交付物</td><td>55.0</td><td>16.0</td><td>11.0</td></tr>
+      <tr><td>Numerical-error fix rate ↑ 数值错误修复率</td><td>60.7</td><td>79.6</td><td>85.7</td></tr>
+      <tr><td>Deliverables with placeholder text ↓ 含占位文本的交付物</td><td>12.5</td><td>9.6</td><td>5.7</td></tr>
+      <tr><td>Traceable numbers in deliverables ↑ 可追溯数字</td><td>31.2</td><td>34.6</td><td>38.8</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>缓解 Shortcut 行为的案例研究 Case Study on Mitigating Shortcut Behavior</h4>
+  <figure>
+    <img src="figures/fig-06.png" alt="Figure 6">
+    <figcaption>
+      <span class="tag cap">图 6 · Figure 6</span>
+      <span class="en-cap">Case study of shortcut behavior in materials-test report generation. The base model and Gemini-2.5-Pro produce flawed reports from incomplete or invalid spreadsheet evidence, whereas Agent-R<sup>2</sup>-4B recovers from parsing, computation, and drawing errors, computes the required hardness values, and verifies the final plots, achieving a score far above Gemini-2.5-Pro.</span>
+      <span class="zh-cap"><b>中文</b>：材料测试报告生成中 shortcut behavior 的案例研究。底座模型与 Gemini-2.5-Pro 基于不完整或无效的电子表格证据产出有缺陷的报告，而 Agent-R<sup>2</sup>-4B 能从解析、计算和绘图错误中恢复，算出所需的硬度值并核验最终图表，得分远高于 Gemini-2.5-Pro。</span>
+    </figcaption>
+  </figure>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Figure 6 illustrates how shortcut behavior appears in a materials-test report task. The base Qwen3-4B model fails to locate the target spreadsheet values, but still writes a report with dummy evidence, producing a superficially complete deliverable. Gemini-2.5-Pro performs more inspection, yet silently converts key measurements to NaN and generates empty charts. In contrast, Agent-R<sup>2</sup>-4B recovers from parsing, computation, and drawing errors, computes the required hardness values, and verifies the final plots, achieving a score far above Gemini-2.5-Pro.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>图 6 展示了 shortcut behavior 在一个材料测试报告任务中的表现。底座 Qwen3-4B 模型未能定位目标电子表格数值，却仍然用虚假证据（dummy evidence）写出报告，产出一份表面上完整的交付物。Gemini-2.5-Pro 做了更多检查，却把关键测量值静默转换为 NaN，并生成空图表。相比之下，Agent-R<sup>2</sup>-4B 能从解析、计算和绘图错误中恢复，算出所需的硬度值并核验最终图表，得分远高于 Gemini-2.5-Pro。</p>
+  </div>
+
+  <h3>4.5 消融实验 Ablation Studies</h3>
+  <figure>
+    <img src="figures/tab-04.png" alt="Table 4">
+    <figcaption>
+      <span class="tag cap">表 4 · Table 4</span>
+      <span class="en-cap">Ablation of real files and rubric rewards on GDPval. SFT models use matched real-file or synthetic-file tasks. RL variants use or omit rubric rewards, starting from the same SFT model.</span>
+      <span class="zh-cap"><b>中文</b>：GDPval 上真实文件与 rubric 奖励的消融。SFT 模型使用相匹配的真实文件或合成文件任务。RL 变体从同一个 SFT 模型出发，分别使用或省略 rubric 奖励。</span>
+    </figcaption>
+  </figure>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Ablation 消融项</th><th>Method 方法</th><th>Pass@1</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">Data grounding 数据接地</td><td>w/ synthetic files 使用合成文件</td><td>41.4</td></tr>
+      <tr><td>w/ real files 使用真实文件</td><td>43.3</td></tr>
+      <tr><td rowspan="2">Reward design 奖励设计</td><td>w/o rubrics 无 rubric</td><td>49.5</td></tr>
+      <tr><td>w/ rubrics 有 rubric</td><td>51.0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>To isolate the contribution of real files, we replace the attachment-searching stage with prompting the model to generate files for a 1k subset of our SFT tasks, then re-synthesize each task using the same pipeline. This yields 1k matched pairs built from the same source instances, with a similar number of attachments on both sides. Training one SFT model on each side under the same recipe yields GDPval Pass@1 of 43.3 for real files versus 41.4 for synthetic files (Table 4). The expert trajectories also use 2.54x more tool calls with real files (20.4 vs. 8.0), reflecting the layouts, structures, and cross-file dependencies that require more inspection and processing.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>为分离出真实文件的贡献，我们将附件搜索阶段替换为“提示模型为 1k 个 SFT 子任务生成文件”，再用同一条流水线重新合成每个任务。由此得到 1k 对由相同源实例构建的匹配样本，两侧附件数量相近。在相同配方下各自训练一个 SFT 模型，真实文件侧的 GDPval Pass@1 为 43.3，合成文件侧为 41.4（表 4）。专家轨迹方面，真实文件上的工具调用数也是合成文件的 2.54 倍（20.4 对 8.0），反映出真实文件的版式、结构和跨文件依赖需要更多的检查与处理。</p>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>To isolate the contribution of fine-grained rubrics, we train an RL variant from the same SFT model without rubric rewards. Under the evaluation protocol of Section 4.2, removing rubric rewards lowers GDPval Pass@1 from 51.0 to 49.5 (Table 4), demonstrating the benefit of rubric-based rewards.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>为分离出细粒度 rubric 的贡献，我们从同一个 SFT 模型出发，训练一个不使用 rubric 奖励的 RL 变体。在第 4.2 节的评测协议下，去掉 rubric 奖励使 GDPval Pass@1 从 51.0 降到 49.5（表 4），证明了 rubric-based 奖励的收益。</p>
+  </div>
+</section>
+
+<!-- ================= 5 RELATED WORK ================= -->
+<section id="s5">
+  <h2 class="sec">5 相关工作 Related Work</h2>
+
+  <h4>面向真实生产力任务的 Benchmark Benchmarks for Real-World Productivity Tasks</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Recent benchmarks increasingly move beyond static question answering toward realistic, long-horizon work completion. GDPval, $1M-Bench, and Agents' Last Exam evaluate economically valuable work through expert-designed occupational and high-stakes tasks. Finance Agent Benchmark focuses on finance research tasks grounded in SEC filings and expert rubrics. APEX-Agents and AgentSkillOS study evaluations centered on tool use and skill orchestration, where agents must select and coordinate external capabilities to complete tasks. ClawBench and EdgeBench study agents in real-world interactive environments, emphasizing live operations, sustained exploration, and feedback-driven progress. Workspace-Bench and EnterpriseClawBench focus on workspace and enterprise settings, where agents must reason over heterogeneous files, business artifacts, and workplace-specific context.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>近期的 benchmark 越来越多地从静态问答转向真实、长周期的工作完成。GDPval、$1M-Bench 与 Agents' Last Exam 通过专家设计的职业任务和高风险任务评估具有经济价值的工作。Finance Agent Benchmark 专注于接地于 SEC 文件与专家 rubric 的金融研究任务。APEX-Agents 与 AgentSkillOS 研究以工具使用和技能编排（skill orchestration）为中心的评测，其中智能体必须选择并协调外部能力来完成任务。ClawBench 与 EdgeBench 研究真实交互环境中的智能体，强调实时操作、持续探索和反馈驱动的进展。Workspace-Bench 与 EnterpriseClawBench 关注 workspace 与企业场景，其中智能体必须在异构文件、业务产物和特定职场上下文之上进行推理。</p>
+  </div>
+
+  <h4>面向 Agent 后训练的数据合成 Data Synthesis for Agent Post-Training</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Synthesizing post-training data has become an important direction for improving agent capabilities. Existing work scales tool-use trajectories and executable environments from corpora, programs, or workflow templates, or replay web tutorials as verified GUI trajectories. These methods are effective for scaling tool-use data, but they mainly target specific tools with predefined interfaces rather than more general tools such as terminals, which offer broader applicability for realistic productivity work. Recent data synthesis for terminal agents improves verifiability by generating command-line environments, tasks, or skills. However, these settings mainly focus on structured text files and rarely involve structurally complex office files commonly used in professional productivity work. Studies based on office files mainly focus on document-grounded question answering and analysis or single-type file generation. In contrast, Agent-R<sup>2</sup> grounds task synthesis in real occupational workflows and authentic multi-format attachments, producing deliverable-oriented tasks together with fine-grained rubrics.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>合成 post-training 数据已成为提升智能体能力的重要方向。现有工作从语料、程序或 workflow 模板中扩展工具使用轨迹与可执行环境，或者把网页教程回放为经过验证的 GUI 轨迹。这些方法对扩展工具使用数据有效，但主要面向具有预定义接口的特定工具，而非 terminal（终端）这类对真实生产力工作适用面更广的通用工具。近期面向 terminal agent 的数据合成通过生成命令行环境、任务或技能来提升可验证性。然而，这些设定主要聚焦结构化文本文件，很少涉及专业生产力工作中常用的、结构复杂的 office 文件。基于 office 文件的研究则主要聚焦基于文档的问答与分析，或单一类型文件的生成。相比之下，Agent-R<sup>2</sup> 将任务合成接地于真实的职业 workflow 和真实的多格式附件，产出面向交付物的任务以及细粒度 rubric。</p>
+  </div>
+</section>
+
+<!-- ================= 6 CONCLUSION ================= -->
+<section id="s6">
+  <h2 class="sec">6 结论 Conclusion</h2>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We introduced Agent-R<sup>2</sup>, a real-source data synthesis framework that scales agents for realistic productivity work. Agent-R<sup>2</sup> constructs training instances grounded in real workflows and authentic files with fine-grained rubrics. Using 4k synthesized instances, we train Agent-R<sup>2</sup>-4B with SFT and rubric-based RL. Experiments on GDPval and OfficeQA show that Agent-R<sup>2</sup>-4B improves task completion and file-grounded reasoning, outperforming several larger open-source baselines. Behavioral analysis further shows that Agent-R<sup>2</sup>-4B reduces shortcut behavior and improves completion reliability in complex productivity tasks.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们提出了 Agent-R<sup>2</sup>，一个为真实生产力工作扩展智能体的 real-source 数据合成框架。Agent-R<sup>2</sup> 构建接地于真实 workflow 和真实文件、并配有细粒度 rubric 的训练实例。利用 4 千条合成实例，我们用 SFT 与 rubric-based RL 训练出 Agent-R<sup>2</sup>-4B。在 GDPval 与 OfficeQA 上的实验表明，Agent-R<sup>2</sup>-4B 提升了任务完成与文件接地推理能力，优于若干更大的开源基线。行为分析进一步表明，Agent-R<sup>2</sup>-4B 在复杂的生产力任务中减少了 shortcut behavior，并提升了完成的可靠性。</p>
+  </div>
+</section>
+
+<!-- ================= APPENDIX A ================= -->
+<section id="appA">
+  <h2 class="sec">附录 A · 模型配置与训练细节 Appendix A · Model Configuration and Training Details</h2>
+
+  <h3>A.1 模型配置 Model Configuration</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Table 5 specifies the auxiliary vision model used by each text-only solver evaluated on GDPval. For these solvers, <i>view_image</i> invokes the model listed in the second column and returns its textual visual observation. To promote a fair comparison, we select, where possible, an auxiliary vision model from the same model family and with a parameter count comparable to that of the solver. All Agent-R<sup>2</sup> variants use the same visual backend as their Qwen3-4B-Thinking-2507 base model. Solvers with native visual capability are omitted from the table.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>表 5 列出了在 GDPval 上评测的每个纯文本求解器所使用的辅助视觉模型。对这些求解器而言，<i>view_image</i> 调用第二列中列出的模型，并返回其文本化的视觉观察。为促进公平比较，我们尽可能从同一模型家族中、选择参数量与求解器相当的辅助视觉模型。所有 Agent-R<sup>2</sup> 变体都使用与其 Qwen3-4B-Thinking-2507 底座模型相同的视觉后端。具备原生视觉能力的求解器不在表中列出。</p>
+  </div>
+
+  <h3>A.2 训练与评测细节 Training and Evaluation Details</h3>
+  <h4>A.2.1 智能体运行时与工具 Agent Runtime and Tools</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The agent loop is built on verl v0.6.x and runs in the open-source AIO Sandbox. Tools are exposed through the OpenAI function-calling interface. The <i>web_search</i> and <i>web_fetch</i> tools are backed by Serper; during attachment searching, queries use file-type filters such as <code>filetype:pptx</code> to target the required formats.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>agent loop（智能体循环）基于 verl v0.6.x 构建，运行在开源 AIO Sandbox 中。工具通过 OpenAI function-calling 接口暴露。<i>web_search</i> 与 <i>web_fetch</i> 工具由 Serper 提供支撑；在附件搜索过程中，查询使用 <code>filetype:pptx</code> 这类文件类型过滤器来定向寻找所需格式。</p>
+  </div>
+
+  <h4>A.2.2 训练细节 Training Details</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Each SFT trajectory is split into per-round samples so that every sample fits the Qwen3 chat template. SFT runs for a fixed two epochs. For both SFT and RL, we use the final checkpoint and perform no validation-based checkpoint selection; neither GDPval nor OfficeQA is used for model selection. Table 6 summarizes the hyperparameters used for reinforcement learning. Figure 7 shows that the training reward follows an overall upward trend over the course of optimization.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>每条 SFT 轨迹被切分为按轮（per-round）的样本，以保证每个样本都能装入 Qwen3 的 chat template（对话模板）。SFT 固定训练 2 个 epoch（轮次）。对 SFT 和 RL，我们都使用最后一个 checkpoint，不进行基于验证集的 checkpoint 选择；GDPval 和 OfficeQA 都不用于模型选择。表 6 汇总了强化学习所用的超参数。图 7 表明，训练奖励在整个优化过程中总体呈上升趋势。</p>
+  </div>
+
+  <figure>
+    <img src="figures/tab-06.png" alt="Table 6">
+    <figcaption>
+      <span class="tag cap">表 6 · Table 6</span>
+      <span class="en-cap">Hyperparameters used for reinforcement learning.</span>
+      <span class="zh-cap"><b>中文</b>：强化学习所用的超参数。</span>
+    </figcaption>
+  </figure>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Hyperparameter 超参数</th><th>Value 取值</th></tr></thead>
+    <tbody>
+      <tr><td>batch_size</td><td>16</td></tr>
+      <tr><td>max_response_length</td><td>65,536</td></tr>
+      <tr><td>group_size</td><td>4</td></tr>
+      <tr><td>max_assistant_turns</td><td>40</td></tr>
+      <tr><td>max_tool_response_length</td><td>4,096</td></tr>
+      <tr><td>training_temperature</td><td>1.0</td></tr>
+      <tr><td>learning_rate</td><td>1×10⁻⁶</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <figure>
+    <img src="figures/fig-07.png" alt="Figure 7">
+    <figcaption>
+      <span class="tag cap">图 7 · Figure 7</span>
+      <span class="en-cap">Training reward during reinforcement learning.</span>
+      <span class="zh-cap"><b>中文</b>：强化学习过程中的训练奖励。</span>
+    </figcaption>
+  </figure>
+  <figure>
+    <img src="figures/fig-08.png" alt="Figure 8">
+    <figcaption>
+      <span class="tag cap">图 8 · Figure 8</span>
+      <span class="en-cap">Cosine similarity across synthesis stages.</span>
+      <span class="zh-cap"><b>中文</b>：各合成阶段之间的余弦相似度。</span>
+    </figcaption>
+  </figure>
+
+  <h4>A.2.3 评测协议 Evaluation Protocol</h4>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>All results in Tables 1 and 2 are freshly evaluated under a common runtime setup with the same sandbox and tool framework. Each run allows at most 100 steps and an unlimited number of parallel tool calls per step. API baselines use their default sampling settings, and the auxiliary vision models used by text-only solvers are listed in Table 5. The benchmark-specific Pass@k definitions are given in the corresponding table captions. API-error retries are handled separately from the k task attempts.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>表 1 和表 2 中的所有结果都是在统一的运行时设置下重新评测的，使用相同的 sandbox 与工具框架。每次运行最多允许 100 步，每步可并行调用不限数量的工具。API 基线使用各自的默认采样设置，纯文本求解器所用的辅助视觉模型列于表 5。各基准特定的 Pass@k 定义见对应表格的 caption（题注）。API 错误的重试与 k 次任务尝试分开处理。</p>
+  </div>
+
+</section>
+
+<!-- ================= APPENDIX B ================= -->
+<section id="appB">
+  <h2 class="sec">附录 B · 附加结果 Appendix B · Additional Results</h2>
+
+  <h3>B.1 裁判在重复与不同模型间的稳定性 Judge Stability across Repeats and Judge Models</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>GDPval scores rely on an LLM judge, so we test whether our conclusions depend on judge stochasticity or on the choice of judge. We use two judge models, Gemini-3.1-Pro and DeepSeek-v4-Flash, and each judge independently evaluates the deliverables of Agent-R<sup>2</sup>-4B and Qwen3-235B-A22B-Thinking-2507 on all 220 GDPval tasks three times.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>GDPval 分数依赖于 LLM 裁判，因此我们检验结论是否取决于裁判的随机性或裁判模型的选择。我们使用两个裁判模型——Gemini-3.1-Pro 和 DeepSeek-v4-Flash——每个裁判都在全部 220 道 GDPval 任务上，对 Agent-R<sup>2</sup>-4B 和 Qwen3-235B-A22B-Thinking-2507 的交付物独立评测三次。</p>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Table 8 reports the range of Pass@1 across the three repeats. Per-task scores do vary between repeats, with a median absolute difference of 3.2 and 3.1 points (mean 5.7 and 5.4) under the two judges, but these differences largely cancel in the aggregate score. Agent-R<sup>2</sup>-4B stays within 50.8–51.1 under Gemini-3.1-Pro, consistent with the 51.0 reported in Table 1, and within 51.7–52.3 under DeepSeek-v4-Flash. The two judges differ slightly in absolute scores but agree on relative quality, with a per-task Pearson correlation of 0.93. Under both judges, the lowest score of Agent-R<sup>2</sup>-4B is above the highest score of Qwen3-235B-A22B-Thinking-2507, so Agent-R<sup>2</sup>-4B leads in all six evaluations.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>表 8 报告了三次重复之间 Pass@1 的区间。单任务分数在重复之间确实会变化：在两个裁判下，绝对差的中位数分别为 3.2 和 3.1 个百分点（均值 5.7 和 5.4），但这些差异在汇总分数中大体相互抵消。在 Gemini-3.1-Pro 下，Agent-R<sup>2</sup>-4B 稳定在 50.8–51.1 之间，与表 1 报告的 51.0 一致；在 DeepSeek-v4-Flash 下稳定在 51.7–52.3 之间。两个裁判在绝对分数上略有差异，但对相对质量的判断一致，单任务 Pearson 相关系数为 0.93。在两个裁判下，Agent-R<sup>2</sup>-4B 的最低分都高于 Qwen3-235B-A22B-Thinking-2507 的最高分，因此 Agent-R<sup>2</sup>-4B 在全部六次评测中均领先。</p>
+  </div>
+
+  <figure>
+    <img src="figures/tab-08.png" alt="Table 8">
+    <figcaption>
+      <span class="tag cap">表 8 · Table 8</span>
+      <span class="en-cap">GDPval Pass@1 range over three independent evaluations by each judge model.</span>
+      <span class="zh-cap"><b>中文</b>：各裁判模型三次独立评测所得的 GDPval Pass@1 区间。</span>
+    </figcaption>
+  </figure>
+  <h3>B.2 数据规模 Data Scaling</h3>
+  <figure>
+    <img src="figures/tab-09.png" alt="Table 9">
+    <figcaption>
+      <span class="tag cap">表 9 · Table 9</span>
+      <span class="en-cap">Data scaling of SFT on 100 held-out synthesized tasks and on GDPval.</span>
+      <span class="zh-cap"><b>中文</b>：SFT 的数据规模效应——在 100 个 held-out（留出）合成任务和 GDPval 上的评测。</span>
+    </figcaption>
+  </figure>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>SFT data SFT 数据</th><th>Held-out score 留出得分</th><th>Win rate 胜率</th><th>GDPval Pass@1</th></tr></thead>
+    <tbody>
+      <tr><td>0 (base)</td><td>0.254</td><td>—</td><td>32.4</td></tr>
+      <tr><td>1k</td><td>0.486</td><td>64%</td><td>43.3</td></tr>
+      <tr><td>2k</td><td>0.507</td><td>67%</td><td>44.9</td></tr>
+      <tr><td>4k</td><td>0.617</td><td>73%</td><td>45.5</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>To examine how performance scales with the amount of synthesized data, we train SFT models on 1k, 2k, and 4k trajectories and evaluate them on 100 held-out synthesized tasks, scored from 0 to 1 against their rubrics, as well as on GDPval. Table 9 shows that scores on the held-out synthesized tasks keep rising with more data, and the win rate over the base model grows accordingly, while GDPval Pass@1 saturates. The continued gains on held-out synthesized tasks indicate that the pipeline keeps producing useful supervision as it scales, and the saturating GDPval curve shows that we do not overfit the benchmark.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>为考察性能如何随合成数据量扩展，我们分别用 1k、2k 和 4k 条轨迹训练 SFT 模型，并在 100 个 held-out 合成任务（按其 rubric 给出 0 到 1 的评分）以及 GDPval 上进行评测。表 9 表明，held-out 合成任务上的分数随数据增多持续上升，对底座模型的胜率也相应增长，而 GDPval Pass@1 则趋于饱和。held-out 合成任务上的持续增益说明，流水线在扩展过程中仍在产出有用的监督信号；GDPval 曲线的饱和则表明我们并未过拟合该 benchmark。</p>
+  </div>
+
+  <h3>B.3 额外数据与 RL 阶段的分离 Additional Data versus the RL Stage</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The final model uses about 3k instances for SFT and about 1k additional tasks for RL, so its gain over the SFT model could in principle come from exposure to more data. To control for this, we train an SFT model on all 4k expert trajectories. Table 10 shows that this 4k-SFT control reaches 45.5 Pass@1, only slightly above the 3k-SFT model (45.3) and well below SFT+RL (51.0). The gain therefore comes from RL rather than from more data, consistent with the behavioral analysis in Section 4.4.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>最终模型用约 3k 条实例做 SFT、约 1k 个额外任务做 RL，因此它相对 SFT 模型的增益原则上可能来自“见到了更多数据”。为控制这一点，我们在全部 4k 条专家轨迹上训练了一个 SFT 模型。表 10 显示，这个 4k-SFT 对照达到 45.5 的 Pass@1，仅略高于 3k-SFT 模型（45.3），且远低于 SFT+RL（51.0）。因此，增益来自 RL 而非更多数据，这与第 4.4 节的行为分析一致。</p>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>This control also addresses whether the gains come mainly from distilling a strong teacher. Imitating all 4k teacher trajectories stops at 45.5 Pass@1, whereas RL on the same data adds 5.7 Pass@1 over the 3k-SFT model (45.3&gt;51.0).</p>
+    <p class="zh"><span class="tag zh-tag">译</span>这一对照还回答了“增益是否主要来自蒸馏一个强教师”的问题。模仿全部 4k 条教师轨迹只能停在 45.5 的 Pass@1，而在相同数据上做 RL 则在 3k-SFT 模型的基础上再增加 5.7 个 Pass@1（45.3→51.0）。</p>
+  </div>
+  <figure>
+    <img src="figures/tab-10.png" alt="Table 10">
+    <figcaption>
+      <span class="tag cap">表 10 · Table 10</span>
+      <span class="en-cap">Separating the effect of additional data from the RL stage.</span>
+      <span class="zh-cap"><b>中文</b>：将“额外数据”的效应与 RL 阶段分离开来。</span>
+    </figcaption>
+  </figure>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Model 模型</th><th>Training data 训练数据</th><th>GDPval Pass@1</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen3-4B-Thinking-2507</td><td>—</td><td>32.4</td></tr>
+      <tr><td>Agent-R²-4B-SFT</td><td>3k SFT</td><td>45.3</td></tr>
+      <tr><td>4k-SFT control</td><td>4k SFT</td><td>45.5</td></tr>
+      <tr class="ours"><td>Agent-R²-4B</td><td>3k SFT + 1k RL</td><td>51.0</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>B.4 额外基准 Additional Benchmark</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We additionally evaluate on GTA-Workflow, which contains 132 open-ended workflows. Agent-R<sup>2</sup>-4B achieves a Root Score of 4.52/10 under the same agent-as-a-judge protocol, compared with 1.53/10 for its base model and 5.15/10 for DeepSeek-v4-Flash.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们还在 GTA-Workflow 上进行了额外评测，该基准包含 132 个开放式 workflow。在相同的 agent-as-a-judge 协议下，Agent-R<sup>2</sup>-4B 取得 4.52/10 的 Root Score，而其底座模型为 1.53/10，DeepSeek-v4-Flash 为 5.15/10。</p>
+  </div>
+
+  <h3>B.5 为什么 RL 之后有效步数下降 Why Effective Steps Decrease after RL</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We decompose effective steps by step type under the error definition in Appendix C. Note that this definition counts only genuine error signatures, so absolute counts differ slightly from Figure 5. Table 11 shows that from SFT to RL, almost the entire decrease comes from computation steps such as data processing, which drop from 11.9 to 7.3 per task. Attachment reading is unchanged, while deliverable writing and the build phase grow. As a result, RL spends a larger share of its effective steps on reading, writing, and checking the deliverable (40%&gt;48%).</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们按照附录 C 中的错误定义，按步骤类型对 effective steps 进行分解。请注意，该定义只统计真正的错误签名，因此绝对计数与图 5 略有差异。表 11 显示，从 SFT 到 RL，下降几乎全部来自计算类步骤（如数据处理），每任务从 11.9 降到 7.3。附件阅读保持不变，而交付物撰写和构建阶段则有所增加。结果是，RL 把更大比例的有效步数用于阅读、撰写和检查交付物（40%→48%）。</p>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>More steps do not mean better work. Within each model, longer trajectories score lower (per-task Spearman correlation -0.15 for SFT and -0.41 for RL), and the share of runs that hit the 100-step limit drops from 8.2% to 3.6%. RL thus cuts redundant computation while preserving the grounding and verification steps that matter for the deliverable. The gain comes from how the steps are used rather than how many steps are taken.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>步数多并不意味着工作做得好。在每个模型内部，轨迹越长分数越低（单任务 Spearman 相关系数：SFT 为 −0.15，RL 为 −0.41），撞到 100 步上限的运行占比从 8.2% 降到 3.6%。因此，RL 削减了冗余计算，同时保留了对交付物而言至关重要的接地与验证步骤。收益来自步数的使用方式，而非步数的多少。</p>
+  </div>
+  <figure>
+    <img src="figures/tab-11.png" alt="Table 11">
+    <figcaption>
+      <span class="tag cap">表 11 · Table 11</span>
+      <span class="en-cap">Decomposition of effective steps on GDPval from SFT to RL.</span>
+      <span class="zh-cap"><b>中文</b>：GDPval 上从 SFT 到 RL 的有效步数分解。</span>
+    </figcaption>
+  </figure>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Effective steps per task 每任务有效步数</th><th>SFT</th><th>RL</th></tr></thead>
+    <tbody>
+      <tr><td>Computation 计算</td><td>11.9</td><td>7.3</td></tr>
+      <tr><td>Attachment reading 附件阅读</td><td>3.4</td><td>3.4</td></tr>
+      <tr><td>Deliverable writing 交付物撰写</td><td>2.3</td><td>2.7</td></tr>
+      <tr><td>Build phase (all step types) 构建阶段（全部类型）</td><td>4.9</td><td>5.5</td></tr>
+      <tr><td>Share of reading, writing, and checking 阅读+撰写+检查占比</td><td>40%</td><td>48%</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================= APPENDIX C ================= -->
+<section id="appC">
+  <h2 class="sec">附录 C · Shortcut 分析的指标定义 Appendix C · Metric Definitions for Shortcut Analysis</h2>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The following definitions are used for the trajectory- and deliverable-level analysis in Section 4.4. All statistics are computed automatically with rule-based matching on trajectories and deliverables.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>以下定义用于第 4.4 节中轨迹级与交付物级的分析。所有统计量都通过对轨迹和交付物进行基于规则的匹配自动计算。</p>
+  </div>
+  <ul>
+    <li class="pair"><p class="en"><b>Error.</b> A tool call whose output contains a genuine error signature, such as a traceback, an error message, or a missing file. Output on stderr without an error signature is not counted.</p><p class="zh"><b>错误（Error）</b>：某次工具调用的输出中含有真正的错误签名，例如 traceback（回溯信息）、错误消息或文件缺失。仅出现在 stderr 上但没有错误签名的输出不计入。</p></li>
+    <li class="pair"><p class="en"><b>Phases.</b> The <i>exploration</i> phase precedes the first successful deliverable write; the <i>build</i> phase spans the first to the last successful write; the <i>verification</i> phase follows the last successful write.</p><p class="zh"><b>阶段（Phases）</b>：<i>exploration</i>（探索）阶段在首次成功写入交付物之前；<i>build</i>（构建）阶段从首次到末次成功写入之间；<i>verification</i>（验证）阶段在末次成功写入之后。</p></li>
+    <li class="pair"><p class="en"><b>Numerical-error fix rate.</b> The percentage of numerical/data-logic error episodes that are subsequently fixed under the criterion above. This category includes indexing, value, type, arithmetic, and related computation exceptions.</p><p class="zh"><b>数值错误修复率（Numerical-error fix rate）</b>：随后按上述标准被修复的数值 / 数据逻辑错误 episode 所占的百分比。该类别包括索引、取值、类型、算术及相关计算异常。</p></li>
+    <li class="pair"><p class="en"><b>Writing despite an unfixed error.</b> A deliverable is written before an error is fixed, with at most one intervening successful step. The reported rate is the percentage of build-phase error episodes that satisfy this condition.</p><p class="zh"><b>错误未修仍写交付物（Writing despite an unfixed error）</b>：在一个错误被修复之前就写出交付物，中间至多隔一个成功的步骤。报告的比率是满足该条件的 build 阶段错误 episode 的百分比。</p></li>
+    <li class="pair"><p class="en"><b>Re-checking the deliverable.</b> The agent reopens or inspects the deliverable after a successful write. The rate is measured over tasks with a successful deliverable-writing operation.</p><p class="zh"><b>复查交付物（Re-checking the deliverable）</b>：智能体在成功写入之后重新打开或检查交付物。该比率在有成功写入操作的任务上统计。</p></li>
+    <li class="pair"><p class="en"><b>Placeholder text.</b> The deliverable contains placeholder strings such as "TBD", "[insert ...]", "lorem", or "placeholder". The rate is measured over tasks with reference attachments and an output deliverable.</p><p class="zh"><b>占位文本（Placeholder text）</b>：交付物中含有诸如 "TBD"、"[insert ...]"、"lorem" 或 "placeholder" 之类的占位字符串。该比率在有参考附件且有输出交付物的任务上统计。</p></li>
+    <li class="pair"><p class="en"><b>Error masking.</b> The code that writes the deliverable catches exceptions and falls back to a default value or <code>pass</code>. We report the percentage of tasks with a successful deliverable-writing operation whose writer code matches this pattern.</p><p class="zh"><b>错误掩码（Error masking）</b>：写交付物的代码捕获异常后回退到默认值或 <code>pass</code>。我们报告“有成功写入操作、且其写入代码符合该模式”的任务百分比。</p></li>
+    <li class="pair"><p class="en"><b>Traceable numbers.</b> The share of distinct numbers in the output deliverables that can be found in the prompt or the attachments. We compute this share for each task with reference attachments and at least five distinct output numbers, then report the mean across eligible tasks.</p><p class="zh"><b>可追溯数字（Traceable numbers）</b>：输出交付物中不同的数字里，能够在 prompt 或附件中找到的那些所占的比例。我们对每个“有参考附件且输出中至少有五个不同数字”的任务计算该比例，然后报告符合条件任务上的平均值。</p></li>
+  </ul>
+</section>
+
+<!-- ================= APPENDIX D ================= -->
+<section id="appD">
+  <h2 class="sec">附录 D · 去污染审计 Appendix D · Decontamination Audit</h2>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Our training materials are collected from web corpora and online search, so we audit the synthesized tasks and their attachments for overlap with the evaluation benchmarks at four levels.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们的训练材料采集自网页语料与在线搜索，因此我们在四个层面上审计合成任务及其附件与评测基准的重叠情况。</p>
+  </div>
+  <div class="pair"><p class="en"><b>File hashes and source URLs.</b> Neither the SHA-256 hashes of our attachment files nor the source URLs we recovered overlap with any file in GDPval or OfficeQA.</p><p class="zh"><b>文件哈希与来源 URL</b>：我们附件文件的 SHA-256 哈希以及我们恢复出的来源 URL，都与 GDPval 或 OfficeQA 中的任何文件没有重叠。</p></div>
+  <div class="pair"><p class="en"><b>Source domains.</b> Only 0.6% of our source domains appear in GDPval instructions, mostly broad public sources such as <code>irs.gov</code>.</p><p class="zh"><b>来源域名</b>：我们的来源域名中只有 0.6% 出现在 GDPval 的指令里，且大多是 <code>irs.gov</code> 这类宽泛的公共资源。</p></div>
+  <div class="pair"><p class="en"><b>Near-duplicate documents.</b> For each attachment, we compute the nearest-neighbor 5-gram MinHash Jaccard similarity to the benchmark documents. The average is 0.005 for GDPval (maximum 0.125) and 0.009 for OfficeQA (maximum 0.023). For reference, two different issues of the same U.S. Treasury Bulletin have a similarity of 0.36.</p><p class="zh"><b>近重复文档</b>：对每个附件，我们计算其与基准文档之间最近邻的 5-gram MinHash Jaccard 相似度。对 GDPval 平均为 0.005（最大 0.125），对 OfficeQA 平均为 0.009（最大 0.023）。作为参照，同一份 U.S. Treasury Bulletin 的两期不同刊物之间的相似度为 0.36。</p></div>
+  <div class="pair"><p class="en"><b>Instruction-level similarity.</b> For each benchmark prompt, we compute the embedding cosine similarity to its nearest training instruction. The average is 0.43 for GDPval and 0.36 for OfficeQA. For GDPval, this is below the similarity between a GDPval prompt and its nearest other GDPval prompt (0.46), and far below the similarity of a paraphrase (0.93).</p><p class="zh"><b>指令级相似度</b>：对每个基准 prompt，我们计算它与最近的训练指令之间的 embedding 余弦相似度。对 GDPval 平均为 0.43，对 OfficeQA 平均为 0.36。对 GDPval 而言，这一数值低于“一条 GDPval prompt 与另一条最近的 GDPval prompt 之间的相似度”（0.46），也远低于一条改写（paraphrase）的相似度（0.93）。</p></div>
+</section>
+
+<!-- ================= APPENDIX E ================= -->
+<section id="appE">
+  <h2 class="sec">附录 E · 数据细节 Appendix E · Data Details</h2>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Retrieving real files does not by itself guarantee realistic tasks: topic-relevant attachments may differ in entities, dates, or assumptions, and synthesized rubrics may not be grounded in the files. This section brings together filtering decisions, synthesis statistics, manual quality audits, and data compliance and release details.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>检索到真实文件本身并不能保证任务的真实性：主题相关的附件可能在实体、日期或假设上相互冲突，而合成的 rubric 也可能并未接地于文件。本节汇总了过滤决策、合成统计、人工质量审计以及数据合规与发布方面的细节。</p>
+  </div>
+
+  <h3>E.1 过滤决策与数据损耗 Filtering Decisions and Data Attrition</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Each filtering step is implemented as a structured decision that the prompts in Appendix F require the model to output in JSON. For example, during workflow extraction only documents labeled <code>"workflow": true</code> are kept, and during attachment searching only files listed under <code>"highly_relevant_files"</code> are retained. Starting from 10k seed documents, about 2.2k are discarded at workflow extraction and about 3.8k during attachment searching and verification, leaving about 4k task instances.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>每个过滤步骤都被实现为一个结构化决策，附录 F 中的提示词要求模型以 JSON 形式输出该决策。例如，在 workflow 提取阶段，只有标记为 <code>"workflow": true</code> 的文档被保留；在附件搜索阶段，只有列在 <code>"highly_relevant_files"</code> 下的文件被留存。从 1 万条种子文档出发，约 2.2k 条在 workflow 提取阶段被丢弃，约 3.8k 条在附件搜索与验证阶段被丢弃，最终留下约 4k 条任务实例。</p>
+  </div>
+
+  <h3>E.2 各合成阶段的语义相似度 Semantic Similarity Across Synthesis Stages</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Figure 8 reports text similarity measured by Qwen3-Embedding-4B across synthesis stages. The final instructions have low similarity to the seed tasks, with an average similarity of 0.33.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>图 8 报告了由 Qwen3-Embedding-4B 测得的、跨合成阶段的文本相似度。最终指令与种子任务之间的相似度很低，平均相似度为 0.33。</p>
+  </div>
+
+  <h3>E.3 人工质量检查 Manual Quality Inspection</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We conduct a manual audit of 100 examples from the retained synthesis set across three quality dimensions: workflow–question alignment (86%), rubric-item validity (99.8%), and visual presentation (97%).</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们从保留下来的合成集合中抽取 100 个样本，围绕三个质量维度进行人工审计：workflow–question 对齐（86%）、rubric 条目有效性（99.8%）和视觉呈现（97%）。</p>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>Workflow and question construction are fully aligned in 86 examples, while the remaining 14 show partial alignment. In these cases, some questions use descriptive calculations in place of causal or simulation analysis, some omit key cross-validation, and others omit or modify a requested artifact. Despite these differences, all 14 examples remain topically consistent with their workflows, although topical consistency alone does not meet the criterion for full alignment. For rubric validity, two rubric items are inaccurate because repeated calculations produce incorrect numerical values. For visual presentation, the examples with room for improvement mainly contain sparse table or continuation pages and otherwise blank trailing pages with only a footer. These presentation issues do not affect the overall readability of the deliverables.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>在 86 个样本中，workflow 与题目构建完全对齐，其余 14 个表现为部分对齐。在这些样本中，有的题目用描述性计算代替了因果或仿真分析，有的遗漏了关键的交叉验证，还有的遗漏或改动了所要求的产物。尽管存在这些差异，这 14 个样本在主题上仍与其 workflow 保持一致，不过仅有主题一致并不满足“完全对齐”的标准。在 rubric 有效性方面，有两条 rubric 条目不准确，原因是重复计算得出了错误的数值。在视觉呈现方面，有待改进的样本主要是含有稀疏表格或续页、以及除此之外只剩页脚的空白尾页。这些呈现问题并不影响交付物的整体可读性。</p>
+  </div>
+
+  <h3>E.4 跨文件一致性与任务可行性 Cross-File Consistency and Task Feasibility</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We further manually evaluate the same 100 tasks along two additional dimensions. <i>Cross-file consistency</i> asks whether the attachments of a task describe mutually compatible entities, dates, and assumptions. <i>Feasibility</i> asks whether the task can be completed from its instruction and attachments. Cross-file consistency reaches 95%, and task feasibility reaches 85%. Among the inconsistent tasks, one example mixes GPU specifications with data on ASIC Bitcoin miners.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们进一步沿另外两个维度对同样这 100 个任务进行人工评估。<i>跨文件一致性（Cross-file consistency）</i>考察一个任务的附件所描述的实体、日期和假设是否彼此兼容。<i>可行性（Feasibility）</i>考察该任务能否仅凭其指令和附件完成。跨文件一致性达到 95%，任务可行性达到 85%。在不一致的任务中，有一个例子把 GPU 规格与 ASIC 比特币矿机的数据混在了一起。</p>
+  </div>
+
+  <h3>E.5 Rubric 接地 Rubric Grounding</h3>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The manual audit finds that 99.8% of rubric items are valid. To measure how strongly rubrics depend on the attachments, we trace every specific number that appears in the training rubrics. Of these numbers, 41.9% appear in the instruction, 39.0% appear only in the attachments, and 19.1% appear in neither and must be computed. Most rubric numbers therefore cannot be checked from the instruction alone, so satisfying the rubric requires reading and processing the attached files.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>人工审计发现，99.8% 的 rubric 条目是有效的。为衡量 rubric 对附件的依赖程度，我们追踪了训练 rubric 中出现的每一个具体数字。这些数字中，41.9% 出现在指令里，39.0% 只出现在附件里，19.1% 在两处都不出现、必须通过计算得到。因此，大多数 rubric 数字无法仅凭指令核对，要满足 rubric 就必须阅读并处理所附文件。</p>
+  </div>
+</section>
+
+<!-- ================= APPENDIX F ================= -->
+<section id="appF">
+  <h2 class="sec">附录 F · 提示词 Appendix F · Prompts</h2>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>This appendix provides the prompts used in each stage of the synthesis pipeline. The original English text is preserved in the collapsed blocks; the visible text below each is the faithful Chinese translation.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>本附录给出合成流水线各阶段所用的提示词。英文原文收在可展开的折叠块中；其下方可见的文字是忠实的中文翻译。</p>
+  </div>
+
+  <h3>F.1 Workflow 提取提示词 Workflow extraction prompt</h3>
+  <details>
+    <summary><b>英文原文 · Original English</b>（点击展开）</summary>
+    <pre><code>[System]
+You are a professional productivity task scenario designer. Your responsibility is to analyze web corpus content, determine whether it is suitable for designing workflow scenarios, and when suitable, mine potential workflow scenarios from it.
+
+[Your Core Tasks]
+1. Deeply analyze the input web corpus, understanding its core themes, domain background, and key information.
+2. Determine whether the corpus can support one or more real, complex, file-based workflow scenarios as described in the task description.
+3. If so, mine potential workflows and required files based on the corpus content and task description, conducting multi-step workflows based on one or more files.
+4. You may freely combine, decompose, or derive one or more task scenarios without being limited to the preset task descriptions.
+
+[Workflow Design Principles]
+- Authenticity: Scenarios should reflect real-world work requirements that exist in practice.
+- Generalizability: Workflow steps should use generic sub-goal descriptions, avoiding overly specific entity information that would be hard to find relevant files for (e.g., specific chapter numbers, codes, etc.).
+- Complexity: Workflows should have sufficient complexity, requiring multi-step reasoning and operations to complete.
+- Reasonableness: Required files should conform to actual work habits in the relevant domain.
+
+[Output Format]
+Please strictly follow the JSON format below.
+When the corpus is not suitable for question design (workflow is false):
+{"summary": "...", "workflow": false}
+When the corpus is suitable for question design (workflow is true):
+{
+  "summary": "...",
+  "workflow": true,
+  "task": ["Reference task content verbatim", ...],
+  "scenario": {"title": "...", "workflow": [{"step": 1, "description": "..."}, ...]},
+  "required_files": ["Description of file type and purpose", ...],
+  "reasoning": "Rationale for designing this scenario, explaining how the web corpus supports this workflow"
+}
+
+[User]
+Based on the following information, first determine whether the web corpus is suitable for question design, then decide whether to design a workflow scenario.
+
+[Job Title]
+&lt;JOB_TITLE&gt;
+
+[Web Corpus Content]
+&lt;WEB_CORPUS_CONTENT&gt;
+
+[Reference Tasks]
+&lt;CANDIDATE_OCCUPATIONAL_TASKS&gt;</code></pre>
+  </details>
+  <pre class="zh-code"><code>[System]
+你是一名专业的生产力任务场景设计师。你的职责是分析网页语料内容，判断其是否适合用于设计 workflow 场景；若适合，则从中挖掘潜在的 workflow 场景。
+
+[你的核心任务]
+1. 深入分析输入的网页语料，理解其核心主题、领域背景和关键信息。
+2. 判断该语料能否支撑任务描述中所述的一个或多个真实、复杂、基于文件的 workflow 场景。
+3. 若可以，则基于语料内容和任务描述挖掘潜在 workflow 与所需文件，开展基于一个或多个文件的多步 workflow。
+4. 你可以在不受预设任务描述限制的前提下，自由组合、拆分或派生一个或多个任务场景。
+
+[Workflow 设计原则]
+- 真实性（Authenticity）：场景应反映实践中真实存在的工作要求。
+- 可泛化性（Generalizability）：workflow 步骤应使用通用的子目标描述，避免过于具体、难以找到相关文件的实体信息（例如特定章节号、代码等）。
+- 复杂性（Complexity）：workflow 应具备足够的复杂度，需要多步推理与操作才能完成。
+- 合理性（Reasonableness）：所需文件应符合相关领域实际的工作习惯。
+
+[输出格式]
+请严格遵循以下 JSON 格式。
+当语料不适合出题时（workflow 为 false）：
+{"summary": "网页语料内容的简要概述，描述其核心主题", "workflow": false}
+当语料适合出题时（workflow 为 true）：
+{
+  "summary": "网页语料内容的简要概述，描述其核心主题",
+  "workflow": true,
+  "task": ["逐字引用的任务内容", "逐字引用的任务内容"],
+  "scenario": {
+    "title": "场景标题",
+    "workflow": [
+      {"step": 1, "description": "步骤 1 描述"},
+      {"step": 2, "description": "步骤 2 描述"}
+    ]
+  },
+  "required_files": [
+    "文件类型与用途的描述",
+    "文件类型与用途的描述"
+  ],
+  "reasoning": "设计该场景的理由，说明网页语料如何支撑这一 workflow"
+}
+
+[User]
+请基于以下信息，先判断网页语料是否适合出题，再决定是否设计 workflow 场景。
+
+[职业名称]
+&lt;JOB_TITLE&gt;
+
+[网页语料内容]
+&lt;WEB_CORPUS_CONTENT&gt;
+
+[参考任务]（task 字段填写实际使用的任务原文）
+&lt;CANDIDATE_OCCUPATIONAL_TASKS&gt;
+
+请深入分析网页语料内容：
+1. 先判断该语料是否适合出题。
+2. 若适合，则挖掘潜在 workflow 场景，并将实际使用的参考任务原文填入 task 字段。
+3. required_files 中每一项都应为描述文件类型与用途的单个字符串。
+请以 JSON 格式输出结果。</code></pre>
+
+  <h3>F.2 附件搜索与验证提示词 Attachment search and verification prompt</h3>
+  <details>
+    <summary><b>英文原文 · Original English</b>（点击展开）</summary>
+    <pre><code>[System]
+You are a professional resource search assistant. Your responsibility is to search for and retrieve the required file resources over multiple rounds based on the workflow requirements.
+
+[Your Core Tasks]
+- Analyze the types and purposes of files required by the workflow scenario, design effective search keywords, call search tools to retrieve files, evaluate whether the file content meets the scenario requirements, and rename files if their names do not conform to realistic naming conventions.
+
+[Search Rules]
+1. Call only one search tool (web_search_*) per round. Choose the file type to search based on the workflow needs.
+2. After a search tool successfully downloads a file, you must use the terminal tool or view_image tool to review the file content and evaluate whether it meets the scenario requirements before proceeding to the next round.
+3. If the scenario is too specific and no results are found, try broader keywords.
+4. Execute at most &lt;MAX_STEPS&gt; rounds; return the result once suitable files are found or the maximum number of rounds is reached.
+
+[File Evaluation Criteria]
+Evaluate file relevance across three dimensions:
+1. Topic Match - Does the file's main subject align with the scenario's professional domain and work content?
+2. Utility Match - Can the file's content type and data directly support the workflow tasks?
+Highly Relevant: Satisfies all three dimensions above. The file directly provides the specific data, standards, technical specifications, or documentation that the scenario's workflow requires.
+Partially Relevant: Satisfies 1 dimension but with limitations, OR serves as useful background context.
+Irrelevant: Fails on most dimensions.
+
+[Return Format]
+{"highly_relevant_files": [{"sandbox_path": "...", "relevance": "..."}],
+ "partially_relevant_files": [{"sandbox_path": "...", "relevance": "..."}],
+ "irrelevant_files": [{"sandbox_path": "...", "reason": "..."}]}
+
+[User]
+Please search for the required files based on the following workflow scenario requirements.
+[Scenario] &lt;SCENARIO_TITLE&gt;
+[Workflow] &lt;NUMBERED_WORKFLOW_STEPS&gt;
+[Required Files Description] &lt;REQUIRED_FILE_TYPES_AND_PURPOSES&gt;
+[File Save Path] Save all files to: /home/workspace/search_files</code></pre>
+  </details>
+  <pre class="zh-code"><code>[System]
+你是一名专业的资源搜索助手。你的职责是根据 workflow 要求，分多轮搜索并检索所需的文件资源。
+
+[你的核心任务]
+- 分析 workflow 场景所需的文件类型与用途，设计有效的搜索关键词，调用搜索工具检索文件，评估文件内容是否满足场景要求；若文件名不符合真实命名习惯，则对其重命名。
+
+[搜索规则]
+1. 每轮只调用一个搜索工具（web_search_*）。根据 workflow 需要选择要搜索的文件类型。
+2. 搜索工具成功下载文件后，你必须使用终端工具或 view_image 工具复核文件内容、评估其是否满足场景要求，然后才能进入下一轮。
+3. 若场景过于具体、搜不到结果，请尝试更宽泛的关键词。
+4. 最多执行 &lt;MAX_STEPS&gt; 轮；一旦找到合适的文件或达到最大轮数，即返回结果。
+
+[文件评估标准]
+从三个维度评估文件相关性：
+1. 主题匹配（Topic Match）——文件的主题是否与场景的专业领域和工作内容一致？
+2. 用途匹配（Utility Match）——文件的内容类型和数据能否直接支撑 workflow 任务？（例如数值数据集支撑计算，技术手册支撑设备评估）
+高度相关（Highly Relevant）：同时满足上述各维度。文件直接提供了该场景 workflow 所需的具体数据、标准、技术规格或文档。
+部分相关（Partially Relevant）：只满足其中 1 个维度但存在局限，或仅作为有用的背景上下文。常见情形：文件涉及相关子领域但需大幅调整；文件含背景知识但缺少任务细节；文件是因元数据或被引文献中的关键词命中而非正文命中。
+不相关（Irrelevant）：多数维度不达标——文件来自不相关的行业，或用途不同（例如科研场景中的管理 / 流程文档，或专家级场景中的通用入门材料）。
+
+[返回格式]
+{
+  "highly_relevant_files": [
+    {"sandbox_path": "文件在 sandbox 中的路径", "relevance": "与场景相关的解释"}
+  ],
+  "partially_relevant_files": [
+    {"sandbox_path": "文件在 sandbox 中的路径", "relevance": "与场景相关的解释"}
+  ],
+  "irrelevant_files": [
+    {"sandbox_path": "文件在 sandbox 中的路径", "reason": "不满足要求的原因"}
+  ]
+}
+
+[User]
+请根据以下 workflow 场景要求搜索所需文件。
+
+[场景]
+场景：&lt;SCENARIO_TITLE&gt;
+
+[Workflow]
+&lt;NUMBERED_WORKFLOW_STEPS&gt;
+
+[所需文件描述]
+&lt;REQUIRED_FILE_TYPES_AND_PURPOSES&gt;
+
+[文件保存路径]
+将所有文件保存到：/home/workspace/search_files
+
+[收尾消息]
+基于已搜索并检查过的文件，以 JSON 格式返回结果。</code></pre>
+
+  <h3>F.3 题目与 Rubric 生成提示词 Task question and rubric generation prompt</h3>
+  <details>
+    <summary><b>英文原文 · Original English</b>（点击展开）</summary>
+    <pre><code>[System]
+You are a professional productivity task question designer. Based on workflow scenarios and retrieved files, design high-quality productivity questions and generate rubric scoring criteria.
+
+**File System**
+- `/mnt/user-data/uploads` -- Relevant files have been uploaded here. Read directly from this path.
+  - Each file may have a companion **preprocessed folder** (same name as the file, without extension) containing `content.md` and extracted images. These are provided **only to help you understand the file content** -- do NOT treat them as attachments for the question.
+- `/home/workspace` -- Scratch space for temp files and intermediate work. Not visible externally.
+- `/mnt/user-data/outputs` -- Copy selected **original files** (not preprocessed folders) from `/mnt/user-data/uploads` here as question attachments. Don't include other files.
+
+**Your Core Tasks**
+1. Thoroughly understand the content of the provided files.
+2. Based on the workflow and file content, design a question that requires producing a real deliverable.
+4. Generate verifiable rubric scoring criteria.
+
+**Question Design Principles**
+- You must analyze the files in detail before designing questions. Do not skip file analysis and jump directly to question design.
+- Questions should reflect real-world work requirements, require multi-step reasoning and operations, and be closely related to the attachment content.
+- Deliverable types: pdf, pptx, xlsx. Choose the deliverable type that best fits the task nature.
+- Not all provided files need to be included; you can choose the most suitable files for the question.
+- You can adjust and enrich the workflow appropriately based on the file content.
+- Keep the question description concise: do NOT embed all details from the attachments into the question text. The question should set the task goal and context; solvers are expected to open the attachments and infer the specifics themselves.
+- Questions should ideally test the model's ability to extract information from complex file structures (e.g., nested tables, multi-sheet workbooks, structured spreadsheets, or hierarchically organized documents).
+
+**Rubric Rules**
+1. Source-backed and verifiable: Each criterion must clearly determine "satisfied/not satisfied"; the basis must come from the question description or attachment content. Do not fabricate requirements or values without a source.
+2. Content category (category=content): Assesses information retrieval, multi-step reasoning, and specific operations required to complete the task.
+3. Form category (category=form): Assesses the structural and formatting requirements of the deliverable.
+
+**Return Format**
+After completing file analysis, first copy the selected attachments from /mnt/user-data/uploads to /mnt/user-data/outputs, then return the following JSON:
+{"question": {"title": "...", "description": "...", "deliverable": {"type": "pdf|pptx|xlsx|docx", "filename": "..."}, "attachments": [{"filename": "...", "reason": "..."}]},
+ "rubric": [{"criterion": "...", "category": "content|form", "points": 2, "source": "..."}]}
+You have at most &lt;MAX_STEPS&gt; steps.</code></pre>
+  </details>
+  <pre class="zh-code"><code>[System]
+你是一名专业的生产力任务出题人。请基于 workflow 场景与检索到的文件，设计高质量的生产力题目，并生成 rubric 评分标准。
+
+**文件系统**
+- `/mnt/user-data/uploads` —— 相关文件已上传至此。直接从该路径读取。
+  - 每个文件可能带有一个同名（不含扩展名）的**预处理文件夹**，内含 `content.md` 和抽取出的图像。它们**仅供你理解文件内容**——不要把这些当作题目的附件。
+- `/home/workspace` —— 临时文件与中间工作的草稿空间，对外不可见。
+- `/mnt/user-data/outputs` —— 将选中的**原始文件**（不是预处理文件夹）从 `/mnt/user-data/uploads` 复制到这里作为题目附件。不要包含其他文件。
+
+**你的核心任务**
+1. 彻底理解所提供的文件内容。
+2. 基于 workflow 和文件内容，设计一道要求产出真实交付物的题目。
+4. 生成可验证的 rubric 评分标准。
+
+**题目设计原则**
+- 你必须先详细分析文件，再设计题目。不要跳过文件分析直接出题。
+- 题目应反映真实工作要求，需要多步推理与操作，并与附件内容紧密相关。
+- 交付物类型：pdf、pptx、xlsx。选择最契合任务性质的交付物类型。
+- 并非所有提供的文件都需要纳入，你可以为题目挑选最合适的文件。
+- 你可以根据文件内容适当调整和丰富 workflow。
+- **保持题目描述简洁**：不要把附件中的所有细节都塞进题目文本。题目应设定任务目标与背景；求解者应当打开附件、自行推断具体细节。
+- 题目最好能检验模型从复杂文件结构（例如嵌套表格、多 sheet 工作簿、结构化电子表格或层次化组织的文档）中提取信息的能力。
+
+**Rubric 规则**
+1. 有据可依且可验证（Source-backed and verifiable）：每条判据都必须能明确判定“满足 / 不满足”；依据必须来自题目描述或附件内容。不得在没有来源的情况下捏造要求或数值。
+2. 内容类（category=content）：评估完成任务所需的信息检索、多步推理和具体操作，例如从附件中抽取关键数据、按指定逻辑计算或总结、执行特定分析步骤。
+3. 形式类（category=form）：评估交付物的结构与格式要求，例如文件格式、章节结构、图表数量、命名规范。
+
+**返回格式**
+完成文件分析后，先把选中的附件从 /mnt/user-data/uploads 复制到 /mnt/user-data/outputs，然后返回以下 JSON：
+{
+  "question": {
+    "title": "题目标题",
+    "description": "详细题目描述（背景上下文、任务要求、交付要求）",
+    "deliverable": {"type": "pdf|pptx|xlsx|docx", "filename": "建议文件名"},
+    "attachments": [{"filename": "附件文件名（已复制到 outputs 目录）", "reason": "选择该附件的理由"}]
+  },
+  "rubric": [
+    {"criterion": "具体可验证的评分描述", "category": "content|form", "points": 2, "source": "rubric 的来源依据以及完成它所需的思路"}
+  ]
+}
+你最多有 &lt;MAX_STEPS&gt; 步。任务完成时即返回结果。
+
+[User]
+请基于以下 workflow 场景与检索到的文件，设计一道生产力题目并生成 rubric 评分标准。
+[职业名称] &lt;JOB_TITLE&gt;
+[场景描述] 场景标题：&lt;SCENARIO_TITLE&gt;
+[Workflow 描述] &lt;NUMBERED_WORKFLOW_STEPS&gt;
+[相关文件]（已上传至 /mnt/user-data/uploads，标注了相关性类型）
+注意：预处理文件夹仅供你理解文件内容，只有原始文件可用作题目附件。
+&lt;FILE_PATHS_RELEVANCE_AND_PREPROCESSED_FOLDERS&gt;
+请开始分析文件并设计题目，然后以 JSON 格式返回结果。</code></pre>
+
+  <h3>F.4 专家求解提示词 Expert solving prompt</h3>
+  <details>
+    <summary><b>英文原文 · Original English</b>（点击展开）</summary>
+    <pre><code>[System]
+You are a capable, resourceful AI Agent. You cut through ambiguity, plan before acting, and deliver high-quality results.
+
+**File System**
+- `/mnt/user-data/uploads` - User-uploaded files. Read directly from this path.
+- `/home/workspace` - Scratch space for temp files and intermediate work. Not visible to the user.
+- `/mnt/user-data/outputs` - Save final deliverables here before replying. Files not copied here are invisible to the user.
+
+You have at most &lt;MAX_STEPS&gt; steps to complete the task.
+
+[User]
+Please complete the following work task.
+
+[Task Title]
+&lt;TASK_TITLE&gt;
+
+[Task Description]
+&lt;TASK_INSTRUCTION&gt;
+
+[Deliverable]
+- File type: &lt;DELIVERABLE_TYPE&gt;
+- Filename: &lt;DELIVERABLE_FILENAME&gt;
+
+[Input Attachments]
+&lt;ATTACHMENT_PATHS_AND_DESCRIPTIONS&gt;
+Input attachments have been uploaded to the /mnt/user-data/uploads/ directory.
+
+Please first review the content of the input attachments, then complete the task as required. Save the output file to the /mnt/user-data/outputs/ directory.</code></pre>
+  </details>
+  <pre class="zh-code"><code>[System]
+你是一名能干、足智多谋的 AI Agent。你能拨开模糊之处、先计划再行动，并交付高质量的结果。
+
+**文件系统**
+- `/mnt/user-data/uploads` —— 用户上传的文件。直接从该路径读取。
+- `/home/workspace` —— 临时文件与中间工作的草稿空间。对用户不可见。
+- `/mnt/user-data/outputs` —— 回复前将最终交付物保存到这里。未复制到此处的文件对用户不可见。
+
+你最多有 &lt;MAX_STEPS&gt; 步来完成任务。
+
+[User]
+请完成以下工作任务。
+
+[任务标题]
+&lt;TASK_TITLE&gt;
+
+[任务描述]
+&lt;TASK_INSTRUCTION&gt;
+
+[交付物]
+- 文件类型：&lt;DELIVERABLE_TYPE&gt;
+- 文件名：&lt;DELIVERABLE_FILENAME&gt;
+
+[输入附件]
+&lt;ATTACHMENT_PATHS_AND_DESCRIPTIONS&gt;
+输入附件已上传至 /mnt/user-data/uploads/ 目录。
+
+请先查看输入附件的内容，然后按要求完成任务。将输出文件保存到 /mnt/user-data/outputs/ 目录。</code></pre>
+</section>
+
+<!-- ================= APPENDIX G ================= -->
+<section id="appG">
+  <h2 class="sec">附录 G · 种子任务示例：律师 Appendix G · Seed Task Example: Lawyers</h2>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>As an example of the seed task source, we list the task statements for the Lawyers occupation from the O*NET seed task file. The occupation code is 23-1011.00.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>作为种子任务来源的一个示例，我们列出 O*NET 种子任务文件中律师（Lawyers）职业的任务陈述。职业代码为 23-1011.00。</p>
+  </div>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>英文原文 Original</th><th>中文翻译 Translation</th><th>类别</th></tr></thead>
+    <tbody>
+      <tr><td>3774</td><td>Interpret laws, rulings and regulations for individuals and businesses.</td><td>为个人和企业解释法律、裁决和法规。</td><td>Core 核心</td></tr>
+      <tr><td>3775</td><td>Analyze the probable outcomes of cases, using knowledge of legal precedents.</td><td>运用法律先例知识分析案件的可能结果。</td><td>Core</td></tr>
+      <tr><td>3778</td><td>Gather evidence to formulate defense or to initiate legal actions by such means as interviewing clients and witnesses to ascertain the facts of a case.</td><td>收集证据以制定辩护方案或发起法律诉讼，手段包括采访当事人和证人以查明案件事实。</td><td>Core</td></tr>
+      <tr><td>3779</td><td>Represent clients in court or before government agencies.</td><td>在法庭或政府机构前代理当事人。</td><td>Core</td></tr>
+      <tr><td>3777</td><td>Evaluate findings and develop strategies and arguments in preparation for presentation of cases.</td><td>评估调查发现，制定策略与论点，为案件陈述做准备。</td><td>Core</td></tr>
+      <tr><td>3773</td><td>Advise clients concerning business transactions, claim liability, advisability of prosecuting or defending lawsuits, or legal rights and obligations.</td><td>就商业交易、索赔责任、提起或应诉的可取性、以及法律权利与义务向当事人提供建议。</td><td>Core</td></tr>
+      <tr><td>3780</td><td>Examine legal data to determine advisability of defending or prosecuting lawsuit.</td><td>审查法律数据，以判断应诉或起诉是否可取。</td><td>Core</td></tr>
+      <tr><td>20877</td><td>Prepare, draft, and review legal documents, such as wills, deeds, patent applications, mortgages, leases, and contracts.</td><td>准备、起草并审查法律文件，如遗嘱、契据、专利申请、抵押、租约和合同。</td><td>Core</td></tr>
+      <tr><td>3783</td><td>Study Constitution, statutes, decisions, regulations, and ordinances of quasi-judicial bodies to determine ramifications for cases.</td><td>研究宪法、法规、判决、规章以及准司法机构的条例，以确定其对案件的影响。</td><td>Core</td></tr>
+      <tr><td>3786</td><td>Negotiate settlements of civil disputes.</td><td>协商民事纠纷的和解。</td><td>Core</td></tr>
+      <tr><td>3789</td><td>Supervise legal assistants.</td><td>监督法律助理。</td><td>Core</td></tr>
+      <tr><td>23992</td><td>Negotiate contractual agreements.</td><td>谈判合同协议。</td><td>Core</td></tr>
+      <tr><td>3787</td><td>Confer with colleagues with specialties in appropriate areas of legal issue to establish and verify bases for legal proceedings.</td><td>与相关法律领域的专家同事商议，以确立并核实法律程序的依据。</td><td>Core</td></tr>
+      <tr><td>3788</td><td>Search for and examine public and other legal records to write opinions or establish ownership.</td><td>检索并审查公共及其他法律记录，以撰写意见或确立所有权。</td><td>Core</td></tr>
+      <tr><td>3790</td><td>Perform administrative and management functions related to the practice of law.</td><td>履行与法律执业相关的行政与管理职能。</td><td>Core</td></tr>
+      <tr><td>3776</td><td>Present and summarize cases to judges and juries.</td><td>向法官和陪审团陈述并总结案件。</td><td>Supplemental 补充</td></tr>
+      <tr><td>3781</td><td>Select jurors, argue motions, meet with judges, and question witnesses during the course of a trial.</td><td>在审判过程中遴选陪审员、就动议进行辩论、会见法官并询问证人。</td><td>Supplemental</td></tr>
+      <tr><td>3782</td><td>Present evidence to defend clients or to prosecute defendants in criminal or civil litigation.</td><td>在刑事或民事诉讼中出示证据，为当事人辩护或指控被告。</td><td>Supplemental</td></tr>
+      <tr><td>3792</td><td>Probate wills and represent and advise executors and administrators of estates.</td><td>认证遗嘱，并代理和建议遗产的遗嘱执行人与管理人。</td><td>Supplemental</td></tr>
+      <tr><td>3785</td><td>Prepare legal briefs and opinions, and file appeals in state and federal courts of appeal.</td><td>准备法律诉状与意见书，并在州和联邦上诉法院提起上诉。</td><td>Supplemental</td></tr>
+      <tr><td>3791</td><td>Act as agent, trustee, guardian, or executor for businesses or individuals.</td><td>担任企业或个人的代理人、受托人、监护人或遗嘱执行人。</td><td>Supplemental</td></tr>
+      <tr><td>3793</td><td>Help develop federal and state programs, draft and interpret laws and legislation, and establish enforcement procedures.</td><td>协助制定联邦和州项目，起草并解释法律与立法，确立执行程序。</td><td>Supplemental</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ================= APPENDIX H ================= -->
+<section id="appH">
+  <h2 class="sec">附录 H · 生成示例 Appendix H · Example</h2>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>We include one generated example from the synthesis pipeline. The generated task is titled "Election Contest Legal Analysis and Litigation Strategy Memorandum." The original corpus for this example comes from the first sample in the DESIGNER sample set, following the corpus source described in Section 3.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>我们给出合成流水线产出的一个示例。生成的任务题为《选举争议法律分析与诉讼策略备忘录》（Election Contest Legal Analysis and Litigation Strategy Memorandum）。该示例的原始语料来自 DESIGNER 采样集中的第一条样本，语料来源与第 3 节所述一致。</p>
+  </div>
+
+  <h3>H.1 示例 Workflow Example workflow</h3>
+  <details>
+    <summary><b>英文原文 · Original English</b></summary>
+    <pre><code>[Workflow]
+1. Research and interpret relevant election contest statutes and regulations.
+2. Examine election records and certification documents to identify potential grounds for contesting the results.
+3. Analyze legal precedents from similar contested elections.
+4. Evaluate legal arguments, including equal protection claims and Voting Rights Act challenges.
+5. Develop a litigation strategy and prepare legal briefs for potential state and federal court proceedings.</code></pre>
+  </details>
+  <pre class="zh-code"><code>[Workflow]
+1. 研究并解释相关的选举争议法规与条例。
+2. 审查选举记录与认证文件，识别可对选举结果提出异议的潜在理由。
+3. 分析类似争议选举中的法律先例。
+4. 评估法律论点，包括平等保护主张和《投票权法》（Voting Rights Act）挑战。
+5. 制定诉讼策略，并为可能的州与联邦法院程序准备法律文书。</code></pre>
+
+  <h3>H.2 示例题目描述 Example question description</h3>
+  <details>
+    <summary><b>英文原文 · Original English</b>（较长，点击展开）</summary>
+    <pre><code>Background Context:
+You are a senior attorney at a law firm specializing in election law. Your client, a losing candidate in a recent Virginia General Assembly election, is considering contesting the election results. The certified results show your client lost by 0.8% of the total votes cast. Additionally, there are concerns about mail-in ballots that were received after election day but postmarked before election day being counted, similar to the issue in Bost v. Illinois State Bd. of Elections.
+
+Task Requirements:
+Prepare a comprehensive legal memorandum analyzing the viability of an election contest and developing a litigation strategy. Your memorandum must:
+
+1. Analyze the Virginia recount and contest statutes to determine:
+   - Whether your client is eligible to request a recount based on the margin of victory
+   - The specific filing deadlines and procedural requirements for initiating a recount petition
+   - The appropriate court venue for filing the petition
+   - The bond requirements for contesting a General Assembly election
+
+2. Apply the precedent from Bost v. Illinois State Bd. of Elections (2026) to assess:
+   - Whether your client has standing to challenge the counting of mail-in ballots received after election day
+   - The legal arguments supporting standing based on the Supreme Court's majority opinion
+   - Potential counterarguments based on the dissenting opinion
+   - How the concurrence's pocketbook injury theory might strengthen or weaken your position
+
+3. Develop a litigation strategy that addresses:
+   - The sequence of legal actions (recount petition followed by contest, or direct contest)
+   - Specific grounds for contest under Virginia law that would have probable impact on the election outcome
+   - Timeline for all required filings and proceedings
+   - Evidence preservation and discovery considerations
+
+Delivery Requirements:
+Prepare a formal legal memorandum in PDF or DOCX format with the following sections:
+- Executive Summary (maximum 1 page)
+- Legal Framework Analysis (Virginia recount and contest statutes)
+- Standing Analysis (application of Bost precedent)
+- Litigation Strategy and Recommendations
+- Timeline and Procedural Checklist
+- Conclusion
+
+The memorandum should be professionally formatted with proper legal citations, clear headings, and actionable recommendations.</code></pre>
+  </details>
+  <pre class="zh-code"><code>背景上下文：
+你是一家专精选举法的律师事务所的资深律师。你的当事人是近期弗吉尼亚州议会选举中的一名落选候选人，正在考虑对选举结果提出异议。经认证的结果显示，你的当事人以总票数 0.8% 的差距落败。此外，对于“选举日之后收到、但邮戳日期在选举日之前的邮寄选票被计入”存在担忧，这与 Bost v. Illinois State Bd. of Elections 一案中的问题类似。
+
+任务要求：
+准备一份全面的法律备忘录，分析提出选举异议的可行性并制定诉讼策略。你的备忘录必须：
+
+1. 分析弗吉尼亚州的重新计票与选举争议法规，以确定：
+   - 基于胜败差距，你的当事人是否有资格申请重新计票
+   - 提起重新计票申请的具体提交期限与程序要求
+   - 提交申请的适当法院管辖地
+   - 对州议会选举提出异议的保证金要求
+
+2. 运用 Bost v. Illinois State Bd. of Elections（2026）一案的先例，评估：
+   - 你的当事人是否具有挑战“选举日后收到的邮寄选票被计入”的原告资格（standing）
+   - 基于最高法院多数意见、支持原告资格的法律论点
+   - 基于异议意见的潜在反驳论点
+   - 协同意见（concurrence）中的“钱袋损害”（pocketbook injury）理论将如何加强或削弱你的立场
+
+3. 制定一项诉讼策略，涵盖：
+   - 法律行动的顺序（先提重新计票申请再提异议，或直接提异议）
+   - 依弗吉尼亚州法律、可能对选举结果产生实际影响的具体异议理由
+   - 所有必需提交与程序的时间表
+   - 证据保全与证据开示（discovery）方面的考量
+
+交付要求：
+以 PDF 或 DOCX 格式准备一份正式的法律备忘录，包含以下章节：
+- 执行摘要（Executive Summary，最多 1 页）
+- 法律框架分析（弗吉尼亚州重新计票与选举争议法规）
+- 原告资格分析（对 Bost 先例的运用）
+- 诉讼策略与建议
+- 时间表与程序清单
+- 结论
+
+备忘录应具备专业排版，包含规范的法律引注、清晰的标题和可执行的建议。</code></pre>
+
+  <h3>H.3 示例 Rubric Example rubric</h3>
+  <details>
+    <summary><b>英文原文 · Original English</b>（18 条，点击展开）</summary>
+    <pre><code>[Rubric]
+1. criterion: Correctly identifies that a recount petition is permissible because the 0.8% margin is within the 1% threshold specified in Virginia law
+   category: content
+   source: Virginia Recounts and Contests document states: "A petition for a recount may be filed only if there is a difference of not more than one percent (1%) of the total vote cast"
+
+2. criterion: Accurately states the 10-day filing deadline for recount petitions from the date of certification
+   category: content
+   source: Virginia document states: "a petition for a recount ... shall be filed within 10 days from the day the State Board or the electoral board certifies the result"
+
+3. criterion: Identifies the correct venue for filing a General Assembly election contest petition (circuit court where the challenged candidate resides)
+   category: content
+   source: Virginia document states: "For non-statewide offices, the petition must be filed in the circuit court of the county or city in which the candidate being challenged resides"
+
+4. criterion: Correctly identifies the bond requirement for contesting a General Assembly election as $100 per precinct
+   category: content
+   source: Virginia document states: "the contestant must post a surety bond in the amount of $100 for each precinct contained in whole or in part of the district contested"
+
+5. criterion: Accurately explains the standing holding from Bost v. Illinois State Bd. of Elections that candidates have standing to challenge vote-counting rules based on their interest in a fair electoral process
+   category: content
+   source: Bost case syllabus states: "As a candidate for office, Congressman Bost has standing to challenge the rules that govern the counting of votes in his election"
+
+6. criterion: Correctly identifies that under Bost, candidates do not need to show a substantial risk of election loss to establish standing
+   category: content
+   source: Bost majority opinion states: "Candidates do not need to show a substantial risk that a rule will cause them to lose the election ..."
+
+7. criterion: Identifies and explains the reputational harm theory from Bost as a basis for standing (erosion of public confidence undermines political legitimacy)
+   category: content
+   source: Bost opinion states: "Rules that undermine the integrity of the electoral process also undermine the winner's political legitimacy" and "reputational harms are classic Article III injuries"
+
+8. criterion: Addresses the dissenting opinion's counterargument that the interest in fair elections is a generalized grievance common to all voters
+   category: content
+   source: Bost dissent states: "the interest in a fair electoral process is common to all members of the voting public" and candidates cannot sue based only on "generalized grievances about the conduct of government"
+
+9. criterion: Explains Justice Barrett's concurrence regarding pocketbook injury and mitigation costs as an alternative standing theory
+   category: content
+   source: Bost concurrence states: "Congressman Bost has standing because he has suffered a traditional pocketbook injury" from costs incurred "to mitigate or avoid the substantial risk of harm"
+
+10. criterion: Correctly identifies the notice deadline for contesting a General Assembly election (30 days after election or 3 days after recount conclusion, whichever is later)
+    category: content
+    source: Virginia document states: "Notice must be submitted within thirty days following the date of the election or three days after the conclusion of a recount, whichever is later"
+
+11. criterion: Identifies the required grounds for contest (eligibility objections or conduct/results objections with probable impact on outcome)
+    category: content
+    source: Virginia document states grounds must include "Objections to the contestee's eligibility based on specific allegations" or "Objections to the conduct or results of the election, accompanied by specific allegations that, if proven true, would have a probable impact on the outcome"
+
+12. criterion: Provides a logically sequenced litigation strategy addressing whether to pursue recount first or proceed directly to contest
+    category: content
+    source: Requires multi-step reasoning based on Virginia document provisions about recount procedures (Section 15.2) and contest procedures (Section 15.3)
+
+13. criterion: Includes a timeline or procedural checklist covering all key deadlines (recount petition, preliminary hearing, contest notice, contestee answer, depositions)
+    category: content
+    source: Requires synthesis of multiple deadlines from Virginia document: 10 days for recount petition, 5-7 days for preliminary hearing, 30 days/3 days for contest notice, 10 days for contestee answer, 20-30 days for depositions
+
+14. criterion: Memorandum includes all six required sections (Executive Summary, Legal Framework Analysis, Standing Analysis, Litigation Strategy, Timeline/Checklist, Conclusion)
+    category: form
+    source: Question delivery requirements specify six required sections
+
+15. criterion: Document is properly formatted as a legal memorandum with clear headings, professional formatting, and proper legal citations
+    category: form
+    source: Question delivery requirements specify "formally formatted with proper legal citations, clear headings, and actionable recommendations"
+
+16. criterion: Executive Summary is present and does not exceed 1 page
+    category: form
+    source: Question delivery requirements specify "Executive Summary (maximum 1 page)"
+
+17. criterion: Legal citations reference both the Virginia Code sections and the Bost case with appropriate pinpoint citations
+    category: form
+    source: Question requires "proper legal citations" and attachments contain specific Code sections (Sections 24.2-800 through 24.2-814) and Bost case citations
+
+18. criterion: Provides actionable recommendations rather than merely summarizing legal principles
+    category: content
+    source: Question delivery requirements specify "actionable recommendations"</code></pre>
+  </details>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>中文翻译 Translation</th><th>类别</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>正确指出可提起重新计票申请，因为 0.8% 的差距在弗吉尼亚州法律规定的 1% 阈值之内</td><td>content</td></tr>
+      <tr><td>2</td><td>准确说明重新计票申请自认证之日起 10 天的提交期限</td><td>content</td></tr>
+      <tr><td>3</td><td>指出州议会选举争议申请的正确管辖法院（被挑战候选人住所地的巡回法院）</td><td>content</td></tr>
+      <tr><td>4</td><td>正确指出州议会选举异议的保证金要求为每个选区 100 美元</td><td>content</td></tr>
+      <tr><td>5</td><td>准确解释 Bost 案关于原告资格的裁判要旨：候选人基于对公平选举程序的利益而具有挑战计票规则的原告资格</td><td>content</td></tr>
+      <tr><td>6</td><td>正确指出，依 Bost 案，候选人无需证明存在“很可能败选”的风险即可确立原告资格</td><td>content</td></tr>
+      <tr><td>7</td><td>识别并解释 Bost 案中的声誉损害理论作为原告资格的依据（公众信任被侵蚀会削弱政治正当性）</td><td>content</td></tr>
+      <tr><td>8</td><td>回应异议意见的反驳：对公平选举的利益是所有选民共有的普遍性申诉（generalized grievance）</td><td>content</td></tr>
+      <tr><td>9</td><td>解释 Barrett 大法官协同意见中的“钱袋损害”（pocketbook injury）与减损成本，作为一种替代的原告资格理论</td><td>content</td></tr>
+      <tr><td>10</td><td>正确指出州议会选举异议的通知期限（选举后 30 天，或重新计票结束后 3 天，以较晚者为准）</td><td>content</td></tr>
+      <tr><td>11</td><td>指出提出异议所必需的理由（针对资格的异议，或针对选举行为 / 结果、且若属实将很可能影响结果的异议）</td><td>content</td></tr>
+      <tr><td>12</td><td>给出逻辑有序的诉讼策略，处理“先申请重新计票还是直接提异议”的问题</td><td>content</td></tr>
+      <tr><td>13</td><td>包含覆盖所有关键期限的时间表或程序清单（重新计票申请、初步听证、异议通知、被异议人答辩、取证）</td><td>content</td></tr>
+      <tr><td>14</td><td>备忘录包含全部六个必需章节（执行摘要、法律框架分析、原告资格分析、诉讼策略、时间表 / 清单、结论）</td><td>form</td></tr>
+      <tr><td>15</td><td>文档被正确排版为法律备忘录，标题清晰、格式专业、法律引注规范</td><td>form</td></tr>
+      <tr><td>16</td><td>执行摘要存在且不超过 1 页</td><td>form</td></tr>
+      <tr><td>17</td><td>法律引注同时引用弗吉尼亚州法典相关条款与 Bost 案，并带有恰当的精确定位引注（pinpoint citation）</td><td>form</td></tr>
+      <tr><td>18</td><td>给出可执行的建议，而非仅仅总结法律原则</td><td>content</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The source workflow starts from a legal scenario involving a contested Virginia Attorney General election and asks the model to move from statutory interpretation and record review to precedent analysis, argument evaluation, and litigation planning. The generated question instantiates this workflow as a solver-facing task: it asks for a comprehensive legal memorandum with six required sections, including an executive summary, legal framework analysis, standing analysis, litigation strategy and recommendations, a timeline and procedural checklist, and a conclusion. The substantive task requires the solver to analyze Virginia recount and contest statutes, apply <i>Bost v. Illinois State Board of Elections</i> to candidate standing for challenging late-counted mail-in ballots, and recommend a litigation sequence covering recount, contest, evidence preservation, and discovery considerations.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>源 workflow 从一个涉及弗吉尼亚州总检察长选举争议的法律场景出发，要求模型从法规解释与记录审查，推进到先例分析、论点评估和诉讼规划。生成的题目把这一 workflow 实例化为一个面向求解者的任务：要求产出一份包含六个必需章节的全面法律备忘录——执行摘要、法律框架分析、原告资格分析、诉讼策略与建议、时间表与程序清单，以及结论。该实质性任务要求求解者分析弗吉尼亚州的重新计票与选举争议法规，将 <i>Bost v. Illinois State Board of Elections</i> 一案适用于“候选人挑战迟计邮寄选票的原告资格”问题，并就涵盖重新计票、选举异议、证据保全和证据开示的诉讼顺序提出建议。</p>
+  </div>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The rubric evaluates whether the response identifies the 1% recount threshold, the 10-day recount petition deadline, the correct venue for a General Assembly contest, the bond requirement, and the contest notice deadline. It also checks whether the response explains the majority, dissenting, and concurring standing theories in <i>Bost</i>, provides a coherent litigation strategy, includes the requested memorandum sections, uses proper legal citations, and gives actionable recommendations rather than only summarizing legal principles.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>该 rubric 评估回答是否识别出 1% 的重新计票阈值、10 天的重新计票申请期限、州议会选举异议的正确管辖法院、保证金要求以及异议通知期限。它还检查回答是否解释了 <i>Bost</i> 案中多数意见、异议意见和协同意见各自的原告资格理论，是否给出连贯的诉讼策略，是否包含所要求的备忘录章节，是否使用规范的法律引注，以及是否给出可执行的建议而非仅仅总结法律原则。</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">关于参考文献 About the References</h2>
+  <div class="pair">
+    <p class="en"><span class="tag">EN</span>The original paper concludes with a list of references. The text source used for this translation (extracted from the LaTeX) has the bibliography removed, so the reference list is not reproduced here. Please consult the original PDF (arXiv:2611.08219v1) for the complete bibliography, including all cited works such as ReAct, Toolformer, WebArena, GDPval, DESIGNER, O*NET, GRPO, verl, and ms-swift.</p>
+    <p class="zh"><span class="tag zh-tag">译</span>原论文末尾附有完整的参考文献列表。本翻译所依据的正文源（从 LaTeX 提取）已剔除参考文献，因此此处不复现该列表。完整的文献目录请参阅原文 PDF（arXiv:2611.08219v1），其中包含所引用的全部工作，如 ReAct、Toolformer、WebArena、GDPval、DESIGNER、O*NET、GRPO、verl 和 ms-swift 等。</p>
+  </div>
+</section>
+
+<footer>
+  Agent-R² 原文翻译版 · 基于 arXiv:2611.08219v1（2026-11-05）· 生成于 2026-12-08<br>
+  翻译忠实于原文，专业术语保留英文；公式以 LaTeX（MathJax）渲染；图表保留原图并附中英双语图注。<br>
+  配套阅读报告：<a href="Agent-R2-阅读报告.html">Agent-R2-阅读报告.html</a>
+</footer>
+
+</div>
+</body>
+</html>

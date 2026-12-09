@@ -1,0 +1,479 @@
+[
+ {
+  "kind": "figure",
+  "num": "1",
+  "page": 1,
+  "caption": "Figure 1 Performance and cost of mainstream harnesses and Freehand. Five-benchmark mean score vs. per-task cost (log scale). All baselines lie in the shaded region bounded by dashed lines from Freehand (costlier and lower-scoring); Freehand achieves the highest score and lowest cost in all 11 settings (Table 2).",
+  "file": "figures/fig-01.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.102,
+   0.296,
+   0.9,
+   0.852
+  ],
+  "label": "fig:teaser",
+  "source_files": [
+   "figures/fig1_teaser.pdf"
+  ],
+  "tex_line": 36,
+  "refs": [
+   "§1 Introduction (L67)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "2",
+  "page": 2,
+  "caption": "Figure 2 Architecture comparison between mainstream harnesses and Freehand. Mainstream harnesses wrap the model in behavioral rules, runtime reminders, preset tool suites, and threshold auto-compaction, whereas Freehand exposes only a ∼200-word runtime description, a single bash interface, and runtime context self-management.",
+  "file": "figures/fig-02.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.12,
+   0.076,
+   0.878,
+   0.257
+  ],
+  "label": "fig:method",
+  "source_files": [
+   "figures/fig2_method.pdf"
+  ],
+  "tex_line": 44,
+  "refs": [
+   "§1 Introduction (L65)",
+   "§3 \\method (L120)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "3",
+  "page": 7,
+  "caption": "Figure 3 Average performance across the ten GPT-6-astra and Claude Opus 5.5 settings. Mean score, per-task cost, and normalized net runtime of each harness across five benchmarks and two models (per- setting results in Table 2; runtime normalization and controlled validation in Appendix H; the score axis starts at 50).",
+  "file": "figures/fig-03.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.071,
+   0.891,
+   0.223
+  ],
+  "label": "fig:means",
+  "source_files": [
+   "figures/fig_means.pdf"
+  ],
+  "tex_line": 143,
+  "refs": [
+   "§4.2 Main Results (L150)",
+   "§H Normalized Runtime Accounting and Contro (L879)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "4",
+  "page": 9,
+  "caption": "Figure 4 Controlled factor ablations inside the Freehand loop on Agents’ Last Exam and Terminal- Bench 4 (GPT-6-astra). Across (a) Agents’ Last Exam (3 rounds) and (b) Terminal-Bench 4 (5 rounds, alongside mini-swe-agent and native Codex), removing context self-management raises per-task cost at unchanged accuracy, whereas restoring Codex’s prompt and specialized tools lowers accuracy while sharply inflating cost.",
+  "file": "figures/fig-04.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.071,
+   0.891,
+   0.283
+  ],
+  "label": "fig:ablation",
+  "source_files": [
+   "figures/fig2_ablation.pdf"
+  ],
+  "tex_line": 249,
+  "refs": [
+   "§5.2 Controlled Ablations and Scale Compariso (L266)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "5",
+  "page": 10,
+  "caption": "Figure 5 From crutch to cage on Terminal-Bench 4. Across three lower-tier models (left), each first- party harness outscores Freehand by 5.1–6.7 pp; across three frontier models (right), the order reverses completely (5-round means).",
+  "file": "figures/fig-05.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.14,
+   0.121,
+   0.86,
+   0.326
+  ],
+  "label": "fig:scale",
+  "source_files": [
+   "figures/fig_scale.pdf"
+  ],
+  "tex_line": 274,
+  "refs": [
+   "§5.2 Controlled Ablations and Scale Compariso (L282)",
+   "§E Controlled Ablations and Lower-Tier Scal (L576)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "6",
+  "page": 11,
+  "caption": "Figure 6 Cross-benchmark context self-management distribution and per-turn memory trajectories. (a) Share of Freehand tasks invoking transcript.json editing (bars), scaling monotonically with task horizon across text/CLI benchmarks without prompt rules on when to prune, and reaching 78–92% on GUI OSWorld 2.1 where models also insert and prune screenshots directly via transcript.json (×N: mean edits per edited task). (b) Paired context trajectories on TB-Science microarch-modeling (GPT-6-astra), contrasting Codex’s monotonic context growth (241.6K) against Freehand’s six subtask-boundary resets (48.7K peak).",
+  "file": "figures/fig-06.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.071,
+   0.891,
+   0.283
+  ],
+  "label": "fig:dynamics",
+  "source_files": [
+   "figures/fig4_dynamics.pdf"
+  ],
+  "tex_line": 287,
+  "refs": [
+   "§5.3 Trajectory-Level Behavioral Dynamics (L297)"
+  ]
+ },
+ {
+  "kind": "figure",
+  "num": "7",
+  "page": 12,
+  "caption": "Figure 7 Trajectory case studies of three harness-preset bottlenecks. (a, b) Specialized tools: Codex spends a separate tool call on every action, screen capture, and image view, whereas Freehand batches them into model-written scripts that also prune stale screenshots; OpenCode’s read tool loads an entire PDF that every later call re-sends, whereas Freehand greps the converted text. (c) Fixed limits: a hardcoded 30 s timeout forces mini-swe-agent into 334 polling steps, whereas Freehand sets its own timeouts. (d) Heavy prompts: swapping in Codex’s prompt alone triggers false refusals of a benign task. Panels (a–c) show single runs; coin stacks are to scale within each pair.",
+  "file": "figures/fig-07.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.071,
+   0.891,
+   0.577
+  ],
+  "label": "fig:cases",
+  "source_files": [
+   "figures/fig5_cases.pdf"
+  ],
+  "tex_line": 303,
+  "refs": [
+   "§5.4 Qualitative Case Studies (L310)",
+   "§5.4 Qualitative Case Studies (L316)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "1",
+  "page": 4,
+  "caption": "Table 1 Audited task-execution mechanisms across representative agent harnesses. Static call-path and isolated-request audit (Appendix A); static prefix sums default instructions and enabled built-in tool schemas, and A1 lists illustrative rules. Freehand leaves all three axes to the model.",
+  "file": "figures/tab-01.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.299,
+   0.891,
+   0.397
+  ],
+  "label": "tab:anatomy",
+  "source_files": [],
+  "tex_line": 82,
+  "refs": [
+   "§2 How Harnesses Shape Agents (L79)",
+   "§2 How Harnesses Shape Agents (L109)",
+   "§5.1 Sources of Cost Reduction (L256)",
+   "§5.1 Sources of Cost Reduction (L259)",
+   "§A Nine-Harness Mechanism Audit (L356)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "2",
+  "page": 8,
+  "caption": "Table 2 Main evaluation across five benchmarks and three frontier model families (high reasoning effort). Mean official score (%), per-task cost ($), and normalized net agent runtime (minutes; Appendix H) across evaluation rounds (per-round means ± SD in Table 5).",
+  "file": "figures/tab-02.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.153,
+   0.891,
+   0.897
+  ],
+  "label": "tab:main",
+  "source_files": [],
+  "tex_line": 153,
+  "refs": [
+   "正文开头 (L40)",
+   "§1 Introduction (L67)",
+   "§4.2 Main Results (L146)",
+   "§4.2 Main Results (L150)",
+   "§5.1 Sources of Cost Reduction (L256)",
+   "§D Complete Per-Round Results (L458)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "3",
+  "page": 17,
+  "caption": "Table 3 Architectural summary of the nine audited harnesses. Evaluated versions in Section 4 are listed separately in Table 4.",
+  "file": "figures/tab-03.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.287,
+   0.893,
+   0.816
+  ],
+  "label": "tab:audit_prov",
+  "source_files": [],
+  "tex_line": 358,
+  "refs": [
+   "§A Nine-Harness Mechanism Audit (L356)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "4",
+  "page": 20,
+  "caption": "Table 4 Benchmarks, task counts, and pinned harness versions across evaluations.",
+  "file": "figures/tab-04.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.097,
+   0.891,
+   0.408
+  ],
+  "label": "tab:eval_versions",
+  "source_files": [],
+  "tex_line": 428,
+  "refs": [
+   "§A Nine-Harness Mechanism Audit (L360)",
+   "§C Experimental Setup, Pinned Versions, and (L426)",
+   "§H.2 Controlled 5-Way Lockstep Validation (L903)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "5",
+  "page": 21,
+  "caption": "Table 5 Per-round official scores (%), costs ($), normalized net runtimes (min; Appendix H), and mean input tokens (M) across evaluation rounds.",
+  "file": "figures/tab-05.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.118,
+   0.111,
+   0.891,
+   0.676
+  ],
+  "label": "tab:all_rounds",
+  "source_files": [],
+  "tex_line": 460,
+  "refs": [
+   "§4.1 Experimental Setup (L138)",
+   "§4.2 Main Results (L155)",
+   "§5.1 Sources of Cost Reduction (L256)",
+   "§5.1 Sources of Cost Reduction (L259)",
+   "§D Complete Per-Round Results (L458)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "6",
+  "page": 22,
+  "caption": "Table 6 Controlled factor ablations on Terminal-Bench 4 and Agents’ Last Exam (GPT-6-astra). Runtimes report normalized net agent time (Appendix H).",
+  "file": "figures/tab-06.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.114,
+   0.228,
+   0.891,
+   0.363
+  ],
+  "label": "tab:ablation_full",
+  "source_files": [],
+  "tex_line": 550,
+  "refs": [
+   "§D Complete Per-Round Results (L458)",
+   "§G Statistical Significance Analysis (L645)",
+   "§G.4 Controlled Ablations and the Crutch-to-C (L806)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "7",
+  "page": 22,
+  "caption": "Table 7 Lower-tier models on Terminal-Bench 4 (63 tasks, 5 rounds). Mean ± SD score, per-task cost, normalized net runtime (Appendix H), mean input tokens, and per-round official scores (GPT-6 Sol and Claude Sonnet 5.5 at high reasoning effort; DeepSeek V4.1 Flash runs on a self-hosted deployment with DeepSeek Harness 0.2.2rc2, so API cost is omitted and paired 5-round mean runtime is reported). These 30 lower-tier rounds are evaluated separately from the 191 frontier evaluation rounds.",
+  "file": "figures/tab-07.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.114,
+   0.577,
+   0.891,
+   0.695
+  ],
+  "label": "tab:scale",
+  "source_files": [],
+  "tex_line": 578,
+  "refs": [
+   "§5.2 Controlled Ablations and Scale Compariso (L282)",
+   "§E Controlled Ablations and Lower-Tier Scal (L576)",
+   "§G Statistical Significance Analysis (L645)",
+   "§G.4 Controlled Ablations and the Crutch-to-C (L806)",
+   "§G.4 Controlled Ablations and the Crutch-to-C (L813)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "8",
+  "page": 23,
+  "caption": "Table 8 Context self-management statistics in Freehand across all five benchmarks (measured over one complete evaluation round per setting). On OSWorld 2.1, transcript.json edits include both attaching cropped screenshots for visual inspection and pruning stale images.",
+  "file": "figures/tab-08.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.125,
+   0.893,
+   0.283
+  ],
+  "label": "tab:ctx_stats",
+  "source_files": [],
+  "tex_line": 608,
+  "refs": [
+   "§F Extended Trajectory Statistics and Case  (L606)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "9",
+  "page": 26,
+  "caption": "Table 9 Stratified cross-benchmark significance tests of aggregate frontier claims. Macro ∆weights every setting equally (matching Section 4.2); Micro ∆weights settings by task count N. Cost red. denotes reduction in aggregate mean per-task cost 1 −¯cF 46.4%, 47.4%, 35.0%, 23.1%, 55.9%, and 32.9%, respectively, all p < 0.001). CIs from stratified two- level paired cluster bootstrap (20,000 replicates); two-sided p-values from stratified task-level sign-flip permutation (50,000 replicates). Macro ∆t uses normalized runtimes (Appendix H). ∗Adversarially selects the highest-scoring baseline in each setting. ‡Includes cell-level aligned OSWorld 2.1 DeepSeek Harness averages.",
+  "file": null,
+  "mode": "未裁出",
+  "label": "tab:sig_agg",
+  "source_files": [],
+  "tex_line": 679,
+  "refs": [
+   "§G.2 Cross-Benchmark Aggregate Significance a (L675)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "10",
+  "page": 26,
+  "caption": "Table 10 Leave-one-benchmark-out sensitivity for Freehand vs. first-party harnesses (macro-averaged over remaining settings). Both accuracy gains (+4.80 to +5.52 pp) and cost reductions (40.0%–54.2% mean cost; 44.3%–48.5% avg-setting) remain highly significant (p < 0.001) regardless of which benchmark is excluded.",
+  "file": "figures/tab-10.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.109,
+   0.171,
+   0.891,
+   0.291
+  ],
+  "label": "tab:sig_lobo",
+  "source_files": [],
+  "tex_line": 701,
+  "refs": [
+   "§G.2 Cross-Benchmark Aggregate Significance a (L677)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "11",
+  "page": 27,
+  "caption": "Table 11 Complete task-level paired significance tests for all 42 Freehand-versus-baseline comparisons in Table 2. †First-party harness. ∆: Freehand minus baseline score (pp); 95% CI via two-level cluster bootstrap (20,000 replicates); p: two-sided paired sign-flip permutation (50,000 replicates); pHolm: Holm– Bonferroni adjusted over all 42 score comparisons (bold indicates pHolm < 0.05). W/T/L: tasks where Freehand’s round-averaged score is higher/equal/lower. Cost R = ¯cF /¯cB (< 1: Freehand cheaper; bold indicates Holm-adjusted pcost < 0.05 over all 42 cost tests); pcost/pWilc reports sign-flip permutation and Wilcoxon signed-rank p-values on task cost differences. ∆t: normalized net runtime difference in minutes (Appendix H; bold indicates Freehand faster with p < 0.05; ‡cell-level aligned difference, raw task-level p < 0.001).",
+  "file": "figures/tab-11.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.116,
+   0.372,
+   0.891,
+   0.783
+  ],
+  "label": "tab:sig_main",
+  "source_files": [],
+  "tex_line": 735,
+  "refs": [
+   "§G.3 Complete Per-Setting Pairwise Comparison (L724)",
+   "§G.4 Controlled Ablations and the Crutch-to-C (L824)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "12",
+  "page": 28,
+  "caption": "Table 12 Task-level paired significance tests for controlled ablations (GPT-6-astra) and registered lower-tier models on Terminal-Bench 4. ∆: first-named minus second-named score (pp). The 90% bootstrap CI provides the TOST equivalence check (equivalence at a ±3 pp margin holds when the 90% CI lies inside [−3, +3]). Cost R: first-named divided by second-named mean per-task cost. Procedures as in Table 11.",
+  "file": "figures/tab-12.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.113,
+   0.704,
+   0.891,
+   0.807
+  ],
+  "label": "tab:sig_ablation",
+  "source_files": [],
+  "tex_line": 822,
+  "refs": [
+   "§G.4 Controlled Ablations and the Crutch-to-C (L806)",
+   "§G.4 Controlled Ablations and the Crutch-to-C (L808)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "13",
+  "page": 29,
+  "caption": "Table 13 Direct crutch-to-cage capability × harness interaction tests (difference-in-differences) on Terminal- Bench 4 (63 paired tasks, 5 rounds per arm). Each row tests δi = (¯sFH against zero. 95% CIs from two-level cluster bootstrap (20,000 replicates); pperm from two-sided paired sign-flip permutation (50,000 replicates); pHolm,2 adjusts across the two individual families; pt and pWilc give paired t-test and Wilcoxon signed-rank cross-checks.",
+  "file": "figures/tab-13.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.113,
+   0.154,
+   0.891,
+   0.219
+  ],
+  "label": "tab:sig_did",
+  "source_files": [],
+  "tex_line": 845,
+  "refs": [
+   "§G.4 Controlled Ablations and the Crutch-to-C (L806)",
+   "§G.4 Controlled Ablations and the Crutch-to-C (L812)",
+   "§G.4 Controlled Ablations and the Crutch-to-C (L815)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "14",
+  "page": 31,
+  "caption": "Table 14 Controlled 5-way lockstep validation summary across all five benchmarks. All five harnesses run concurrently on identical/homogeneous hardware, identical API endpoints, and the same time window over the common task set completed normally across both models (GPT-6-astra and Claude Opus 5.5, high effort) and all five harnesses (44 tasks: 20 AutomationBench, 9 ALE, 9 OSWorld 2.1, 4 TB4, 2 TB-Science; 440 trials total). Values are equal-weight macro averages across all 10 benchmark–model cells.",
+  "file": "figures/tab-14.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.143,
+   0.258,
+   0.857,
+   0.364
+  ],
+  "label": "tab:lockstep_summary",
+  "source_files": [],
+  "tex_line": 910,
+  "refs": [
+   "§H.2 Controlled 5-Way Lockstep Validation (L908)"
+  ]
+ },
+ {
+  "kind": "table",
+  "num": "15",
+  "page": 31,
+  "caption": "Table 15 Per-setting controlled 5-way lockstep runtimes (strict common-task subset). Entries report mean net agent execution time in minutes and relative ratio vs. Freehand in parentheses; bold denotes the fastest harness per row. Across all 10 cells, Freehand achieves the lowest macro-average runtime and relative ratio, closely matching the normalized main-paper hierarchy.",
+  "file": "figures/tab-15.png",
+  "mode": "裁剪",
+  "bbox": [
+   0.118,
+   0.643,
+   0.891,
+   0.819
+  ],
+  "label": "tab:lockstep_detail",
+  "source_files": [],
+  "tex_line": 929,
+  "refs": [
+   "§H.2 Controlled 5-Way Lockstep Validation (L908)"
+  ]
+ }
+]

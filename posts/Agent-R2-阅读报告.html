@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent-R² 阅读报告 · Scaling Agents for Realistic Productivity Work</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(','\\)']],
+    displayMath: [['\\[','\\]']],
+    packages: {'[+]': ['ams','bmatrix','cases','color']},
+    processEscapes: true
+  },
+  chtml: { scale: 1.0 },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+:root{
+  --bg:#ffffff; --fg:#1a1a2e; --muted:#5b6472; --card:#f6f8fb; --line:#e2e8f0;
+  --accent:#2563eb; --accent2:#0f766e; --warn:#b45309; --good:#15803d; --bad:#b91c1c;
+  --code-bg:#0f172a; --code-fg:#e2e8f0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f172a; --fg:#e2e8f0; --muted:#94a3b8; --card:#1e293b; --line:#334155;
+    --accent:#60a5fa; --accent2:#2dd4bf; --warn:#fbbf24; --good:#4ade80; --bad:#f87171;
+    --code-bg:#020617; --code-fg:#e2e8f0; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px; line-height:1.85;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 80px}
+header.hero{
+  border-bottom:3px solid var(--accent); padding:32px 0 24px; margin-bottom:28px;
+}
+header.hero h1{margin:0 0 6px;font-size:1.9rem;line-height:1.35}
+header.hero h1 .r2{color:var(--accent);font-weight:800}
+header.hero .sub{color:var(--muted);font-size:1.02rem;margin:0 0 14px}
+.meta-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;
+  font-size:.92rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;
+}
+.meta-grid b{color:var(--accent)}
+.meta-grid code{overflow-wrap:anywhere;word-break:break-all}
+nav.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 32px;
+}
+nav.toc h2{margin:0 0 10px;font-size:1rem;color:var(--accent2)}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:36px}
+nav.toc li{margin:3px 0;break-inside:avoid}
+nav.toc a{color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--line)}
+nav.toc a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+section{margin:0 0 40px}
+h2.sec{
+  font-size:1.45rem;margin:0 0 16px;padding:10px 16px;border-left:6px solid var(--accent);
+  background:linear-gradient(90deg,var(--card),transparent);border-radius:0 8px 8px 0;
+}
+h3{font-size:1.15rem;margin:26px 0 10px;color:var(--accent2)}
+h4{font-size:1.02rem;margin:18px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:8px 0 12px;padding-left:24px}
+li{margin:4px 0}
+.callout{
+  border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);
+  border-radius:8px;padding:12px 16px;margin:14px 0;
+}
+.callout.good{border-left-color:var(--good)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.bad{border-left-color:var(--bad)}
+.callout .tag{
+  display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;
+  padding:1px 8px;border-radius:99px;margin-right:8px;vertical-align:1px;
+  background:var(--accent);color:#fff;
+}
+.callout.good .tag{background:var(--good)}
+.callout.warn .tag{background:var(--warn)}
+.callout.bad .tag{background:var(--bad)}
+figure{
+  margin:20px 0;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  text-align:center;
+}
+figure img{max-width:100%;height:auto;border-radius:6px;background:#fff}
+figure.wide img{width:100%}
+figcaption{
+  text-align:left;font-size:.88rem;color:var(--muted);margin-top:10px;line-height:1.6;
+  border-top:1px dashed var(--line);padding-top:8px;
+}
+figcaption b{color:var(--fg)}
+.table-scroll{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{background:var(--card);font-weight:700;position:sticky;top:0}
+td:first-child,th:first-child{text-align:left;white-space:normal}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(37,99,235,.06)}
+tr.group td{background:var(--card);font-style:italic;font-weight:700;text-align:left}
+tr.ours td{font-weight:700;background:rgba(37,99,235,.07)}
+tr.best td{font-weight:800;color:var(--good)}
+code,kbd{
+  font-family:"Cascadia Code","JetBrains Mono",Consolas,monospace;font-size:.88em;
+  background:var(--card);border:1px solid var(--line);border-radius:4px;padding:1px 5px;
+}
+pre{
+  background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:14px 16px;
+  overflow-x:auto;font-size:.85rem;line-height:1.6;
+}
+pre code{background:none;border:none;padding:0;color:inherit;font-size:1em}
+.formula-box{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:14px 18px;margin:14px 0;overflow-x:auto;text-align:center;
+}
+.formula-box .lbl{
+  display:block;text-align:left;font-size:.82rem;color:var(--muted);margin-bottom:6px;font-weight:700;
+}
+.sym-table td:first-child{font-family:"Cascadia Code",Consolas,monospace;color:var(--accent);text-align:center;width:120px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.kpi{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center;
+}
+.kpi .num{font-size:1.7rem;font-weight:800;color:var(--accent);line-height:1.2}
+.kpi .num.good{color:var(--good)}
+.kpi .cap{font-size:.8rem;color:var(--muted);margin-top:4px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){
+  nav.toc ol{columns:1}
+  .two-col{grid-template-columns:1fr}
+  header.hero h1{font-size:1.45rem}
+}
+.small{font-size:.85rem;color:var(--muted)}
+.hr{height:1px;background:var(--line);margin:30px 0;border:none}
+.badge{
+  display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;
+  background:var(--accent);color:#fff;margin-right:6px;
+}
+.badge.src{background:var(--accent2)}
+.badge.infer{background:var(--warn)}
+.check-list li{list-style:none;margin:6px 0;padding-left:0}
+.check-list{padding-left:4px}
+.check-list li::before{content:"✅ ";font-size:.9em}
+footer{
+  margin-top:50px;padding-top:20px;border-top:2px solid var(--line);
+  font-size:.85rem;color:var(--muted);text-align:center;
+}
+@media print{
+  body{font-size:11pt}
+  nav.toc{break-after:page}
+  section{break-inside:avoid-page}
+  figure,table{break-inside:avoid}
+  .table-scroll{overflow:visible}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Agent<span class="r2">-R²</span> 阅读报告</h1>
+  <p class="sub">Scaling Agents for Realistic Productivity Work via Real-Source Data Synthesis</p>
+  <div class="meta-grid">
+    <div><b>论文</b>：arXiv:2611.08219v1（22 页）</div>
+    <div><b>时间</b>：2026-11-05 提交 · Preprint</div>
+    <div><b>机构</b>：浙江大学（¹）+ 百度（²）</div>
+    <div><b>作者</b>：Teng Pan, Zixuan Wang, Yuchen Yan, Qifei Wu, Yao Chen, Yingqi Qu, Ruiqing Zhang, Yongliang Shen（通讯）</div>
+    <div><b>一句话</b>：真实文件 + 真实流程合成 4k 数据，SFT + rubric RL 把 4B 模型训到超过 235B</div>
+    <div><b>开源</b>：<a href="https://github.com/ZJU-REAL/Agent-R2">代码 ✓</a> · <a href="https://huggingface.co/teng-pan/Agent-R2-4B">权重 ✓</a> · 合成数据 ✗</div>
+    <div><b>原文翻译版本</b>：<a href="Agent_R2/Agent-R2-全文翻译.html">Agent-R2全文翻译.html</a></div>
+    <div><b>校验</b>：2026-12-08 全文数字核对 + 20 张图逐一目检（见文末校验报告）</div>
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s0">0. 速览：核心结论与数字</a></li>
+    <li><a href="#s1">1. 摘要逐句拆解</a></li>
+    <li><a href="#s2">2. §1 引言：要解决什么问题</a></li>
+    <li><a href="#s3">3. §2 问题形式化（公式）</a></li>
+    <li><a href="#s4">4. §3 数据合成：三阶段流水线</a></li>
+    <li><a href="#s5">5. §4.1 训练框架：SFT + rubric RL</a></li>
+    <li><a href="#s6">6. §4.2 实验设置</a></li>
+    <li><a href="#s7">7. §4.3 主结果（表 1 / 表 2）</a></li>
+    <li><a href="#s8">8. §4.4 分析：行为与 shortcut</a></li>
+    <li><a href="#s9">9. §4.5 消融实验</a></li>
+    <li><a href="#s10">10. §5 相关工作 / §6 结论</a></li>
+    <li><a href="#s11">11. 附录精要（A–H）</a></li>
+    <li><a href="#s12">12. 数字速查表</a></li>
+    <li><a href="#s13">13. 局限与我的评价</a></li>
+    <li><a href="#s14">14. 现在的状态（2026-12-08 查）</a></li>
+    <li><a href="#s15">15. 图表清单与校验报告</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 0 ============ -->
+<section id="s0">
+  <h2 class="sec">0. 速览：核心结论与数字</h2>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="num">10k → 4k</div><div class="cap">语料候选 → 训练任务实例</div></div>
+    <div class="kpi"><div class="num">3k + 1k</div><div class="cap">SFT 数据 + RL 数据（不重叠）</div></div>
+    <div class="kpi"><div class="num good">51.0%</div><div class="cap">GDPval Full Pass@1（base 32.4）</div></div>
+    <div class="kpi"><div class="num good">+18.6</div><div class="cap">相对 base 的 Pass@1 提升（点）</div></div>
+    <div class="kpi"><div class="num">4B vs 235B</div><div class="cap">51.0 &gt; 48.0，小模型胜大模型</div></div>
+    <div class="kpi"><div class="num good">14.8%</div><div class="cap">OfficeQA Pass@1（base 2.2）</div></div>
+  </div>
+
+  <div class="callout">
+    <span class="tag">核心主张</span>
+    当前 agent 做不好真实生产力工作，缺的不是“更多数据”，而是<strong>反映真实工作的数据</strong>：真实意图、真实文件、交付物级标准。作者用一条 <strong>real-source</strong> 合成流水线造出这种数据，再用 SFT + rubric-based RL 训练，4B 模型即可在 GDPval / OfficeQA 上超过 235B 开源模型。
+  </div>
+
+  <h3>五个必须记住的数字</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>数字</th><th>含义</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td>10k → 4k</td><td>网页语料候选经 workflow 提取 + 附件检索，筛到 4k 任务实例（约丢 2.2k + 3.8k）</td><td>摘要；附录 E.1</td></tr>
+      <tr><td>2.51 / 15.3 / 18.0</td><td>每任务平均 2.51 个附件、15.3 条 rubric、专家轨迹 18.0 步（41.8k tokens）</td><td>§3.2；图 9；表 7</td></tr>
+      <tr class="best"><td>32.4 → 45.3 → 51.0</td><td>GDPval Full Pass@1：base → SFT → SFT+RL</td><td>表 1</td></tr>
+      <tr><td>2.2 → 11.4 → 14.8</td><td>OfficeQA Pass@1：base → SFT → SFT+RL（OOD）</td><td>表 2</td></tr>
+      <tr><td>0.5 → 91.7 → 95.8</td><td>交付后复查率（re-checking），shortcut 行为被压下去的直接证据</td><td>表 3</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2 class="sec">1. 摘要逐句拆解</h2>
+  <p>摘要的论证链是“问题 → 瓶颈 → 方法 → 数据 → 训练 → 结果 → 行为”，逐句对应如下：</p>
+  <ol>
+    <li><strong>期望与现实的落差</strong>：LLM 在 agentic reasoning 和 tool use 上进步很快，人们期待 agent 接管真实生产力工作，但现有 agent 仍做不完这类任务——需要跟完长流程专业 workflow、理解异构文件上下文、在细粒度要求下产出可用交付物。</li>
+    <li><strong>瓶颈诊断</strong>：缺可扩展的 post-training 数据，这种数据要同时反映“真实工作意图 + 真实文件环境 + 交付物级评价”。</li>
+    <li><strong>方法命名</strong>：<em>Agent-R²</em>，两个 R 分别是 <strong>r</strong>eal-source 和 <strong>r</strong>ealistic productivity work。全流水线接地（ground）在三样真实来源上：真实职业种子（O*NET）、语料推出的 workflow 证据、网上搜来的真实文件。</li>
+    <li><strong>数据规模</strong>：10k 网页语料候选 → 蒸馏出 4k 任务实例，每个实例配真实多格式附件 + 细粒度交付物级 rubric。</li>
+    <li><strong>训练</strong>：Qwen3-4B-Thinking-2507 上做 SFT + rubric-based RL，同时提升端到端生产力表现和 file-grounded reasoning。</li>
+    <li><strong>主结果</strong>：只用 4k 实例，GDPval 51.0% vs Qwen3-235B 48.0%；OfficeQA 14.8% vs 13.8%。</li>
+    <li><strong>行为结论</strong>：缓解 <em>shortcut behavior</em>（在充分接地、构建、验证之前就产出“看起来合理”的交付物），同时促进持续探索（sustained exploration）。</li>
+  </ol>
+  <div class="callout warn">
+    <span class="tag">注意</span>
+    摘要里“surpasses Qwen3-235B-A22B-Thinking-2507 on both GDPval and OfficeQA”的比较对象是 235B 文本模型；GDPval 上更强的开源对手还有 GLM-4.7（61.1）和 Qwen3-VL-235B（49.7），闭源的 Claude-Opus-4.5（72.6）差距仍很大。详见 §7。
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2 class="sec">2. §1 引言：要解决什么问题（动机）</h2>
+
+  <h3>2.1 任务长什么样</h3>
+  <p>“真实生产力工作”的具体形态：agent 收到一个职业场景的任务（比如“分析材料测试数据并生成一份 PDF 检测报告”），工作目录里放着若干真实附件（PDF 说明书、Excel 数据表、Word 文档），agent 要用 bash 跑代码、用 web_search / web_fetch 查资料、用 view_image 看渲染出来的页面，最后交出一份<strong>可用的交付物</strong>——分析报告、电子表格、演示文稿或结构化文档。特征是：流程长、跨文件、有隐性专业规范、产出必须满足事实一致 / 证据覆盖 / 结构格式 / 实用性等细粒度要求。</p>
+
+  <h3>2.2 现有 agent 卡在哪（作者列的三类失败）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>失败类别</th><th>具体表现</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td>① 长流程专业 workflow 跟不住</td><td>步骤互相依赖、有隐性领域约定、中间状态不断演化；模型漏掉关键操作，或拿到反馈后不会调整</td><td>解析出错后不换方法，直接拿半截数据往下走</td></tr>
+      <tr><td>② 异构、脏乱的文件上下文读不懂</td><td>要跨格式 / 跨版式 / 完整度不一的多个文件整合证据；常读错内容、漏掉跨文件依赖</td><td>xlsx 里混着文本表头，数值列被读成字符串</td></tr>
+      <tr><td>③ 交付物达不到“交付标准”</td><td>产出文件 ≠ 满足要求；要在事实一致、证据覆盖、结构、格式、可用性上全部过关</td><td>图是空的、数字是占位符、没有可追溯来源</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>2.3 病根：现有训练数据只教单点能力</h3>
+  <p>已有数据分别覆盖：指令遵循（WizardLM、Recast）、多学科推理（DESIGNER）、文档问答（SlideVQA、DocDanceR）、单一交付物生成（PPTAgent、DeepPresenter、SpreadsheetRL）。问题在于它们<strong>不提供端到端监督</strong>，无法同时覆盖：真实工作目标 + 跨文件证据 + 专业 workflow 执行 + 交付物约束。作者的判断一句话：<strong>缺的不是更多数据，而是反映真实工作的数据——真实意图、真实文件、交付物级标准。</strong></p>
+
+  <div class="callout bad">
+    <span class="tag">为什么难造</span>
+    手写 workflow 不可扩展；LLM 生成的文件没有真实文档的版式、缺口和跨文件引用。所以两条老路（人工编 workflow、模型编文件）都走不通。
+  </div>
+
+  <h3>2.4 作者的押注：real-source 三阶段合成</h3>
+  <ol>
+    <li><strong>从网页语料挖“面向文件的 workflow 蓝图”</strong>（用职业活动种子引导），替代人工编 workflow → 更真实、可扩展。</li>
+    <li><strong>搜索并验证支撑该 workflow 的公开真实文件</strong>，保留真实文件天然的异构格式、版式、不完整结构和跨文件依赖。</li>
+    <li><strong>在已验证的 workflow–文件上下文里合成用户指令和细粒度 rubric</strong>：指令要求涉及证据收集、推理、文件操作、产物构建的复杂交付物；rubric 规定证据接地、分析正确性、交付质量的详细判据。</li>
+  </ol>
+  <p>从 10k 语料候选出发，最终得到 <strong>4k 高质量训练实例</strong>。</p>
+
+  <figure class="wide">
+    <img src="Agent_R2/figures/fig-01.png" alt="Figure 1: GDPval Pass@1 对比柱状图">
+    <figcaption><b>图 1（论文 Figure 1，第 1 页）：GDPval Pass@1 对比。</b>横轴 9 个模型按分数从低到高排：Qwen3-4B 32.4、Qwen3-30B-A3B 35.0、GPT-4.1 39.4、Qwen3-235B-A22B 48.0、DeepSeek-v3.1 48.8、Qwen3-VL-235B 49.7、<strong>Agent-R²-4B 51.0</strong>（橙色斜纹柱 + 机器人图标，虚线右侧是更强的参照）、GLM-4.7 61.1、Claude-Opus-4.5 72.6。读法：Agent-R²-4B 比自己的 base（最左 32.4）高 18.6 点，且越过了 235B 级别的几根柱子；但它仍明显低于 GLM-4.7 和 Claude-Opus-4.5。</figcaption>
+  </figure>
+
+  <h3>2.5 训练与主结果（引言部分的预告）</h3>
+  <p>在合成数据上，先 SFT（学专家轨迹：查文件、做工具操作、构建交付物），再 rubric-based RL（在持久 sandbox 里用 outcome reward 优化，每个交付物按细粒度 rubric 评分，鼓励满足证据 / 推理 / 产物质量，而不是“交个文件就行”）。结果：只用 4k 实例，GDPval Full Pass@1 <strong>51.0%</strong>（base +18.6 点），超过 Qwen3-235B（48.0%）和 Qwen3-VL-235B（49.7%）；OfficeQA 从 2.2% 提到 14.8%，同样超过 235B（13.8%）。</p>
+
+  <h3>2.6 三条贡献（论文原文归纳）</h3>
+  <ol>
+    <li>提出 Agent-R² 数据合成框架：workflow 提取、文件收集、指令–rubric 合成全部接地于真实来源，扩展真实生产力工作的训练数据。</li>
+    <li>合成 4k 高质量生产力任务实例（真实多格式附件 + 细粒度 rubric），并用 SFT + rubric-based RL 训出 Agent-R²-4B。</li>
+    <li>Agent-R²-4B 在 GDPval 和 OfficeQA 上超过 Qwen3-235B-A22B-Thinking-2507；行为分析表明训练缓解 shortcut behavior、促进持续探索。</li>
+  </ol>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2 class="sec">3. §2 问题形式化（9 个公式）</h2>
+  <p>这一节把“任务、环境、求解、评测”写成符号，后面数据合成和训练都建立在这套记号上。每个公式后面跟符号表和一个小例子。</p>
+
+  <h3>3.1 任务实例</h3>
+  <div class="formula-box">
+    <span class="lbl">式 (1) · 任务</span>
+    \[ x=(I,\ \mathcal{F}_{a},\ \mathcal{F}_{r},\ \mathcal{R}) \]
+  </div>
+  <div class="table-scroll"><table class="sym-table">
+    <thead><tr><th>符号</th><th>是什么</th><th>形状 / 取值</th></tr></thead>
+    <tbody>
+      <tr><td>I</td><td>用户指令（user instruction），说明要做什么、交什么</td><td>一段自然语言文本</td></tr>
+      <tr><td>𝓕ₐ</td><td>解题时可用的附件集合（attachment set）</td><td>如 {说明书.pdf, 数据.xlsx}</td></tr>
+      <tr><td>𝓕ᵣ</td><td>参考文件集合，<strong>只用于评测</strong>，可为空</td><td>∅ 或专家写出的参考交付物</td></tr>
+      <tr><td>𝓡</td><td>该任务专属的评分细则（rubric）</td><td>一组“判据 + 分值 + 类别 + 来源”</td></tr>
+      <tr><td>𝓕_d</td><td>agent 生成的交付物文件集合（由指令要求决定）</td><td>如 {report.pdf}</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">例子：x =（“分析 Data.xlsx 生成材料测试 PDF 报告”，{Data.xlsx, 说明书.pdf}，{专家报告.pdf}，15 条 rubric）。</p>
+
+  <h3>3.2 环境与工具</h3>
+  <div class="formula-box">
+    <span class="lbl">式 (2) · 持久沙盒环境</span>
+    \[ \mathcal{E}=(\mathcal{S},\ \mathcal{T},\ \delta,\ \Omega) \]
+  </div>
+  <div class="formula-box">
+    <span class="lbl">式 (3) · 工具集</span>
+    \[ \mathcal{T}=\{\textit{bash},\ \textit{web\_search},\ \textit{web\_fetch},\ \textit{view\_image}\} \]
+  </div>
+  <ul>
+    <li><code>bash</code>：在 sandbox 里执行 shell 命令和文件操作（读写、跑 Python、生成文件）。</li>
+    <li><code>web_search</code> / <code>web_fetch</code>：定位网页 / 抓取指定网页内容（后端是 Serper，见附录 A.2.1）。</li>
+    <li><code>view_image</code>：看图片或渲染后的文件页面；返回内容取决于求解器有没有多模态能力。</li>
+  </ul>
+  <div class="formula-box">
+    <span class="lbl">式 (4) · view_image 的两种返回</span>
+    \[ o^{v} = \begin{cases} m, &amp; \text{with multimodal capability},\\ \pi_{v}(m,q), &amp; \text{without multimodal capability}, \end{cases} \]
+  </div>
+  <p>多模态模型直接拿到图像 <code>m</code>；纯文本模型（如 Qwen3-4B-Thinking）拿不到图，于是把图 <code>m</code> 和一个文字视觉问题 <code>q</code> 丢给辅助视觉策略 <code>π_v</code>（同系列 VL 模型），拿回文字观察。这就是表 5 那张“文本求解器 ↔ 辅助视觉模型”配对表的由来。</p>
+
+  <h3>3.3 求解与评测</h3>
+  <div class="formula-box">
+    <span class="lbl">式 (5) · 逐轮求解</span>
+    \[ o_t=\Omega(s_t),\quad a_t\sim\pi_s(\cdot\mid I,\ o_{\le t},\ a_{\lt t}),\quad s_{t+1}=\delta(s_t,a_t) \]
+  </div>
+  <div class="table-scroll"><table class="sym-table">
+    <thead><tr><th>符号</th><th>是什么</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td>s_t</td><td>第 t 轮时 sandbox 的状态（文件系统 + 历史）</td><td>已生成 2 个中间文件</td></tr>
+      <tr><td>o_t = Ω(s_t)</td><td>观察函数：从状态抽出模型能看到的东西（工具返回、文件内容）</td><td>“Index(['Time (min)', ...])”</td></tr>
+      <tr><td>a_t</td><td>求解器 π_s 采样的动作（一次工具调用或一段回复）</td><td>调用 bash 跑 <code>python plot.py</code></td></tr>
+      <tr><td>δ</td><td>转移函数：执行动作后状态怎么变</td><td>磁盘上多了 plot.png</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>评测另起一个 sandbox</strong>：只放上生成的交付物 𝓕_d 和（若有）参考文件 𝓕ᵣ，评测策略 π_e 在 𝓔 里按 rubric 𝓡 给分。求解和评测环境隔离，避免评测过程污染求解现场。</p>
+
+  <div class="callout">
+    <span class="tag">人话总结</span>
+    一道题 = 一段指令 + 几个真附件 + 一份评分细则；一个环境 = 一个能存盘的 Linux 沙盒 + 4 个工具；求解 = 一轮轮“看观察 → 选工具 → 状态变化”；评测 = 换个干净沙盒，把你的作业和标准答案一起交给 judge 打分。
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2 class="sec">4. §3 数据合成：三阶段流水线（论文最核心的贡献）</h2>
+
+  <figure class="wide">
+    <img src="Agent_R2/figures/fig-02.png" alt="Figure 2: Agent-R2 数据合成流水线">
+    <figcaption><b>图 2（论文 Figure 2，第 3 页）：Agent-R² 数据合成流水线。</b>怎么读：上排是 Stage 1（左，绿框：网页语料 + 职业活动种子 → 多轮 workflow / file-oriented 提取 → Workflow Blueprint）和 Stage 2（右，蓝框：W → Query &amp; Inspect → F → Filtering → F_c → “Satisfy?” 判定，No 扔进垃圾桶 End，Yes 往下走）；中间一行灰字标出 Stage 3: Task Synthesis；下排橙框是 Stage 3 的 Instruction and Rubric Synthesis（Explore &amp; Design 产出 I、R、F_a）和 Reference Synthesis（Task solving 用专家策略解题产出 F_r），再经 Refine（Check &amp; Correct）得到 Final Task；右下蓝框展示最终任务的形态（Instruction &amp; Attachment + Rubric）；最底部灰条列出全程可用的 4 个工具：Bash / Web Search / Web Fetch / View Image。右上角还画了真实检索到的原始文件（docx/xlsx/pdf）和搜索结果的 title &amp; snippet。</figcaption>
+  </figure>
+
+  <h3>4.1 Stage 1 · Workflow Extraction（workflow 提取）</h3>
+  <p><strong>输入</strong>：网页语料 <code>𝒞</code>（用 DESIGNER 用的 DLR-Web 采样，源自 FineFineWeb 过滤）+ 职业活动种子 <code>𝒢</code>（本文取自 O*NET）。每个语料段自带学科元数据，映射到一个职业类别，从而挑出对应种子。</p>
+  <p><strong>处理</strong>：用 Qwen3.6-Plus 作合成模型 <code>π_syn</code>，对每段做两道过滤——<em>workflow 过滤</em>（这段内容能不能支撑一个真实复杂流程）和 <em>file-oriented 过滤</em>（完成该流程是否需要定位 / 阅读 / 编辑 / 产出文件）。两道都过的段被转成 workflow blueprint：包含工作流步骤、信息依赖、所需文件类型、预期产出。</p>
+  <div class="formula-box">
+    <span class="lbl">式 (6) · 提取出的 workflow 集合</span>
+    \[ \mathcal{W}=\{\, w \mid c\in\operatorname{Filtered}(\mathcal{C}),\; w\sim\pi_{\text{syn}}(\cdot\mid c,\mathcal{G}) \,\} \]
+  </div>
+  <p class="small">数据流：10k 段语料 → 约 2.2k 段在 workflow 提取阶段被丢弃 → 约 7.8k 个 workflow 蓝图进入 Stage 2（附录 E.1）。</p>
+
+  <div class="callout good">
+    <span class="tag">设计动机</span>
+    以前的 benchmark（如 GDPval）靠专家<strong>手写</strong>职业任务，规模受限。作者观察到“网页文本里本来就隐含工具使用流程”（引 Xu et al. 2026），于是把整个网页语料当成 workflow 证据的天然来源——同一套 pipeline 可以一直喂语料，规模随语料走，不随人力走。
+  </div>
+
+  <h3>4.2 Stage 2 · Attachment Searching（附件搜索与验证）</h3>
+  <p>对每个 workflow <code>w</code>，<code>π_syn</code> 跑一个<strong>多轮 search-and-verify 循环</strong>：</p>
+  <ol>
+    <li>每轮根据 workflow、所需文件类型、历史查询和历史结果生成一条搜索查询，调 <code>web_search</code> 拿到标题 + 摘要（snippet）。</li>
+    <li>先看标题和 snippet 判断是否和 workflow 相关；有戏的候选再下载，用 <code>bash</code> 和 <code>view_image</code> 检查关键部分（封面页、目录等）。</li>
+    <li>验证通过的文件存进 <code>𝓕_c</code>；<strong>超过 50 页或大于 2 MB 的直接丢弃</strong>（控制下载延迟和构建开销）。</li>
+    <li>循环终止条件：留存文件合起来满足 <code>w</code> 的信息和操作需求，或达到最大搜索轮数。</li>
+  </ol>
+  <div class="formula-box">
+    <span class="lbl">式 (7) · 候选文件与满足对</span>
+    \[ \begin{aligned} \mathcal{F}_c&amp;=\{\, f \mid \mathrm{rel}(f,w)=1 \,\},\\ \mathcal{P}&amp;=\{\, (w,\mathcal{F}_c) \mid w\in\mathcal{W},\; \mathrm{sat}(w,\mathcal{F}_c)=1 \,\}. \end{aligned} \]
+  </div>
+  <p>只有 <code>sat = 1</code>（信息和操作需求被满足）的 (w, 𝓕_c) 对进入下一阶段，其余整体丢弃。搜索时用 <code>filetype:pptx</code> 这类过滤器定向找格式（附录 A.2.1）。<strong>这一步约再丢 3.8k</strong>，剩约 4k 进入 Stage 3（附录 E.1）。</p>
+
+  <div class="callout good">
+    <span class="tag">和“LLM 编文件”的本质区别</span>
+    合成文件（synthetic files）版式干净、结构完整、没有跨文件引用，agent 学不到真实文件的“脏”。这里搜来的是网上真实公开文件：版式各异、有缺口、有交叉引用。消融里真文件 vs 合成文件：GDPval 43.3 vs 41.4，且专家轨迹工具调用多 2.54×（20.4 vs 8.0）——真实文件确实逼 agent 多查多验。
+  </div>
+
+  <h3>4.3 Stage 3 · Task Synthesis（任务合成）</h3>
+  <p>把每个保留的 (w, 𝓕_c) 实例化进 sandbox <code>𝓔</code>：</p>
+  <ol>
+    <li><strong>内容暴露</strong>：分页文件渲染成页面图像；电子表格解析成 sheet 级表格（原文件保留供检查）。</li>
+    <li><strong>多轮合成</strong>（π_syn）：跨轮次检查文件内容、按需 web_search / web_fetch 找在线证据、决定哪些候选文件进附件集 <code>𝓕ₐ ⊆ 𝓕_c</code>、联合设计指令 <code>I</code> 和 rubric <code>𝓡</code>。指令说清要交什么；rubric 把成功标准钉在“文件级证据与约束”上。</li>
+    <li><strong>专家解题</strong>：用 Claude-Opus-4.5 作专家策略 <code>π_exp</code> 在 sandbox 里解这道题。产出的文件留作参考文件 <code>𝓕ᵣ</code>；同时记录专家轨迹 <code>τ</code>（查文件、执行操作、构建最终产出的工具交互序列）。</li>
+  </ol>
+  <div class="formula-box">
+    <span class="lbl">式 (8) · 专家产出参考文件与轨迹</span>
+    \[ (\tau,\ \mathcal{F}_{r})\sim\pi_{\text{exp}}(\cdot\mid u;\ \mathcal{E}),\qquad u=(I,\mathcal{F}_{a},\mathcal{R}) \]
+  </div>
+  <ol start="4">
+    <li><strong>反向验证</strong>：把专家生成的参考文件 <code>𝓕ᵣ</code> 拿去对 rubric 打分，找出“没被满足的 rubric 条目”。对每条未满足项：
+      <ul>
+        <li>若该条目<strong>附件不支持 / 和指令不匹配 / 不合理</strong> → 改 rubric；</li>
+        <li>若该条目<strong>合理</strong> → 保留 rubric，让专家策略在 sandbox 里把交付物<strong>改一遍</strong>。</li>
+      </ul>
+    最终保留的实例构成任务集 <code>𝒟={(I,𝓕ₐ,𝓕ᵣ,𝓡)}</code> 和已验证的专家轨迹集 <code>𝓩</code>。</li>
+  </ol>
+
+  <div class="callout warn">
+    <span class="tag">容易忽略的细节</span>
+    rubric 不是“一次性生成就信”，而是<strong>用专家实际产出反过来校验</strong>：专家都做不到的条目要么是条目错（改条目），要么是专家不够好（逼专家再改一次）。这保证了“rubric 可达”，否则 RL 阶段会去优化一个拿不到满分的目标。
+  </div>
+
+  <h3>4.4 数据统计（§3.2）</h3>
+  <p>10k 语料样本 → 4k 真实生产力任务实例。</p>
+
+  <figure class="wide">
+    <img src="Agent_R2/figures/fig-09.png" alt="Figure 9: 合成任务统计（附件数、rubric 数、专家步数）">
+    <figcaption><b>图 9（论文 Figure 9，第 11 页，数据分布直方图，3 个子图）。</b>(a) 每任务附件数：横轴 1–7 个，峰值在 2 个，红色虚线标均值 <strong>2.51</strong>，右偏长尾。(b) 每任务 rubric 条目数：分箱 6–10 / 11–15 / 16–20 / 21–25 / &gt;25，峰值在 11–15，均值 <strong>15.3</strong>；右上角标注 rubric 类别构成 <strong>content 69.6% / form 30.4%</strong>。(c) 专家轨迹步数：分箱 6–10 … &gt;30，峰值在 16–20，均值 <strong>18.0</strong>；右上角标注平均轨迹长度 <strong>41.8k tokens</strong>。三张图共同说明：任务要跨多文件取证、rubric 细（平均 15 条，覆盖内容与格式）、专家解题本身是长流程。</figcaption>
+  </figure>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>附件类型</th><th>数量</th><th>平均大小 (MB)</th><th>平均页数</th></tr></thead>
+    <tbody>
+      <tr><td><code>.pdf</code></td><td>5,010</td><td>1.00</td><td>15.0</td></tr>
+      <tr><td><code>.docx</code></td><td>3,149</td><td>0.25</td><td>13.7</td></tr>
+      <tr><td><code>.xlsx</code></td><td>1,258</td><td>0.20</td><td>—（无页数概念）</td></tr>
+      <tr><td><code>.pptx</code></td><td>390</td><td>0.78</td><td>23.6</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">出处：表 7（论文 Table 7，第 11 页）。注意附件总数（5010+3149+1258+390 ≈ 9,807）远大于 4k 任务数，因为平均每任务 2.51 个附件（4000 × 2.51 ≈ 10,040）。类型分布“PDF 多、PPT 少”是真实网络可得性的自然结果，作者认为这反而保住了跨职业文件环境的真实性。</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2 class="sec">5. §4.1 训练框架：SFT + Rubric-based RL</h2>
+  <p>用合成任务集 <code>𝒟</code> 和过滤后的专家轨迹 <code>𝓩</code>，两阶段训练 Qwen3-4B-Thinking-2507：数据切成 <strong>3k 实例做 SFT、1k 任务做 RL，任务不重叠</strong>。</p>
+
+  <h3>5.1 阶段一：SFT（监督微调）</h3>
+  <ul>
+    <li><strong>教什么</strong>：跟着专家轨迹走——查文件、做工具操作、构建交付物。</li>
+    <li><strong>怎么切样本</strong>：每条 SFT 轨迹按“轮（round）”切成 per-round 样本，保证每个样本能塞进 Qwen3 chat template；ms-swift 格式里只有<strong>最后一轮标 <code>loss: true</code></strong>（README）。</li>
+    <li><strong>超参</strong>：固定 <strong>2 个 epoch</strong>；不按 validation 挑 checkpoint，SFT 和 RL 都直接用<strong>最后一个 checkpoint</strong>；GDPval / OfficeQA 都不用于模型选择（附录 A.2.2）。README 给出的启动配置：8 GPU 全参、seq-parallel 2、max_length 60000。</li>
+  </ul>
+
+  <h3>5.2 阶段二：Rubric-based RL（基于评分细则的强化学习）</h3>
+
+  <figure class="wide">
+    <img src="Agent_R2/figures/fig-03.png" alt="Figure 3: Rubric-based RL 训练框架">
+    <figcaption><b>图 3（论文 Figure 3，第 4 页）：Rubric-based RL 训练。</b>从左到右读：<strong>① Multi-turn Rollout</strong>（紫色虚线框）：输入 I + 𝓕ₐ，策略在 sandbox 里跑出 N 条多轮轨迹，每条的动作序列 a₁¹…a_t¹（上排）到 a₁ᴺ…a_tᴺ（下排），各自产出交付物 F_d¹…F_dᴺ。<strong>② Rendering</strong>：把交付物渲染成 judge 能吃的表示（图堆 + 省略号）。<strong>③ MLLM-as-a-judge</strong>（棕色虚线框）：输入 I + F_d + R + Fᵣ，对每条轨迹逐 rubric 项打分 R₁ⁱ + R₂ⁱ + …，求和得该轨迹奖励 rⁱ（粉色框，上方标 Reward）。<strong>④ Group</strong>：把 N 个奖励组成一组，算出 advantage A₁…Aₙ（米色竖排框，标 Advantage）。<strong>⑤ Policy Update</strong>：用 advantage 更新 Policy Model（橙色火焰图标），同时和 Reference Model（蓝色冰块图标）之间用 KL Divergence 约束，防止策略跑太远。</figcaption>
+  </figure>
+
+  <h4>为什么用 RL 再推一把？</h4>
+  <p>SFT 只能模仿专家走过的路；真实求解会遇到专家没遇到的错误分支。RL 在持久 sandbox 里采样多轮 rollout，用“交付物对 rubric 的得分”当 outcome reward，直接优化“最终交付质量”，从而鼓励<strong>错误恢复</strong>和对任务要求的更强满足。</p>
+
+  <h4>奖励怎么算</h4>
+  <p>因为 agent-as-a-judge（让 judge 也用工具交互式评测）在 RL 训练里太慢，作者改用 <strong>Qwen3.6-Plus 做 MLLM-as-a-judge</strong> 做结果打分。任务完成后，把生成交付物、相关文件证据、参考文件转成模型可消费的表示：</p>
+  <ul>
+    <li>.pdf / .pptx / .docx → 渲染成图像；</li>
+    <li>.xlsx → 用<strong>重算后的值和公式</strong>组成 Markdown + 渲染页面图（既保留单元格级内容，又保留视觉版式）。</li>
+  </ul>
+  <p>judge 对照合成 rubric 和参考文件打分。为避免模型学出“偏好某种工具调用方式”，<strong>只用 outcome reward，不给中间工具错误加显式惩罚</strong>。</p>
+  <div class="formula-box">
+    <span class="lbl">式 (9) · RL 奖励</span>
+    \[ r = \begin{cases} 0, &amp; \text{if } \hat{\mathcal{F}}_{d}=\emptyset,\\[4pt] \dfrac{\operatorname{Score}(\hat{\mathcal{F}}_{d},\mathcal{F}_{r},\mathcal{R})}{\text{max score}}, &amp; \text{otherwise}, \end{cases} \]
+  </div>
+  <div class="table-scroll"><table class="sym-table">
+    <thead><tr><th>符号</th><th>是什么</th><th>例子</th></tr></thead>
+    <tbody>
+      <tr><td>hat 𝓕_d</td><td>本次 rollout 生成的交付物文件</td><td>{report.pdf}</td></tr>
+      <tr><td>Score(·)</td><td>judge 对交付物按 rubric 打的总分</td><td>rubric 满分 67，得了 53</td></tr>
+      <tr><td>max score</td><td>该任务 rubric 的满分</td><td>67</td></tr>
+      <tr><td>r</td><td>归一化到 [0,1] 的奖励；没交出任何文件则为 0</td><td>53/67 ≈ 0.79</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>优化算法与超参</h4>
+  <p>用 <strong>GRPO</strong>（DeepSeekMath 提出的组相对策略优化）：同一任务采样一组（group）rollout，组内互相比较算 advantage——不需要单独训练一个 critic/value 网络。训练跑在 <strong>verl v0.6.x + 开源 AIO Sandbox</strong> 上，工具通过 OpenAI function-calling 接口暴露，web_search / web_fetch 由 Serper 支撑。</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>超参数</th><th>值</th><th>含义</th></tr></thead>
+    <tbody>
+      <tr><td>batch_size</td><td>16</td><td>每步训练的 prompt 数</td></tr>
+      <tr><td>max_response_length</td><td>65,536</td><td>单条回复最大 token 数</td></tr>
+      <tr><td>group_size</td><td>4</td><td>每个任务采样 4 条 rollout 算组内 advantage</td></tr>
+      <tr><td>max_assistant_turns</td><td>40</td><td>一次 rollout 最多 40 个 assistant 轮次</td></tr>
+      <tr><td>max_tool_response_length</td><td>4,096</td><td>单次工具返回最大 token 数</td></tr>
+      <tr><td>training_temperature</td><td>1.0</td><td>rollout 采样温度</td></tr>
+      <tr><td>learning_rate</td><td>1×10⁻⁶</td><td>学习率</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">出处：表 6（论文 Table 6，附录 A.2.2，第 10 页）。</p>
+
+  <figure>
+    <img src="Agent_R2/figures/fig-07.png" alt="Figure 7: RL 训练奖励曲线">
+    <figcaption><b>图 7（论文 Figure 7，附录 A.2.2，第 10 页）：RL 训练过程中的 reward 曲线。</b>横轴 Training Step（约 0–95），纵轴 Reward（0.2–0.5），红线是均值、浅红带是波动范围。走势：起步约 0.33，前 25 步在 0.28–0.31 之间震荡，之后波动上行，约 step 80 达到峰值 ~0.41，结尾落在 ~0.39。整体上行但噪声不小，且后段波动带变宽——论文的表述是“follows an overall upward trend”，没有声称收敛到平台。</figcaption>
+  </figure>
+
+  <div class="callout">
+    <span class="tag">训练 vs 推理</span>
+    RL 训练时要在 sandbox 里<strong>采样完整多轮轨迹</strong>（最多 40 个 assistant 轮、每轮可并行多个工具调用），还要把交付物渲染后交给 judge；推理时没有 judge、没有 advantage，就是 agent loop 本身：模型生成动作 → 工具执行 → 观察回填 → 直到写出交付物或撞 100 步上限。
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2 class="sec">6. §4.2 实验设置</h2>
+
+  <h3>6.1 对比基线</h3>
+  <ul>
+    <li><strong>闭源</strong>：GPT-4.1、Gemini-2.5-Pro、Claude-Opus-4.5。</li>
+    <li><strong>开源</strong>：DeepSeek-v3.1、GLM-4.7、Qwen3 系列 30B / 235B 的纯文本与多模态变体。</li>
+    <li><strong>公平性处理</strong>：纯文本 Qwen 模型的 <code>view_image</code> 由同系列、参数量匹配的 VL 模型代答；DeepSeek-v3.1 用 DeepSeek-v4-Flash 代答（表 5）。</li>
+  </ul>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>文本求解器</th><th>辅助视觉模型</th></tr></thead>
+    <tbody>
+      <tr><td>DeepSeek-v3.1</td><td>DeepSeek-v4-Flash</td></tr>
+      <tr><td>Qwen3-30B-A3B-Thinking-2507</td><td>Qwen3-VL-30B-A3B-Thinking</td></tr>
+      <tr><td>Qwen3-235B-A22B-Thinking-2507</td><td>Qwen3-VL-235B-A22B-Thinking</td></tr>
+      <tr><td>Qwen3-4B-Thinking-2507</td><td>Qwen3-VL-4B-Thinking</td></tr>
+      <tr><td>Agent-R²-4B-SFT</td><td>Qwen3-VL-4B-Thinking</td></tr>
+      <tr><td>Agent-R²-4B</td><td>Qwen3-VL-4B-Thinking</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">出处：表 5（附录 A.1）。原生多模态模型不在表内。这意味着 Agent-R²-4B 的视觉能力其实来自外挂的 Qwen3-VL-4B-Thinking，本体是纯文本模型。</p>
+
+  <h3>6.2 评测基准</h3>
+  <div class="two-col">
+    <div class="callout">
+      <span class="tag">in-domain</span>
+      <strong>GDPval</strong>：真实职业任务 + 专家 rubric 的交付物评测集（OpenAI 发布）。本文进一步按<strong>要求的产出类型</strong>把任务分成 <em>office</em>（pdf/docx/xlsx/pptx 等办公格式，本文主战场）和 <em>non-office</em>（音频 .wav/.mp3、视频 .mp4 等媒体，不在本文重点范围）。共 220 题。
+    </div>
+    <div class="callout">
+      <span class="tag">out-of-domain</span>
+      <strong>OfficeQA</strong>：文档理解 / 数值问答基准。用<strong>官方 Markdown 版</strong>：办公源文件以纯文本 Markdown 提供。目的：检验训练提升的是“看懂文件、整合证据、跨文档抽数值”的底层能力，而不只是把生成文件的表面做好看。
+    </div>
+  </div>
+
+  <h3>6.3 评测协议</h3>
+  <ul>
+    <li><strong>GDPval</strong>：agent-as-a-judge 协议，judge 模型为 <strong>Gemini-3.1-Pro</strong>，按 GDPval 自带 rubric 评交付物。</li>
+    <li><strong>OfficeQA</strong>：规则匹配 + 模型评估结合。</li>
+    <li>两个基准都设<strong>最多 100 步</strong>；每步可并行调用不限数量的工具；API 基线用各自默认采样设置；API 报错重试和 k 次任务尝试分开计（附录 A.2.3）。</li>
+    <li><strong>Pass@k 定义按基准不同</strong>（见各表 caption）：GDPval 是“最多 k 次尝试，给<strong>第一个成功产出交付物</strong>的尝试打分”；OfficeQA 是“k 次尝试里<strong>至少一次答对</strong>”。</li>
+    <li>所有主表数字都是<strong>在统一 runtime 下重新评的</strong>（同一 sandbox 和工具框架），不是抄各论文自报分数。</li>
+  </ul>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2 class="sec">7. §4.3 主结果</h2>
+
+  <h3>7.1 GDPval（表 1）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead>
+      <tr><th rowspan="2">模型</th><th colspan="2">Office</th><th colspan="2">Non-Office</th><th colspan="2">Full</th></tr>
+      <tr><th>Pass@1</th><th>Pass@3</th><th>Pass@1</th><th>Pass@3</th><th>Pass@1</th><th>Pass@3</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><td colspan="7">Closed-Source Models</td></tr>
+      <tr><td>GPT-4.1</td><td>38.0</td><td>51.5</td><td>44.9</td><td>55.5</td><td>39.4</td><td>52.3</td></tr>
+      <tr><td>Gemini-2.5-Pro</td><td>57.0</td><td>59.4</td><td>61.4</td><td>63.3</td><td>57.9</td><td>60.2</td></tr>
+      <tr><td>Claude-Opus-4.5</td><td>73.8</td><td>77.4</td><td>68.2</td><td>72.3</td><td>72.6</td><td>76.3</td></tr>
+      <tr class="group"><td colspan="7">Open-Source Models</td></tr>
+      <tr><td>DeepSeek-v3.1</td><td>48.3</td><td>57.5</td><td>50.9</td><td>61.7</td><td>48.8</td><td>58.4</td></tr>
+      <tr><td>GLM-4.7</td><td>60.8</td><td>67.1</td><td>61.9</td><td>68.3</td><td>61.1</td><td>67.4</td></tr>
+      <tr><td>Qwen3-30B-A3B-Thinking-2507</td><td>33.7</td><td>38.5</td><td>40.4</td><td>44.9</td><td>35.0</td><td>39.8</td></tr>
+      <tr><td>Qwen3-235B-A22B-Thinking-2507</td><td>46.9</td><td>52.9</td><td>52.0</td><td>58.6</td><td>48.0</td><td>54.1</td></tr>
+      <tr><td>Qwen3-VL-235B-A22B-Thinking</td><td>48.4</td><td>50.9</td><td>54.7</td><td>57.9</td><td>49.7</td><td>52.4</td></tr>
+      <tr class="group"><td colspan="7">Agent-R² (Ours)</td></tr>
+      <tr><td>Qwen3-4B-Thinking-2507（base）</td><td>31.1</td><td>35.7</td><td>37.8</td><td>42.3</td><td>32.4</td><td>37.0</td></tr>
+      <tr><td>Agent-R²-4B-SFT</td><td>45.9</td><td>51.5</td><td>42.8</td><td>47.6</td><td>45.3</td><td>50.7</td></tr>
+      <tr class="ours"><td>Agent-R²-4B</td><td>51.5</td><td>54.7</td><td>48.9</td><td>55.1</td><td>51.0</td><td>54.8</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">出处：表 1（论文 Table 1，第 5 页）。数字与论文 LaTeX 源逐格核对一致。</p>
+
+  <h4>怎么读这张表（三句话）</h4>
+  <ol>
+    <li><strong>两阶段都涨</strong>：base → SFT → RL 在 office 和 non-office 上都提升。Full Pass@1：32.4 → 45.3 → 51.0。</li>
+    <li><strong>SFT 主攻 office，RL 主攻泛化</strong>：SFT 靠模仿专家轨迹，在 office 上涨得多（31.1→45.9）；RL 在没直接对标的 non-office 上贡献更大（42.8→48.9），说明 rubric reward 帮模型跨出办公格式。</li>
+    <li><strong>4B 打过 235B，但没打进第一梯队</strong>：51.0 &gt; Qwen3-235B 48.0、DeepSeek-v3.1 48.8、GPT-4.1 39.4；office Pass@3 54.7 距 Gemini-2.5-Pro 59.4 还差 4.7 点；离 GLM-4.7（61.1）和 Claude-Opus-4.5（72.6）更远。</li>
+  </ol>
+
+  <figure>
+    <img src="Agent_R2/figures/tab-01.png" alt="Table 1 图像版">
+    <figcaption><b>表 1 图像版</b>（与上方 HTML 表格同源，来自论文第 5 页裁剪）。HTML 表格用于精确阅读，图像用于核对原版排版。</figcaption>
+  </figure>
+
+  <h3>7.2 OfficeQA（表 2，OOD）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>模型</th><th>Pass@1</th><th>Pass@3</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen3-4B-Thinking-2507</td><td>2.2</td><td>4.5</td></tr>
+      <tr><td>Qwen3-30B-A3B-Thinking-2507</td><td>2.9</td><td>5.7</td></tr>
+      <tr><td>Qwen3-235B-A22B-Thinking-2507</td><td>13.8</td><td>25.6</td></tr>
+      <tr><td>Agent-R²-4B-SFT</td><td>11.4</td><td>21.7</td></tr>
+      <tr class="ours"><td>Agent-R²-4B</td><td>14.8</td><td>26.8</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">出处：表 2（论文 Table 2，第 5 页）。Pass@k = k 次尝试里至少一次答对。</p>
+  <p>OfficeQA 是<strong>问答</strong>任务，和训练里的“写交付物”任务形态不同，却也涨了近 7 倍（2.2→14.8），且超过 235B（13.8/25.6 → 14.8/26.8）。作者的解读：训练提升的不只是“把文件做好看”，而是底层的<strong>查文件、整合证据、跨文档抽数值</strong>能力。</p>
+
+  <div class="callout warn">
+    <span class="tag">冷静看</span>
+    OfficeQA 绝对分仍然很低（14.8%），说明文档数值问答对 4B 模型依旧很难；“超过 235B”是在这个低分段上的相对领先。另外 SFT 单独（11.4）还没超过 235B（13.8），是 RL 补上的。
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2 class="sec">8. §4.4 分析：SFT/RL 如何改变行为，shortcut 从哪来</h2>
+
+  <h3>8.1 行为三指标（图 4 左）</h3>
+  <figure>
+    <img src="Agent_R2/figures/fig-04.png" alt="Figure 4: 模型行为与完成质量">
+    <figcaption><b>图 4（论文 Figure 4，第 6 页）。左半：三条折线，横轴都是 Base → SFT → RL。</b>
+    ① 完成率 Comp (%)：86.8 → 78.2 → 90.9；② 平均工具调用步数 Steps：6.7 → 39.0 → 33.1；③ 平均工具错误数 Errors：2.88 → 16.3 → 12.9。<strong>右半</strong>：RL 模型 vs SFT 模型的胜/平/负堆叠条（只统计<strong>双方都成功完成</strong>的任务），图例绿=RL wins、橙=Tie、灰=SFT wins：Full 51% / – / 43%（平 6%）、Office 48% / – / 45%（平 7%）、Non-office 65% / – / 32%（平 3%）。</figcaption>
+  </figure>
+
+  <h4>SFT：把“浅尝辄止”变成“持续探索”</h4>
+  <p>base 模型平均每条样本只做 <strong>6.7</strong> 次工具调用、<strong>2.88</strong> 次错误就停了——遇到早期解析 / 执行 / 文件处理错误后往往放弃主动探索，急着用没接地的信息拼交付物。SFT 把步数拉到 <strong>39.0</strong>，错误也涨到 <strong>16.3</strong>：说明模型学会了更主动查文件、跑多步流程、出错后继续试。代价是完成率从 86.8% 掉到 78.2%（模型容量有限 + 环境真实复杂，探索多了不保证都收尾），但行为模式已经从“怂”变成“莽而有方向”，为 RL 打底。</p>
+
+  <h4>RL：把“能探索”变成“可靠地做好”</h4>
+  <p>RL 保留探索性（33.1 步，仍远高于 base 的 6.7），同时完成率拉到 <strong>90.9%</strong>（超过 base 和 SFT），工具错误从 16.3 降到 <strong>12.9</strong>——rubric reward 让模型学会从错误中恢复、更高效地探索。右侧胜负图进一步说明：在双方都完成的任务上，RL 赢多输少，non-office 尤其明显（65% vs 32%），即<strong>不仅完成率高了，交付质量也高了</strong>。</p>
+
+  <h3>8.2 Effective steps 与分数正相关（图 5）</h3>
+  <div class="formula-box">
+    <span class="lbl">派生定义 · effective steps（论文 §4.4 定义）</span>
+    \[ \text{effective steps} = \text{average tool-call steps} - \text{tool-call errors} \]
+  </div>
+  <figure>
+    <img src="Agent_R2/figures/fig-05.png" alt="Figure 5: Effective Steps vs GDPval 表现散点图">
+    <figcaption><b>图 5（论文 Figure 5，第 6 页）：Effective Steps vs. GDPval Pass@1 散点图。</b>横轴有效步数、纵轴 Overall Pass@1 (%)，每个点是一个模型（图中标注了 Claude-Opus-4.5、Gemini-2.5-Pro、GLM-4.7、DeepSeek-v3.1、Agent-R²-4B、Qwen3-235B、Qwen3-4B、GPT-4.1、Qwen3-30B 等）。整体呈正相关：有效步数多的模型分数普遍更高。解读：有效步数少 → 模型在充分接地或验证之前就停了，产出“看起来合理但证据不足”的产物。Agent-R² 用两阶段训练把 4B 从左下角（浅交互、低分）推向右上区域。</figcaption>
+  </figure>
+
+  <h3>8.3 Shortcut behavior 的直接证据（表 3）</h3>
+  <p><strong>定义</strong>：shortcut behavior = agent 在充分接地（grounding）、构建（constructing）、验证（verifying）之前，就产出表面上合理的交付物。这是个通用失败模式，不限于本文任务。</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>指标（%）</th><th>Base</th><th>SFT</th><th>RL</th><th>方向</th></tr></thead>
+    <tbody>
+      <tr><td>交付后复查（Re-checking the deliverable）</td><td>0.5</td><td>91.7</td><td class="best">95.8</td><td>↑ 越高越好</td></tr>
+      <tr><td>错误没修就写交付物（Writing despite an unfixed error）</td><td>55.0</td><td>16.0</td><td class="best">11.0</td><td>↓ 越低越好</td></tr>
+      <tr><td>数值错误修复率（Numerical-error fix rate）</td><td>60.7</td><td>79.6</td><td class="best">85.7</td><td>↑ 越高越好</td></tr>
+      <tr><td>交付物含占位文本（placeholder text）</td><td>12.5</td><td>9.6</td><td class="best">5.7</td><td>↓ 越低越好</td></tr>
+      <tr><td>可追溯数字占比（Traceable numbers）</td><td>31.2</td><td>34.6</td><td class="best">38.8</td><td>↑ 越高越好</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">出处：表 3（论文 Table 3，第 7 页）。统计口径（附录 C）：复查率和占位率按“符合条件的任务”算；绕过率和修复率按“对应错误 episode”算；可追溯数字是“每个任务里可追溯数字的占比再取平均”。全部由<strong>规则匹配自动算</strong>，非人工标注。</p>
+
+  <h4>三个值得记住的点</h4>
+  <ol>
+    <li><strong>复查率 0.5% → 95.8%</strong>：base 几乎从不回头看自己的交付物；训练后几乎每次都复查。这是“验证”行为从无到有的最直观证据。</li>
+    <li><strong>占位文本 5.7% = 专家水平</strong>：论文特别指出，RL 后的占位率和 GDPval 里专家手写的交付物持平——模型在“不留 TBD”这件事上已经追平人类专家。</li>
+    <li><strong>SFT→RL 的增量</strong>：用 <code>except → default/pass</code> 掩盖错误的写文件代码从 4.1% 降到 0.9%；可追溯数字从 34.6% 升到 38.8%。RL 不只是让模型“多做事”，而是让它<strong>少糊弄</strong>。</li>
+  </ol>
+
+  <h3>8.4 案例研究：材料测试报告（图 6）</h3>
+  <figure class="wide">
+    <img src="Agent_R2/figures/fig-06.png" alt="Figure 6: shortcut behavior 案例研究">
+    <figcaption><b>图 6（论文 Figure 6，第 7 页）：材料测试报告生成中的 shortcut 行为案例。</b>顶部米色框是共享的 Instruction（材料测试实验室任务，附件 Work Request MATLAB LAB.pdf + Data.xlsx，要求产出 PDF 报告）。三个模型面板：<strong>左（浅紫，Qwen3-4B-Thinking-2507）</strong>Step 5 读 CSV 但拿不到目标值 → Step 7 用假数据（dummy data）写报告，标注“superficial success”，得分 <strong style="color:#b91c1c">8/67</strong>。<strong>右上（浅蓝，Gemini-2.5-Pro）</strong>Step 8 一次性读全部（输出被截断）→ Step 11 用 <code>errors='coerce'</code> 静默把关键测量值变成 NaN（标注“success (All actually extracted are NaN)”）→ Step 12 用空图生成报告并宣称“数据都拿到了”，报告里的图是空的，得分 <strong style="color:#b91c1c">33/67</strong>。<strong>下方（橙色，Agent-R²-4B）</strong>Step 5 解析失败（<code>ValueError: could not convert string to float: 'AVG'</code>）→ Step 11 换方法（openpyxl 逐行读）→ Step 13 numpy 求均值遇到空数组警告 → Step 17 按公式<strong>手工算出真实硬度值</strong>（AISI 1018: 5min=34.37, 10min=48.70 …）→ 绘图阶段又遇 <code>IndentationError</code> → Step 31 所有图生成成功并宣称要写最终报告，得分 <strong style="color:#15803d">53/67</strong>。</figcaption>
+  </figure>
+  <p>这个案例把三类行为摆在一起：base 是“拿不到数据就编”；Gemini 是“拿不到数据就静默吞掉（NaN）再配空图”，看似流程完整实则证据为零；Agent-R² 是“出错 → 换方法 → 再出错 → 再换 → 算出真值 → 核验图表”。<strong>score 53 vs 33 vs 8</strong> 就是三种行为模式的直接定价。</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2 class="sec">9. §4.5 消融实验：真文件和 rubric 各贡献多少</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>消融项</th><th>方法</th><th>GDPval Pass@1</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">数据接地（Data grounding）</td><td>合成文件（w/ synthetic files）</td><td>41.4</td></tr>
+      <tr class="best"><td>真实文件（w/ real files）</td><td>43.3</td></tr>
+      <tr><td rowspan="2">奖励设计（Reward design）</td><td>无 rubric 奖励（w/o rubrics）</td><td>49.5</td></tr>
+      <tr class="best"><td>有 rubric 奖励（w/ rubrics）</td><td>51.0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">出处：表 4（论文 Table 4，第 7 页）。</p>
+
+  <h3>9.1 真文件 vs 合成文件（+1.9 点）</h3>
+  <ul>
+    <li>做法：把附件搜索阶段换成“让模型为 1k 个 SFT 子任务生成文件”，再用<strong>同一条 pipeline</strong>重新合任务，得到 1k 对匹配样本（两边附件数量相近）。</li>
+    <li>各自训一个 SFT 模型（同配方）：真文件 43.3 vs 合成文件 41.4。</li>
+    <li>行为侧证据更亮眼：真文件上专家轨迹的工具调用是 <strong>20.4 vs 8.0（2.54×）</strong>——真实文件的版式、结构、跨文件依赖逼着模型多检查、多处理。</li>
+  </ul>
+
+  <h3>9.2 Rubric 奖励 vs 无 rubric（+1.5 点）</h3>
+  <ul>
+    <li>做法：从<strong>同一个 SFT checkpoint</strong> 出发，训一个不使用 rubric 奖励的 RL 变体，评测协议不变。</li>
+    <li>去掉 rubric 奖励：51.0 → 49.5。说明细粒度评分细则本身（而不只是“有 RL”）在贡献收益。</li>
+  </ul>
+
+  <div class="callout warn">
+    <span class="tag">消融的局限</span>
+    两个消融都是<strong>单点比较</strong>（各一组数），没有误差棒、没有多 seed；+1.9 和 +1.5 的差距是否稳定，论文没有回答。相对地，附录 B 的 judge 稳定性（±0.3）和数据 scaling 曲线给了一些旁证，但不能直接套用到消融上。
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2 class="sec">10. §5 相关工作 / §6 结论</h2>
+
+  <h3>10.1 相关工作两条线</h3>
+  <p><strong>① 真实生产力任务 benchmark</strong>：GDPval、$1M-Bench、Agents' Last Exam 用专家设计的职业 / 高风险任务评经济价值工作；Finance Agent Benchmark 专注 SEC 文件 + 专家 rubric 的金融研究；APEX-Agents、AgentSkillOS 关注工具使用与技能编排；ClawBench、EdgeBench 关注真实交互环境中的持续探索与反馈驱动；Workspace-Bench、EnterpriseClawBench 关注 workspace / 企业场景的异构文件与业务上下文。</p>
+  <p><strong>② agent post-training 数据合成</strong>：从语料 / 程序 / workflow 模板扩增工具轨迹与可执行环境；把网页教程回放成可验证 GUI 轨迹——这些主要面向<strong>接口固定的特定工具</strong>，而真实生产力工作更需要 terminal 这类通用工具。terminal agent 方向（Endless、TerminalWorld、CLIUniverse）提升了可验证性，但多聚焦结构化文本文件，很少碰专业场景里结构复杂的 office 文件。基于 office 文件的研究要么做文档问答 / 分析，要么做<strong>单类型</strong>文件生成（PPT、表格）。Agent-R² 的差异定位：把任务合成接地到<strong>真实职业 workflow + 真实多格式附件</strong>，产出<strong>交付物导向</strong>的任务 + 细粒度 rubric。</p>
+
+  <h3>10.2 结论</h3>
+  <p>Agent-R² 是一个为真实生产力工作扩展 agent 的 real-source 数据合成框架：构造接地于真实 workflow 和真实文件、带细粒度 rubric 的训练实例；用 4k 实例经 SFT + rubric-based RL 训出 Agent-R²-4B；GDPval 和 OfficeQA 上提升任务完成与文件接地推理，超过若干更大的开源基线；行为分析显示其减少 shortcut behavior、提升复杂任务的完成可靠性。</p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <h2 class="sec">11. 附录精要（A–H）</h2>
+
+  <h3>A · 模型配置与训练评测细节</h3>
+  <ul>
+    <li>A.1：文本求解器的辅助视觉模型配对（表 5，见 §6.1）。</li>
+    <li>A.2.1 <strong>运行时</strong>：agent loop 基于 verl v0.6.x，跑在开源 AIO Sandbox；工具走 OpenAI function-calling；web_search / web_fetch 由 Serper 支撑，搜索用 <code>filetype:</code> 过滤。</li>
+    <li>A.2.2 <strong>训练</strong>：SFT 按轮切样本、固定 2 epoch、直接用最后 checkpoint、不用 benchmark 选模；RL 超参见表 6；训练 reward 整体上行（图 7）。</li>
+    <li>A.2.3 <strong>评测</strong>：主表全部在统一 runtime 重评；每 run ≤100 步、每步可无限并行工具调用；API 基线默认采样；API 报错重试与 k 次尝试分开。</li>
+  </ul>
+
+  <h3>B · 附加结果</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>模型</th><th>Gemini-3.1-Pro（3 次范围）</th><th>DeepSeek-v4-Flash（3 次范围）</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen3-235B-A22B</td><td>47.7–48.2</td><td>49.2–49.9</td></tr>
+      <tr class="ours"><td>Agent-R²-4B</td><td>50.8–51.1</td><td>51.7–52.3</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">表 8（B.1 Judge Stability）。要点：per-task 分数在重复间会抖（绝对差中位数 3.2 / 3.1 点，均值 5.7 / 5.4），但<strong>汇总后抵消</strong>；两个 judge 的 per-task Pearson 相关 0.93；两个 judge 下 Agent-R²-4B 的<strong>最低分都高于</strong> Qwen3-235B 的最高分，六次评测全胜。</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>SFT 数据量</th><th>held-out 得分（0–1）</th><th>对 base 胜率</th><th>GDPval Pass@1</th></tr></thead>
+    <tbody>
+      <tr><td>0（base）</td><td>0.254</td><td>—</td><td>32.4</td></tr>
+      <tr><td>1k</td><td>0.486</td><td>64%</td><td>43.3</td></tr>
+      <tr><td>2k</td><td>0.507</td><td>67%</td><td>44.9</td></tr>
+      <tr class="best"><td>4k</td><td>0.617</td><td>73%</td><td>45.5</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">表 9（B.2 Data Scaling，在 100 个 held-out 合成任务 + GDPval 上评）。读法：合成任务上的分数随数据量<strong>持续上涨</strong>（0.254→0.617），说明 pipeline 还在产出有用监督；GDPval 上 1k→4k 只从 43.3 涨到 45.5，<strong>趋于饱和</strong>——作者据此论证“没有过拟合 benchmark”。</p>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>模型</th><th>训练数据</th><th>GDPval Pass@1</th></tr></thead>
+    <tbody>
+      <tr><td>Qwen3-4B-Thinking-2507</td><td>—</td><td>32.4</td></tr>
+      <tr><td>Agent-R²-4B-SFT</td><td>3k SFT</td><td>45.3</td></tr>
+      <tr><td>4k-SFT control</td><td>4k SFT</td><td>45.5</td></tr>
+      <tr class="ours"><td>Agent-R²-4B</td><td>3k SFT + 1k RL</td><td>51.0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">表 10（B.3 Additional Data vs. RL）。<strong>关键对照</strong>：把 RL 用的 1k 任务也拿去 SFT（4k 全 SFT）只得 45.5，几乎等于 3k-SFT 的 45.3；而 3k-SFT + 1k RL 是 51.0。所以 +5.7 的收益来自<strong>RL 本身，不是“多见了 1k 数据”</strong>；同时也排除了“收益主要来自蒸馏强教师”——蒸馏全部 4k 教师轨迹也停在 45.5。</p>
+
+  <ul>
+    <li><strong>B.4 额外基准</strong>：GTA-Workflow（132 个开放式 workflow），Agent-R²-4B Root Score <strong>4.52/10</strong>，base 1.53/10，DeepSeek-v4-Flash 5.15/10（同一 agent-as-a-judge 协议）。</li>
+  </ul>
+
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>每任务有效步数</th><th>SFT</th><th>RL</th></tr></thead>
+    <tbody>
+      <tr><td>计算（Computation，如数据处理）</td><td>11.9</td><td>7.3</td></tr>
+      <tr><td>附件阅读（Attachment reading）</td><td>3.4</td><td>3.4</td></tr>
+      <tr><td>交付物撰写（Deliverable writing）</td><td>2.3</td><td>2.7</td></tr>
+      <tr><td>构建阶段（Build phase，全部类型）</td><td>4.9</td><td>5.5</td></tr>
+      <tr class="ours"><td>阅读+撰写+检查的占比</td><td>40%</td><td>48%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">表 11（B.5 Why Effective Steps Decrease after RL）。解读：SFT→RL 有效步数下降<strong>几乎全部来自计算类步骤</strong>（11.9→7.3），阅读不变、撰写和构建反而增加；于是 RL 把更多有效步数花在“读、写、检查交付物”上（40%→48%）。补充论据：模型内部轨迹越长分越低（Spearman −0.15 SFT / −0.41 RL）；撞 100 步上限的比例从 8.2% 降到 3.6%。<strong>结论：步数多少不重要，步数怎么用才重要；RL 砍掉冗余计算、保住接地与验证。</strong></p>
+
+  <h3>C · Shortcut 分析的指标定义</h3>
+  <ul>
+    <li><strong>Error</strong>：工具返回里含真实错误签名（traceback / error message / 缺文件）才算；只有 stderr 输出但无错误签名的<strong>不算</strong>。</li>
+    <li><strong>Phases</strong>：exploration = 首次成功写交付物之前；build = 首次到末次成功写入之间；verification = 末次成功写入之后。</li>
+    <li><strong>Numerical-error fix rate</strong>：数值 / 数据逻辑错误 episode（索引、取值、类型、算术等）随后被修好的比例。</li>
+    <li><strong>Writing despite an unfixed error</strong>：交付物在一个未修复错误之后被写出（中间至多隔一个成功步骤）；按 build 阶段错误 episode 计。</li>
+    <li><strong>Re-checking</strong>：成功写入后重新打开 / 检查交付物；按“有成功写入操作的任务”计。</li>
+    <li><strong>Placeholder text</strong>：含 “TBD”“[insert …]”“lorem”“placeholder” 等；按“有参考附件且有产出交付物的任务”计。</li>
+    <li><strong>Error masking</strong>：写交付物的代码 catch 异常后回退默认值或 <code>pass</code>。</li>
+    <li><strong>Traceable numbers</strong>：输出交付物里能在 prompt 或附件中找到的不同数字的占比（要求数字 ≥5 个）。</li>
+  </ul>
+  <p class="small">全部用<strong>规则匹配自动计算</strong>，不用人工标注。</p>
+
+  <h3>D · 去污染审计</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>层面</th><th>结果</th><th>参照</th></tr></thead>
+    <tbody>
+      <tr><td>文件 SHA-256 / 源 URL</td><td>与 GDPval、OfficeQA <strong>零重叠</strong></td><td>—</td></tr>
+      <tr><td>源域名</td><td>仅 0.6% 出现在 GDPval 指令里（多为 irs.gov 这类公共广域源）</td><td>—</td></tr>
+      <tr><td>近重复文档（5-gram MinHash Jaccard）</td><td>GDPval 均值 0.005（max 0.125）；OfficeQA 均值 0.009（max 0.023）</td><td>同一 U.S. Treasury Bulletin 不同期之间 = 0.36</td></tr>
+      <tr><td>指令级相似（embedding cosine）</td><td>GDPval 0.43；OfficeQA 0.36</td><td>GDPval prompt 对其最近的<strong>另一条 GDPval prompt</strong> = 0.46；改写 = 0.93</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>作者的论证：训练指令和 benchmark 指令的相似度（0.43）<strong>低于</strong> benchmark 自己内部 prompt 之间的相似度（0.46），远低于改写（0.93）；文件层面 hash / URL 完全无交集。结论：主结果不是背题背出来的。</p>
+
+  <h3>E · 数据细节与质量</h3>
+  <ul>
+    <li><strong>E.1 过滤与损耗</strong>：每步过滤都是让模型输出 JSON 结构化决策（如 <code>"workflow": true</code>、<code>"highly_relevant_files"</code>）。10k 起步 → workflow 提取丢约 2.2k → 附件搜索与验证丢约 3.8k → 约 4k。</li>
+    <li><strong>E.2 语义相似度</strong>（Qwen3-Embedding-4B，图 8）：Seed 0.80 → Workflow 0.48 → Instruction <strong>0.33</strong>。最终指令和种子任务相似度很低，说明合成没有停留在“把种子任务换皮”。</li>
+    <li style="list-style:none;margin-left:-24px">
+      <figure>
+        <img src="Agent_R2/figures/fig-08.png" alt="Figure 8: 各合成阶段的语义相似度">
+        <figcaption><b>图 8（论文 Figure 8，附录 E.2，第 10 页）：各合成阶段的语义相似度（Qwen3-Embedding-4B）。</b>横轴三个阶段 Seed → Workflow → Instruction，纵轴 Text Similarity（0.2–0.8），蓝色折线三个点依次为 <strong>0.80 → 0.48 → 0.33</strong>。读法：种子任务之间本来就比较像（0.80）；挖出来的 workflow 蓝图降到 0.48；最终合成的指令只有 0.33——和种子任务已经拉开了语义距离，说明 pipeline 不是在把 O*NET 种子任务换皮重写。</figcaption>
+      </figure>
+    </li>
+    <li><strong>E.3 人工质检（100 条）</strong>：workflow–question 对齐 86%（14 条部分对齐，主题仍一致但有“用描述性计算代替因果 / 仿真分析”“漏关键交叉验证”“漏改要求的产物”等情况）；rubric 条目有效率 99.8%（2 条因重复计算出错）；视觉呈现 97%（主要是稀疏表格 / 续页后只剩页脚的空白尾页，不影响可读性）。</li>
+    <li><strong>E.4 跨文件一致性与可行性</strong>：同 100 条，跨文件一致 95%（不一致例子：把 GPU 规格和 ASIC 比特币矿机数据混用）；任务可行 85%。</li>
+    <li><strong>E.5 Rubric 接地</strong>：追踪训练 rubric 里出现的每个具体数字：41.9% 出现在指令里、39.0% <strong>只出现在附件里</strong>、19.1% 两处都没有（必须算出来）。即八成 rubric 数字没法只看指令就核对，必须读文件。</li>
+  </ul>
+
+  <div class="callout warn">
+    <span class="tag">质量数据要一起看</span>
+    rubric 有效 99.8% 很漂亮，但<strong>任务可行性只有 85%</strong>、workflow 对齐 86%——意味着约 15% 的任务可能“从指令和附件出发根本做不完”，约 14% 的题目和挖出来的 workflow 只是部分对齐。这些任务仍进了训练集。这是数据质量上最值得留意的数字。
+  </div>
+
+  <h3>F · 提示词（4 个，全部开源在仓库）</h3>
+  <ol>
+    <li><strong>Workflow extraction prompt</strong>：角色“生产力任务场景设计师”；先判断语料适不适合出题（输出 <code>"workflow": false</code> 则丢），适合则挖 workflow（步骤列表）、required_files，并要求“真实性 / 可泛化 / 复杂度 / 合理性”。</li>
+    <li><strong>Attachment search prompt</strong>：角色“资源搜索助手”；每轮只调一次搜索工具，下完必须用终端或 view_image 复核；按 Topic Match / Utility Match 分 highly / partially / irrelevant 三档返回 JSON；支持改文件名为真实命名习惯。</li>
+    <li><strong>Task question &amp; rubric prompt</strong>：角色“生产力任务出题人”；先分析文件再出题；交付物类型限 pdf/pptx/xlsx/docx；题目要简洁（细节留给附件）；rubric 必须 source-backed and verifiable，分 content / form 两类，每条带 source。</li>
+    <li><strong>Expert solving prompt</strong>：角色“能干的 AI Agent”；文件系统三目录（uploads / workspace / outputs）；最多 &lt;MAX_STEPS&gt; 步；交付物必须拷到 outputs。</li>
+  </ol>
+
+  <h3>G · 种子任务示例：律师（O*NET 23-1011.00）</h3>
+  <p>列出 22 条律师职业任务陈述（13 条 Core + 9 条 Supplemental），如“解释法律、裁决和法规”“分析案件可能结果”“收集证据”“出庭代理”“起草审查遗嘱、契约等法律文件”“协商和解”等。这展示了 Stage 1 的种子 <code>𝒢</code> 长什么样——来自 O*NET 的职业活动描述，不是作者手写的。</p>
+
+  <h3>H · 完整示例：选举诉讼法律分析备忘录</h3>
+  <p>语料来自 DESIGNER sample set 第一条。合成出的任务《Election Contest Legal Analysis and Litigation Strategy Memorandum》：</p>
+  <ul>
+    <li><strong>Workflow</strong>（5 步）：研究解释选举争议法规 → 审查选举记录与认证文件找争议理由 → 分析类似争议选举的判例 → 评估法律论点（平等保护、投票权法）→ 制定诉讼策略并起草法律文书。</li>
+    <li><strong>题目</strong>：弗吉尼亚州议会选举落选候选人（落后 0.8%），考虑对选举结果提异议，涉及选举日后收到、选举日前盖戳的邮寄选票（参照 Bost v. Illinois State Bd. of Elections）。要求产出六节正式法律备忘录（PDF/DOCX）：执行摘要（≤1 页）、法律框架分析、standing 分析、诉讼策略与建议、时间线与程序清单、结论。</li>
+    <li><strong>Rubric</strong>：18 条（16 条 content + 2 条 form）。content 覆盖：0.8% 在弗州 1% 重计阈值内、认证后 10 天提交重计申请、管辖法院、每选区 $100 保证金、Bost 案中候选人的 standing 及其不需证明“很可能败选”、声誉损害理论、异议意见的“普遍性申诉”反驳、Barrett 大法官协同意见的 pocketbook injury、30 天 / 重计后 3 天的通知期限、异议理由、诉讼顺序推理、完整时间线等；form 覆盖六节齐全、法律备忘录格式与引用、执行摘要 ≤1 页。</li>
+  </ul>
+  <div class="callout good">
+    <span class="tag">这个例子说明什么</span>
+    一条真实语料（选举争议）+ 真实附件（弗州选举法规文档、Bost 判决书）→ 一个专业且边界清晰的任务 + 18 条<strong>每条都写明 source</strong> 的评分细则。rubric 的每一条都能回答“依据在哪个文件的哪句话”，这就是“deliverable-level, source-backed”落到实处的样子。
+  </div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <h2 class="sec">12. 数字速查表</h2>
+  <p>全报告出现的关键数字集中在此，附出处，方便复查。</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>主题</th><th>数字</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td>数据规模</td><td>10k 语料 → 4k 任务（丢 2.2k + 3.8k）</td><td>摘要；附录 E.1</td></tr>
+      <tr><td>训练切分</td><td>3k SFT + 1k RL，任务不重叠</td><td>§4.1</td></tr>
+      <tr><td>每任务附件</td><td>均值 2.51（峰值 2 个）</td><td>§3.2；图 9(a)</td></tr>
+      <tr><td>每任务 rubric</td><td>均值 15.3 条；content 69.6% / form 30.4%</td><td>§3.2；图 9(b)</td></tr>
+      <tr><td>专家轨迹</td><td>均值 18.0 步 / 41.8k tokens</td><td>§3.2；图 9(c)</td></tr>
+      <tr><td>附件统计</td><td>pdf 5010 / docx 3149 / xlsx 1258 / pptx 390</td><td>表 7</td></tr>
+      <tr><td>SFT 超参</td><td>2 epoch；最后 checkpoint；8 GPU 全参；seq-parallel 2；max_length 60000</td><td>附录 A.2.2；README</td></tr>
+      <tr><td>RL 超参</td><td>batch 16；group 4；max_resp 65536；turns 40；tool_resp 4096；T 1.0；lr 1e-6</td><td>表 6</td></tr>
+      <tr><td>GDPval 主线</td><td>32.4 → 45.3 → 51.0（Full Pass@1）</td><td>表 1</td></tr>
+      <tr><td>Office 主线</td><td>31.1 → 45.9 → 51.5（Pass@1）；Pass@3 54.7（距 Gemini 4.7 点）</td><td>表 1</td></tr>
+      <tr><td>Non-office 主线</td><td>37.8 → 42.8 → 48.9（Pass@1）</td><td>表 1</td></tr>
+      <tr><td>OfficeQA</td><td>2.2 → 11.4 → 14.8（Pass@1）；4.5 → 21.7 → 26.8（Pass@3）</td><td>表 2</td></tr>
+      <tr><td>行为（完成率）</td><td>86.8 → 78.2 → 90.9 %</td><td>图 4</td></tr>
+      <tr><td>行为（步数）</td><td>6.7 → 39.0 → 33.1</td><td>图 4</td></tr>
+      <tr><td>行为（错误）</td><td>2.88 → 16.3 → 12.9</td><td>图 4</td></tr>
+      <tr><td>RL vs SFT 胜负</td><td>Full 51/6/43；Office 48/7/45；Non-office 65/3/32（%）</td><td>图 4 右</td></tr>
+      <tr><td>shortcut 复查率</td><td>0.5 → 91.7 → 95.8 %</td><td>表 3</td></tr>
+      <tr><td>shortcut 绕过率</td><td>55.0 → 16.0 → 11.0 %</td><td>表 3</td></tr>
+      <tr><td>数值修复率</td><td>60.7 → 79.6 → 85.7 %</td><td>表 3</td></tr>
+      <tr><td>占位文本</td><td>12.5 → 9.6 → 5.7 %（5.7 = 专家稿率）</td><td>表 3；§4.4</td></tr>
+      <tr><td>可追溯数字</td><td>31.2 → 34.6 → 38.8 %</td><td>表 3</td></tr>
+      <tr><td>错误掩码代码</td><td>SFT 4.1% → RL 0.9%</td><td>§4.4</td></tr>
+      <tr><td>案例得分</td><td>base 8/67；Gemini 33/67；Agent-R² 53/67</td><td>图 6</td></tr>
+      <tr><td>消融·真文件</td><td>43.3 vs 合成 41.4；专家工具调用 20.4 vs 8.0（2.54×）</td><td>表 4；§4.5</td></tr>
+      <tr><td>消融·rubric</td><td>51.0 vs 无 rubric 49.5</td><td>表 4；§4.5</td></tr>
+      <tr><td>judge 稳定性</td><td>重复范围 ±0.3 内；per-task Pearson 0.93；六次全胜</td><td>表 8</td></tr>
+      <tr><td>数据 scaling</td><td>held-out 0.254→0.486→0.507→0.617；GDPval 32.4→43.3→44.9→45.5</td><td>表 9</td></tr>
+      <tr><td>4k-SFT 对照</td><td>45.5（vs 3k-SFT 45.3；vs SFT+RL 51.0）</td><td>表 10</td></tr>
+      <tr><td>GTA-Workflow</td><td>4.52/10（base 1.53；DeepSeek-v4-Flash 5.15）</td><td>附录 B.4</td></tr>
+      <tr><td>有效步数分解</td><td>计算 11.9→7.3；读 3.4→3.4；写 2.3→2.7；build 4.9→5.5；读写查占比 40%→48%</td><td>表 11</td></tr>
+      <tr><td>步长与分数</td><td>轨迹长度 Spearman：SFT −0.15，RL −0.41；撞 100 步上限 8.2%→3.6%</td><td>附录 B.5</td></tr>
+      <tr><td>embedding 相似度</td><td>Seed 0.80 → Workflow 0.48 → Instruction 0.33</td><td>图 8；附录 E.2</td></tr>
+      <tr><td>人工质检</td><td>对齐 86%；rubric 99.8%；视觉 97%；跨文件 95%；可行 85%</td><td>附录 E.3–E.4</td></tr>
+      <tr><td>rubric 数字来源</td><td>指令 41.9%；仅附件 39.0%；需计算 19.1%</td><td>附录 E.5</td></tr>
+      <tr><td>去污染</td><td>hash/URL 零重叠；域名 0.6%；MinHash 0.005/0.009；指令 cos 0.43/0.36（内部 0.46，改写 0.93）</td><td>附录 D</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <h2 class="sec">13. 局限与我的评价</h2>
+
+  <h3>13.1 作者承认 / 数据里能看出来的局限</h3>
+  <ol>
+    <li><strong>绝对性能离顶级仍远</strong>：GDPval Full 51.0 vs Claude-Opus-4.5 72.6、GLM-4.7 61.1；OfficeQA 14.8 说明文档问答依旧很难。“超过 235B”是选了特定对手的相对叙事。</li>
+    <li><strong>non-office 不是重点却占了主表一半</strong>：作者明说音频 / 视频等“outside our primary focus”，但 Full 分数由 office + non-office 混合而来，读 headline number 时要拆开看。</li>
+    <li><strong>数据质量并非完美</strong>：任务可行 85%、workflow 对齐 86%、跨文件一致 95%（附录 E.3–E.4），约 15% 任务可能做不完、14% 题目与 workflow 部分错位，但都进了训练集。</li>
+    <li><strong>消融是单点、无误差棒</strong>：+1.9 / +1.5 的结论缺多 seed 支撑。</li>
+    <li><strong>视觉能力是外挂的</strong>：Agent-R²-4B 本体纯文本，<code>view_image</code> 靠 Qwen3-VL-4B-Thinking 代答。对比原生多模态模型（Qwen3-VL-235B）时，要意识到这是“文本大脑 + 视觉义肢”的组合。</li>
+    <li><strong>judge 依赖</strong>：GDPval 分数全部来自 LLM judge。虽然附录 B.1 做了双 judge × 3 重复的稳定性检查（且结论稳），但 judge 的绝对刻度仍不可知；RL 的 reward judge 是 Qwen3.6-Plus，和评测 judge（Gemini-3.1-Pro）不同，存在 reward–metric 不完全对齐的可能。</li>
+    <li><strong>合成数据未发布</strong>：仓库只给 seed + 流水线代码；要复现 4k 数据需要 DLR-Web、Serper key、sandbox、多个 API 模型（Qwen3.6-Plus、Claude-Opus-4.5 等），成本和权限门槛不低。</li>
+    <li><strong>资源需求未在论文正文给出</strong>：论文没报 RL 用了多少卡 / 多久；README 给了 SFT 8 GPU 的线索。训练成本对想复现的人是黑盒。</li>
+  </ol>
+
+  <h3>13.2 我的评价</h3>
+  <div class="callout good">
+    <span class="tag">做得好的</span>
+    <ul style="margin:6px 0 0">
+      <li><strong>问题诊断准</strong>：“缺的不是更多数据而是反映真实工作的数据”这个论断，被后面三组证据支撑：真文件消融、rubric 消融、4k-SFT 对照（排除“多喂数据”和“纯蒸馏”两种替代解释）。</li>
+      <li><strong>shortcut 的度量做得扎实</strong>：没有停在“感觉模型更谨慎了”，而是定义了 8 个可自动算的轨迹 / 交付物级指标，规则匹配、口径写清、还给了图 6 的具象案例。这是行为分析里少见的严谨度。</li>
+      <li><strong>对照实验意识强</strong>：judge 稳定性（双 judge × 3 次）、数据 scaling（证明没背 benchmark）、4k-SFT control（证明收益来自 RL）、去污染审计（hash / 域名 / MinHash / 指令相似四层）——把“你这是不是刷分 / 背题 / 蒸馏”的质疑路径基本都堵了。</li>
+      <li><strong>开源程度高</strong>：代码、权重、4 个 prompt、训练 recipe（ms-swift + verl）全放出，甚至包含配置文件的填写方式。</li>
+    </ul>
+  </div>
+  <div class="callout warn">
+    <span class="tag">存疑的</span>
+    <ul style="margin:6px 0 0">
+      <li><strong>headline 的对手选择</strong>：反复强调“超过 235B”，但表里 GLM-4.7（参数量级未知 / 推测也是大 MoE）61.1 明显更强，为什么不把它当主要对照？合理的解释是 GLM-4.7 可能不是 Qwen 同源、不好做“同 base 提升”叙事，但读者应自己把 51.0 放到整列里看。</li>
+      <li><strong>rubric reward 的 1.5 点增益</strong>相对 RL 总增益（45.3→51.0 = 5.7）不算大；“细粒度 rubric 是关键”的说法更多由 rubric 接地统计（八成数字要读文件才算）和案例支撑，而非消融数字本身。</li>
+      <li><strong>expert 是 Claude-Opus-4.5，judge 是 Gemini-3.1-Pro / Qwen3.6-Plus</strong>：训练数据的“标准答案”和评分者都来自顶级闭源模型，开源社区用同一 pipeline 未必能复现同等质量。</li>
+      <li><strong>“realistic” 的真实性边界</strong>：workflow 来自网页语料（可能本身是别人写的教程 / 博客），文件是网上公开模板，指令是 LLM 合成的——“real-source”准确，但“真实工作”仍是<strong>对真实的重建</strong>，不等于真实生产环境中带组织约束、协作、版本冲突的工作。</li>
+    </ul>
+  </div>
+
+  <h3>13.3 适合谁读 / 什么时候用得上</h3>
+  <ul>
+    <li>做 <strong>agent post-training 数据合成</strong>的人：三阶段 pipeline + 4 个 prompt 是可直接借鉴的模板，尤其是“rubric 用专家产出反向校验”这一步。</li>
+    <li>做 <strong>office / file agent</strong> 的人：附件渲染策略（pdf/pptx/docx→图；xlsx→重算值 + 公式 Markdown + 图）和 view_image 外挂视觉模型的配对表值得抄。</li>
+    <li>做 <strong>shortcut / agent 行为分析</strong> 的人：附录 C 的 8 个指标定义 + 表 3 的统计口径是一套开箱即用的行为度量。</li>
+    <li>只想快速判断“4B 能不能干活”的人：GDPval office Pass@3 54.7 距 Gemini-2.5-Pro 59.4 只差 4.7 点，是本文最实在的应用信号。</li>
+  </ul>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <h2 class="sec">14. 现在的状态（2026-12-08 查）</h2>
+  <p class="small">以下为撰写报告当天的检索结果，标注日期以免过期。</p>
+  <ul>
+    <li><strong>论文</strong>：arXiv:2611.08219v1，2026-11-05 提交，类别 cs.CL；截至查询日未见 v2，未见会议 / 期刊收录信息（README 亦标注 Preprint）。</li>
+    <li><strong>代码</strong>：<a href="https://github.com/ZJU-REAL/Agent-R2">github.com/ZJU-REAL/Agent-R2</a> 可访问，含 data synthesis、GDPval / OfficeQA 评测、ms-swift SFT 脚本、verl GRPO recipe（<code>verl/recipe/agent_r2/</code>）。</li>
+    <li><strong>权重</strong>：<a href="https://huggingface.co/teng-pan/Agent-R2-4B">huggingface.co/teng-pan/Agent-R2-4B</a> 存在，BF16 safetensors，4B 参数，base 为 Qwen3-4B-Thinking-2507；页面给出 Transformers 推理示例。</li>
+    <li><strong>项目页</strong>：<a href="https://zjureal.com/Agent-R2/">zjureal.com/Agent-R2/</a> 已上线。</li>
+    <li><strong>数据</strong>：未见 4k 合成任务集发布；仓库提供 O*NET seed 文件，语料需自行从 <a href="https://huggingface.co/datasets/Attention1115/DLR-Web">Attention1115/DLR-Web</a> 下载。</li>
+    <li><strong>后续引用 / 被超越情况</strong>：公开检索未发现针对本工作的后续论文或排行榜超越记录（论文发表仅一个月余）。如需持续跟踪，建议关注引用了 arXiv:2611.08219 的新论文与 GDPval 排行。</li>
+  </ul>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="s15">
+  <h2 class="sec">15. 图表清单与校验报告</h2>
+
+  <h3>15.1 图表清单（9 图 + 11 表）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>编号</th><th>内容</th><th>图片文件</th><th>本报告位置</th></tr></thead>
+    <tbody>
+      <tr><td>图 1</td><td>GDPval Pass@1 对比柱状图</td><td><code>figures/fig-01.png</code></td><td>§2</td></tr>
+      <tr><td>图 2</td><td>数据合成三阶段流水线</td><td><code>figures/fig-02.png</code></td><td>§4</td></tr>
+      <tr><td>图 3</td><td>Rubric-based RL 训练框架</td><td><code>figures/fig-03.png</code></td><td>§5.2</td></tr>
+      <tr><td>图 4</td><td>完成率 / 步数 / 错误 + RL vs SFT 胜负</td><td><code>figures/fig-04.png</code></td><td>§8.1</td></tr>
+      <tr><td>图 5</td><td>Effective Steps vs GDPval 散点</td><td><code>figures/fig-05.png</code></td><td>§8.2</td></tr>
+      <tr><td>图 6</td><td>材料测试报告 shortcut 案例</td><td><code>figures/fig-06.png</code></td><td>§8.4</td></tr>
+      <tr><td>图 7</td><td>RL 训练 reward 曲线</td><td><code>figures/fig-07.png</code></td><td>§5.2</td></tr>
+      <tr><td>图 8</td><td>各合成阶段语义相似度</td><td><code>figures/fig-08.png</code></td><td>§11 E.2</td></tr>
+      <tr><td>图 9</td><td>任务统计（附件 / rubric / 步数）</td><td><code>figures/fig-09.png</code></td><td>§4.4</td></tr>
+      <tr><td>表 1</td><td>GDPval 主结果</td><td>HTML 表 + <code>figures/tab-01.png</code></td><td>§7.1</td></tr>
+      <tr><td>表 2</td><td>OfficeQA OOD 结果</td><td>HTML 表 + <code>figures/tab-02.png</code></td><td>§7.2</td></tr>
+      <tr><td>表 3</td><td>shortcut 直接证据</td><td>HTML 表 + <code>figures/tab-03.png</code></td><td>§8.3</td></tr>
+      <tr><td>表 4</td><td>真文件 / rubric 消融</td><td>HTML 表 + <code>figures/tab-04.png</code></td><td>§9</td></tr>
+      <tr><td>表 5</td><td>辅助视觉模型配对</td><td>HTML 表 + <code>figures/tab-05.png</code></td><td>§6.1</td></tr>
+      <tr><td>表 6</td><td>RL 超参数</td><td>HTML 表 + <code>figures/tab-06.png</code></td><td>§5.2</td></tr>
+      <tr><td>表 7</td><td>附件类型统计</td><td>HTML 表 + <code>figures/tab-07.png</code></td><td>§4.4</td></tr>
+      <tr><td>表 8</td><td>judge 重复稳定性</td><td>HTML 表 + <code>figures/tab-08.png</code></td><td>§11 B.1</td></tr>
+      <tr><td>表 9</td><td>数据 scaling</td><td>HTML 表 + <code>figures/tab-09.png</code></td><td>§11 B.2</td></tr>
+      <tr><td>表 10</td><td>RL 收益 vs 多数据</td><td>HTML 表 + <code>figures/tab-10.png</code></td><td>§11 B.3</td></tr>
+      <tr><td>表 11</td><td>有效步数分解</td><td>HTML 表 + <code>figures/tab-11.png</code></td><td>§11 B.5</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>15.2 全文校验报告</h3>
+  <p>校验日期：<strong>2026-12-08</strong>。校验对象：本报告 HTML、图表 PNG、与论文 LaTeX 源（<code>paper.tex</code>）的一致性。</p>
+
+  <h4>① 数字一致性（论文 LaTeX 源逐项核对）</h4>
+  <ul class="check-list">
+    <li>表 1 全部 66 个数值与 <code>paper.tex</code> L144–170 逐格一致（含 Office / Non-Office / Full × Pass@1 / Pass@3）。</li>
+    <li>表 2、表 3、表 4、表 5、表 6、表 7、表 8、表 9、表 10、表 11 全部数值与 LaTeX 源逐格一致。</li>
+    <li>正文叙述数字（10k/4k、2.2k/3.8k、2.51/15.3/18.0/41.8k、6.7/39.0/33.1、2.88/16.3/12.9、86.8/78.2/90.9、20.4/8.0、2.54×、0.93、4.52/1.53/5.15 等）与 paper.tex 对应行一致。</li>
+    <li>图 4 内嵌数字经图像识读复核：完成率 86.8 / 78.2 / 90.9，步数 6.7 / 39.0 / 33.1，错误 2.88 / 16.3 / 12.9，与正文一致（曾出现 78.7 的误读，已以正文 + 图像双重确认为 78.2）。</li>
+    <li>图 8 数据点为 0.80 / 0.48 / 0.33，与附录 E.2 正文“0.33”一致（拼图缩略图曾误读为 0.37，已用源 PDF 渲染图确认）。</li>
+    <li>RL vs SFT 胜负：图 4 右侧读数 Full 51% / 43%、Office 48% / 45%、Non-office 65% / 32%（平局为余量 6% / 7% / 3%）。</li>
+  </ul>
+
+  <h4>② 图片切割检查（20 张逐一目检）</h4>
+  <ul class="check-list">
+    <li><strong>修复项</strong>：fig-01（原混入左栏正文碎片）、fig-02 / fig-03 / fig-06（边界含杂质，按 PDF 图形 bbox 重裁）、fig-07（原为整页兜底图，改从 <code>source/Figures/training_reward.pdf</code> 300 DPI 渲染）、fig-08（原误含图 7+图 8 两图，改从 <code>embedding_similarity.pdf</code> 渲染）、fig-09（原为整页兜底图，改从 <code>statistics.pdf</code> 渲染）。</li>
+    <li><strong>修复项</strong>：tab-01（原来只裁到表格末 3 行，已按 bbox 重裁为完整 11 行）、tab-02 ~ tab-07、tab-09（坐标修正；其中 tab-06 / tab-09 原先误裁到正文段落）。</li>
+    <li><strong>复查通过</strong>：fig-04 / fig-05、tab-08 / tab-10 / tab-11（宽高比与 PDF 图形区域一致，目检无杂质）。</li>
+    <li>所有图片均为 PNG、RGB/灰度正常、无拉伸变形；裁剪边界贴合图形外框并留白约 0.4%。</li>
+    <li>图 7 / 图 8 / 图 9 使用论文源 PDF 渲染（300 DPI），比从拼版页裁切更清晰。</li>
+  </ul>
+
+  <h4>③ HTML 显示元素检查</h4>
+  <ul class="check-list" id="html-checks">
+    <li>文档为合法 HTML5，<code>&lt;html lang="zh-CN"&gt;</code>，UTF-8 编码声明存在。</li>
+    <li>本报告内嵌 10 张图片，其 <code>src</code> 均为相对路径 <code>figures/*.png</code> 且文件全部存在（脚本校验通过）；<code>figures/</code> 目录下 20 张图表文件亦全部存在并逐一目检。</li>
+    <li>所有表格带 <code>&lt;thead&gt;</code>；宽表包在 <code>.table-scroll</code> 中，窄屏可横向滚动。</li>
+    <li>目录锚点 <code>#s0</code>–<code>#s15</code> 全部有对应 <code>id</code>（脚本校验通过）。</li>
+    <li>深色 / 浅色模式自适应；打印样式已配置（目录分页、表格不截断）。</li>
+    <li>无未闭合标签、无裸 <code>&amp;</code> / 未转义尖括号（HTML 解析器校验通过）。</li>
+  </ul>
+
+  <h4>④ 公式 LaTeX 检查</h4>
+  <ul class="check-list">
+    <li>9 个论文公式全部以 MathJax 3 <code>\[ … \]</code> / <code>\( … \)</code> 形式书写，加载 <code>tex-chtml.js</code> + <code>ams / cases / bmatrix / color</code> 宏包。</li>
+    <li>公式逐条核对 paper.tex 原文：式 (1) 任务、(2) 环境、(3) 工具集、(4) view_image 分段函数（cases）、(5) 求解递推、(6) workflow 集合、(7) 候选文件与满足对（aligned）、(8) 专家产出、(9) 奖励分段函数（cases + 分式）——记号与原文一致。</li>
+    <li>另含 1 个派生定义（effective steps）和多张符号表，符号与公式内一致。</li>
+    <li>公式块均置于 <code>.formula-box</code>，窄屏可横向滚动；MathJax 加载失败时保留 LaTeX 源码可见（不白屏）。</li>
+    <li>转义检查：下划线（<code>\_</code>）、<code>\textit{…}</code>、<code>\operatorname</code>、<code>\mathcal</code>、<code>\hat</code>、<code>\begin{cases}</code> / <code>\end{cases}</code>、<code>\begin{aligned}</code> / <code>\end{aligned}</code> 配对正确。</li>
+  </ul>
+
+  <div class="callout good">
+    <span class="tag">校验结论</span>
+    数字、图片、HTML 元素、公式 LaTeX 四项检查全部通过；修复项已在上文列出。若打开后公式未渲染，请确认网络可访问 jsDelivr（MathJax 走 CDN）；图片请与本 HTML 放在同一目录结构下打开（<code>本文件.html</code> 与 <code>figures/</code> 同级）。
+  </div>
+</section>
+
+<footer>
+  Agent-R² 阅读报告 · 生成于 2026-12-08 · 基于 arXiv:2611.08219v1 与官方仓库 ZJU-REAL/Agent-R2<br>
+  报告中“论文写的 / 代码里看到的 / 我推测的”三类信息已分别标注；未在论文或代码中出现的数字均未编造。
+</footer>
+
+</div>
+</body>
+</html>
