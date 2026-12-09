@@ -236,7 +236,7 @@
 
 <h3>1.5 图 1：teaser——分数最高且成本最低</h3>
 <figure>
-  <img src="figures/fig-01.png" alt="Figure 1: five-benchmark mean score vs per-task cost for mainstream harnesses and Freehand">
+  <img src="Freehand/figures/fig-01.png" alt="Figure 1: five-benchmark mean score vs per-task cost for mainstream harnesses and Freehand">
   <figcaption><b>图 1（论文 Figure 1）。</b>横轴是五个 benchmark 平均的每任务成本（log 刻度），纵轴是平均分；越靠左上越好（灰色「better」箭头）。左图 GPT-6-astra：Freehand <b>62.8% / $3.45</b>，对手 Pi 60.1%/$4.85、OpenCode 58.9%/$6.45、Codex 57.9%/$7.83、DeepSeek Harness 55.0%/$20.25。右图 Claude Opus 5.5：Freehand <b>63.6% / $3.00</b>，对手 Pi 58.5%/$4.14、DeepSeek Harness 59.9%/$5.27、Claude Code 58.8%/$5.56、OpenCode 54.8%/$3.86。红色虚线从 Freehand 点向两侧延伸，所有 baseline 都落在右下阴影区（更贵且更低分）。<span class="src">（Figure 1；caption；正文 L36）</span></figcaption>
 </figure>
 
@@ -251,7 +251,7 @@
 
 <h3>2.1 先看图 2：一张图对比两种架构</h3>
 <figure>
-  <img src="figures/fig-02.png" alt="Figure 2: architecture comparison between mainstream harnesses and Freehand">
+  <img src="Freehand/figures/fig-02.png" alt="Figure 2: architecture comparison between mainstream harnesses and Freehand">
   <figcaption><b>图 2（论文 Figure 2）。</b>左右两栏以竖直虚线分隔，各自都按 <b>A1 strategy → A2 execution → A3 memory</b> 三条泳道画，中间是同一个模型机器人，最右是同一个 environment——强调<b> loop 本身没变，变的是谁做决定</b>。<br>
   · <b>左栏「Mainstream harnesses」</b>（Codex / Claude Code / Gemini CLI / DeepSeek Harness / OpenCode / Pi）：A1 是一叠「detailed instructions（rules · workflows）」文档喂给模型；A2 是 2×5 网格的「20+ preset tools」盒子，旁边还挂着一个铃铛 pill「runtime reminders」；A3 是一排灰色方块（历史），最右有一条标着 <b>90%</b> 的红色竖线，越线触发红色的「auto-compaction — history is summarized at a fixed threshold」。<br>
   · <b>右栏「Freehand」</b>（粉蓝剪刀标）：A1 只有一张黄色便签「runtime description — ~200 words · no rules」；A2 只有一个带时钟角标的蓝色终端「one tool: bash — model-set timeouts」，<b>没有 reminders</b>；A3 是一个虚线容器里彩色的记忆方块，其中几个画了 <b>×</b>（被模型剪掉），一把蓝色剪刀从上方剪入，标注「runtime context self-management — the model prunes its own history, via bash」。<br>
@@ -262,7 +262,7 @@
 <p>审计方法：开源仓库（Codex、Gemini CLI、DeepSeek Harness、OpenCode、Pi、Aider、mini-swe-agent）从 CLI 初始化一路追 prompt 拼装、工具注册、执行调度、输出截断、压缩触发；专有发行版（Claude Code、Copilot CLI）看官方 release 并抓取隔离的出站 API payload。<b>「static prefix」= 默认指令 + 已启用内置工具 schema 的 token 总和。</b><span class="src">（表 1 caption；附录 A L352–398）</span></p>
 
 <figure>
-  <img src="figures/tab-01.png" alt="Table 1: audited task-execution mechanisms across representative agent harnesses">
+  <img src="Freehand/figures/tab-01.png" alt="Table 1: audited task-execution mechanisms across representative agent harnesses">
   <figcaption><b>表 1 原图。</b>同表的可复制 HTML 版见下。</figcaption>
 </figure>
 
@@ -675,7 +675,7 @@ self.notes.append(f"[harness] loaded your edited transcript.json "
 
 <h4>t=35, 54, 68, 85, 99：同样的事再发生 5 次</h4>
 <figure>
-  <img src="figures/fig-06.png" alt="Figure 6: context self-management distribution and per-turn memory trajectories">
+  <img src="Freehand/figures/fig-06.png" alt="Figure 6: context self-management distribution and per-turn memory trajectories">
   <figcaption><b>图 6（论文 Figure 6）。</b>左 (a) 是五个 benchmark 上「编辑过 transcript 的任务占比」柱状图：AutoBench 0.2%（~14 turns，双方都几乎不编辑）→ ALE 23%/7% → TB4 40%/29% → TB-Science 64%/59%（multi-hour）→ OSWorld 92%/78%（GUI+图，每编辑任务平均 ×28/×30 次编辑）。<b>没有 prompt 告诉模型何时该剪，但编辑率随 horizon 单调上升</b>——这本身是「模型自己判断何时管理记忆」的证据。右 (b) 是本场景：蓝线 Codex 单调爬升到 <b>241.6K</b>（114 turns，$25.13）；红线 Freehand 六个空心红圈 = 六次编辑，锯齿峰值 <b>48.7K</b>、回落至 6.9K（104 turns，$8.60）。<span class="src">（Figure 6；§5.3）</span></figcaption>
 </figure>
 <p>双方都通过了任务（matched-pass），所以这是<b>纯效率对比</b>：峰值 context 低 5.0×，成本 −66%。</p>
@@ -709,7 +709,7 @@ self.notes.append(f"[harness] loaded your edited transcript.json "
 
 <h3>7.1 图 3：三个轴上的平均（先看总览）</h3>
 <figure>
-  <img src="figures/fig-03.png" alt="Figure 3: average performance across the ten GPT-6-astra and Claude Opus 5.5 settings">
+  <img src="Freehand/figures/fig-03.png" alt="Figure 3: average performance across the ten GPT-6-astra and Claude Opus 5.5 settings">
   <figcaption><b>图 3（论文 Figure 3）。</b>10 个 Astra/Opus setting（5 benchmark × 2 模型）的等权平均，三张柱状图从左到右：分数（↑）、每任务成本（$，↓）、归一化净运行时（min，↓）。Freehand（珊瑚红）分别是 <b>63.2% / $3.23 / 31.7 min</b>，三个轴全部第一。对照：first-party（蓝）58.4 / $6.70 / 33.0；Pi（橙）59.3 / $4.49 / 36.5；DeepSeek Harness（紫）57.4 / $12.76 / 35.1；OpenCode（青）56.8 / $5.16 / 32.0。<b>分数轴从 50 起画（注意轴断点）。</b><span class="src">（Figure 3；§4.2）</span></figcaption>
 </figure>
 
@@ -789,7 +789,7 @@ self.notes.append(f"[harness] loaded your edited transcript.json "
 
 <h3>7.3 消融：分数和钱分别是谁贡献的</h3>
 <figure>
-  <img src="figures/fig-04.png" alt="Figure 4: controlled factor ablations inside the Freehand loop">
+  <img src="Freehand/figures/fig-04.png" alt="Figure 4: controlled factor ablations inside the Freehand loop">
   <figcaption><b>图 4（论文 Figure 4）。</b>在同一 Freehand loop 内做单变量消融，横轴成本、纵轴分数（越高越左越好）。<br>
   · <b>(a) ALE（3 轮）：</b>Freehand 红星 67.5%·$1.92；去掉自管理 → 橙圈 67.7%·$2.28（<b>分数持平，成本 +19%</b>）；加回 Codex prompt+tools → 绿菱形 63.7%·$3.23（<b>−3.8 pp，+68%</b>）；原生 Codex 蓝方块 63.6%·$4.45。<br>
   · <b>(b) TB4（5 轮）：</b>Freehand 57.1%·$3.12；w/o 自管理 56.8%·$3.35（+7%）；mini-swe-agent 紫三角 53.7%·$4.21；+Codex prompt+tools 54.6%·$4.78（+53%）；Codex 54.6%·$5.88。<span class="src">（Figure 4；§5.2；表 6）</span></figcaption>
@@ -819,7 +819,7 @@ self.notes.append(f"[harness] loaded your edited transcript.json "
 
 <h3>7.4 crutch → cage：翻转及其统计确认</h3>
 <figure>
-  <img src="figures/fig-05.png" alt="Figure 5: from crutch to cage on Terminal-Bench 4">
+  <img src="Freehand/figures/fig-05.png" alt="Figure 5: from crutch to cage on Terminal-Bench 4">
   <figcaption><b>图 5（论文 Figure 5）。</b>TB4 上各模型与自家 first-party harness 配对。左半「Lower-tier · crutch」：DeepSeek V4.1 Flash（DeepSeek Harness）28.9 vs 23.8（<b>−5.1 pp</b>）、GPT-6 Sol（Codex）34.9 vs 29.2（<b>−5.7</b>）、Claude Sonnet 5.5（Claude Code）41.6 vs 34.9（<b>−6.7</b>）——first-party 全胜。右半「Frontier · cage」：Gemini 4 Carbon（Gemini CLI）49.5 vs 57.1（<b>+7.6</b>）、GPT-6-astra（Codex）54.6 vs 57.1（<b>+2.5</b>）、Claude Opus 5.5（Claude Code）54.9 vs 61.9（<b>+7.0</b>）——完全反转。Δ = Freehand − first-party。底部箭头标「更强模型能力」。<span class="src">（Figure 5；§5.2；表 7）</span></figcaption>
 </figure>
 
@@ -885,7 +885,7 @@ self.notes.append(f"[harness] loaded your edited transcript.json "
 
 <h3>7.6 图 7：四类 preset 瓶颈的轨迹解剖</h3>
 <figure>
-  <img src="figures/fig-07.png" alt="Figure 7: trajectory case studies of three harness-preset bottlenecks">
+  <img src="Freehand/figures/fig-07.png" alt="Figure 7: trajectory case studies of three harness-preset bottlenecks">
   <figcaption><b>图 7（论文 Figure 7）。</b>四格信息图，红/粉 = 失败的 baseline，蓝/青 = Freehand，金币堆按比例画。<br>
   · <b>(a) OSWorld Task 065：</b>上排 Codex 20+ GUI 工具，9 次调用做 3 个动作（act / capture / view 每个一 call），全程 430 calls、76 min、50.7M token、$57.45 失败；下排 Freehand 第 40 次调用时写出一个含 10 个动作的脚本（还顺手删旧截图），139 calls 完成 316 个 GUI 动作，21 min、2.86M token、$9.95 通过。<br>
   · <b>(b) ALE sec_10k_financial_parsing：</b>左 OpenCode <code>read</code> 工具把 78 页 PDF 整个塞进 context（+138K token），后续每次调用都重复付费，折线在第 3 次调用冲到 260K，44 calls、9.09M token、$13.09；右 Freehand 把 100 份 PDF 转文本存盘、只 <code>grep</code> 匹配行进 context，27 calls、1.16M token、$2.66；分数 0.915 vs 0.914 持平。<br>
@@ -929,7 +929,7 @@ self.notes.append(f"[harness] loaded your edited transcript.json "
 </table>
 </div>
 <figure>
-  <img src="figures/tab-05.png" alt="Table 5: per-round official scores, costs, runtimes and input tokens">
+  <img src="Freehand/figures/tab-05.png" alt="Table 5: per-round official scores, costs, runtimes and input tokens">
   <figcaption><b>表 5 原图（附录 D）</b>：主表 175 轮的逐轮分数、成本、归一化时间与输入 token。几个值得注意的单元：TB-Science Astra DeepSeek Harness 输入 token <b>33.19M</b>（Freehand 2.22M）；OSWorld Astra Codex <b>12.66M</b> → Freehand <b>1.11M（−91%）</b>；TB-Science Opus Claude Code 24.54M → Freehand 8.92M（−64%，靠自管理）。</figcaption>
 </figure>
 
