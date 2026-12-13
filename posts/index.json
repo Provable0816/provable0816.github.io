@@ -159,5 +159,12 @@
     "date": "2026-12-09",
     "tags": ["LLM", "Agent", "阅读报告"],
     "description": "Agent-R2-阅读报告"
+  },
+  {
+    "slug": "List_of_PaperReading",
+    "title": "List of Paper Reading",
+    "date": "2026-12-13",
+    "tags": ["LLM", "Agent", "阅读报告"],
+    "description": "List of Paper Reading"
   }
 ]
